@@ -2,7 +2,7 @@ jQuery(document).ready(function($){if($(".mystickyelements-lists").length){var z
             <li id="mystickyelements-social-custom_two" class="mystickyelements-social-icon-li mystickyelements-social-custom_one element-desktop-on element-mobile-on">
                 <span class="mystickyelements-social-icon social-custom_one social-custom" data-tab-setting="hover" data-click="0" data-mobile-behavior="disable" data-flyout="enable" style="background: rgb(0, 127, 247); border-bottom-left-radius: 10px;">
                     <a class="social-link-custom_one" href="https://zalo.me/0909229158" target="_blank" rel="noopener" title="Zalo 2">
-                        <img src="/wp-content/uploads/2024/12/zalo-1.png" alt="Custom channel">
+                        <img src="wp-content/uploads/2024/12/zalo-1.png" alt="Custom channel">
                     </a>
                 </span>                                    
                 <span class="mystickyelements-social-text" style="background: #007ff7;">
