@@ -2009,6 +2009,10 @@ table th, table td {
 #section_1307708600 .slider .flickity-page-dots .dot.is-selected{width:26px!important; background:var(--ist-dot)!important}
 /* mũi tên: theme vẽ mũi trắng trên nền tròn trắng (slider-nav-light) -> nút trắng, mũi xanh, đổi màu khi rê chuột */
 #section_1307708600 .slider .flickity-prev-next-button{width:44px}
+/* mũi tên dịch vào, né cột liên hệ nổi 53px sát mép phải (mystickyelements, chỉ hiện từ 1025px) — user 06/12 "đang bị đè lên CTA" */
+@media (min-width:1025px){#section_1307708600 .slider .flickity-prev-next-button.previous{left:72px!important}#section_1307708600 .slider .flickity-prev-next-button.next{right:72px!important}}
+/* 1025–1199px: đoạn giới thiệu gần chạm mép -> thu khung chữ slide hero để mũi tên không đè lên chữ */
+@media (min-width:1025px) and (max-width:1199px){.ist-cell-hero .ist-wrap{padding:0 124px}.ist-cell-hero .ist-usp{grid-template-columns:repeat(2,1fr)}.ist-cell-hero .ist-br{display:none}}
 #section_1307708600 .slider:hover .flickity-prev-next-button, #section_1307708600 .slider .flickity-prev-next-button:focus-visible{opacity:1}
 #section_1307708600 .slider .flickity-prev-next-button svg{width:44px!important; height:44px!important; padding:14px!important; border:0!important; background:var(--ist-dot-bg)!important; box-shadow:var(--ist-dot-shadow)}
 #section_1307708600 .slider .flickity-prev-next-button svg path{fill:var(--ist-dot)!important}
