@@ -32,5 +32,5 @@ Script `hero_fix.py` (chạy sau `semantic_fix.py`) thay dải H1 bằng hero m�
 - Badge đánh giá Google: 5,0/5 · 364 lượt (số thật từ Google, cập nhật 06/12/2026).
 - H1 "In Siêu Tốc VN: In ấn nhanh, giá rẻ, giao tận nơi TP.HCM"; đoạn giới thiệu, 6 ưu điểm + chú thích ⓘ, "50.000+ khách hàng · 200.000+ đơn" đều lấy từ nội dung đang có trên trang.
 - Video YouTube của kênh In Siêu Tốc VN (thumbnail lưu ở `assets/ist-hero/`), nút Chat Zalo 0903796829.
-- Form báo giá nhanh: ấn phẩm (18 lựa chọn) · số lượng · SĐT/Zalo + gửi file (không bắt buộc) + nút Zalo. **Bản demo: không gửi dữ liệu đi đâu.** Dòng "Trả lời trong [X] phút" chờ số thật.
+- Form báo giá nhanh: ấn phẩm (18 lựa chọn) · số lượng · SĐT/Zalo + gửi file (không bắt buộc) + nút Zalo. **Bản demo: không gửi dữ liệu đi đâu.** Nút Zalo dùng đúng logo của nút Zalo ở cột liên hệ sitewide (`uploads/2024/12/zalo-1.png` trên nền #007FF7). Đã bỏ dòng "Miễn phí · Không ràng buộc · Trả lời trong [X] phút".
 - Màu theo site live (#1673DD); mọi cặp chữ/nền đạt WCAG AA; không tràn ngang ở 360 · 390 · 820 · 1440px; mọi vùng bấm ≥ 44px.

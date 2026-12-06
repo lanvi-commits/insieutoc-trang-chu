@@ -1926,7 +1926,7 @@ table th, table td {
 .ist-hero{
   --brand-primary:#1673DD; --brand-primary-dark:#0B4FA8; --brand-band:#DCEFFB; --brand-glow:#CFEAFB;
   --brand-ink:#111111; --brand-text:#2B2B2B; --brand-muted:#5B6470; --brand-line:#D9E2EC; --brand-line-strong:#7B8794;
-  --brand-surface:#FFFFFF; --brand-panel:#EEF3FB; --brand-hero-bg:#EAF5FE; --brand-ok:#1A9E5C; --brand-zalo:#0068FF;
+  --brand-surface:#FFFFFF; --brand-panel:#EEF3FB; --brand-hero-bg:#EAF5FE; --brand-ok:#1A9E5C; --brand-zalo:#007FF7;
   --brand-err:#C4161C; --brand-star:#FBBC04; --brand-tbd:#B45309; --brand-tbd-bg:#FFF7E6;
   --brand-radius:14px; --brand-radius-lg:24px;
   position:relative; overflow:hidden; padding:44px 0 0; font-family:Montserrat,sans-serif; color:var(--brand-text);
@@ -1987,11 +1987,11 @@ table th, table td {
 .ist-icon-btn{display:flex; align-items:center; justify-content:center; height:56px; margin:0; border:1px solid var(--brand-line-strong); border-radius:12px; background:var(--brand-surface); color:var(--brand-ink); cursor:pointer}
 .ist-icon-btn svg{width:24px; height:24px}
 .ist-icon-btn.ist-zalo{color:var(--brand-zalo)}
+/* CHANGE #zalo-icon: đúng logo Zalo của nút liên hệ sitewide (user 06/12) */
+/* ảnh zalo-1.png chỉ có nền xanh ở mép trái/dưới, sitewide đặt trên ô #007FF7 -> làm y vậy */
+.ist-zalo img{width:38px; height:38px; margin:0; padding:4px; border-radius:9px; background:var(--brand-zalo); box-sizing:border-box}
 .ist-file input{position:absolute; width:1px; height:1px; opacity:0}
 .ist-quote .ist-btn{height:56px; width:100%}
-.ist-note{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 10px; margin:12px 0 0; padding:0; list-style:none; font-size:14px; color:var(--brand-muted)}
-.ist-note li{margin:0}
-.ist-note li+li::before{content:"·"; margin-right:10px}
 .ist-status{margin:10px 0 0; font-size:14px; text-align:center; color:var(--brand-ink)}
 .ist-status.is-err{color:var(--brand-err)}
 
@@ -2423,10 +2423,9 @@ sales.insieutoc@gmail.com
       <div class="ist-f-qty"><label class="ist-sr" for="ist-qty">Số lượng</label><input id="ist-qty" name="so_luong" type="number" inputmode="numeric" min="1" placeholder="Số lượng, vd 500" required></div>
       <div class="ist-f-phone"><label class="ist-sr" for="ist-phone">Số điện thoại hoặc Zalo</label><input id="ist-phone" name="dien_thoai" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại / Zalo" required></div>
       <div class="ist-file"><input id="ist-file" name="file" type="file" accept=".pdf,.ai,.psd,.cdr,.eps,.svg,.png,.jpg,.jpeg,.zip"><label class="ist-icon-btn" for="ist-file" title="Gửi file thiết kế (không bắt buộc)"><span class="ist-sr">Gửi file thiết kế (không bắt buộc)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l8.6-8.6a3.7 3.7 0 015.2 5.2l-8.6 8.6a1.8 1.8 0 01-2.6-2.6l8-8"/></svg></label></div>
-      <a class="ist-icon-btn ist-zalo" href="https://zalo.me/0903796829" target="_blank" rel="noopener" title="Chat Zalo"><span class="ist-sr">Chat Zalo 0903 79 68 29 (mở tab mới)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h4l-4 4h4M14.5 9v4M17 9.5a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2z"/></svg></a>
+      <a class="ist-icon-btn ist-zalo" href="https://zalo.me/0903796829" target="_blank" rel="noopener" title="Chat Zalo"><span class="ist-sr">Chat Zalo 0903 79 68 29 (mở tab mới)</span><img src="wp-content/uploads/2024/12/zalo-1.png" alt="" width="30" height="30"></a>
       <button class="ist-btn" type="submit">Nhận báo giá</button>
     </div>
-    <ul class="ist-note"><li>Miễn phí</li><li>Không ràng buộc</li><li>Trả lời trong <span class="ist-tbd">[X] phút</span></li></ul>
     <p class="ist-status" id="ist-status" role="status" aria-live="polite"></p>
   </form>
 </div>
