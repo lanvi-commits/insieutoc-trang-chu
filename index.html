@@ -1997,18 +1997,32 @@ table th, table td {
 /* CHANGE #hero-slide: hero = slide 1 của slider banner, slide 2+ = 3 banner cũ (user 06/12) */
 .ist-cell-hero{width:100%}
 .ist-cell-hero .ist-hero{margin:0}
-/* Flatsome đặt chấm ở bottom:-20px (ngoài slider) -> bị khối Dịch vụ che trên mobile; kéo vào trong */
-#section_1307708600 .slider .flickity-page-dots{bottom:10px!important; z-index:2}
-/* chấm trắng (slider-nav-light) không thấy trên nền sáng của hero -> xanh brand */
-#section_1307708600{--ist-dot:#1673DD}
-#section_1307708600 .slider .flickity-page-dots .dot{border-color:var(--ist-dot)!important; opacity:1}
-#section_1307708600 .slider .flickity-page-dots .dot.is-selected{background:var(--ist-dot)!important}
+/* CHANGE #slider-nav: nút slide "đẹp lại" (user 06/12) — cùng 1 kiểu viên nhộng cho hero lẫn banner:
+   slide đang xem = vạch dài xanh brand, slide khác = chấm xám xanh 3,24:1 trên nền trắng */
+#section_1307708600{--ist-dot:#1673DD; --ist-dot-off:#7891B0; --ist-dot-bg:#FFFFFF; --ist-dot-shadow:0 4px 14px rgba(11,79,168,.16)}
+/* Flatsome đặt chấm ở bottom:-20px (ngoài slider, bị khối Dịch vụ che trên mobile) và left:20% -> kéo vào trong, canh giữa */
+#section_1307708600 .slider .flickity-page-dots{left:50%!important; right:auto!important; bottom:14px!important; width:auto!important; transform:translateX(-50%); display:flex; align-items:center; gap:16px; margin:0; padding:10px 14px; border-radius:999px; background:var(--ist-dot-bg); box-shadow:var(--ist-dot-shadow); z-index:2}
+#section_1307708600 .slider .flickity-page-dots .dot{width:8px!important; height:8px!important; margin:0!important; border:0!important; border-radius:999px!important; background:var(--ist-dot-off)!important; opacity:1!important}
+#section_1307708600 .slider .flickity-page-dots .dot.is-selected{width:26px!important; background:var(--ist-dot)!important}
+/* mũi tên: theme vẽ mũi trắng trên nền tròn trắng (slider-nav-light) -> nút trắng, mũi xanh, đổi màu khi rê chuột */
+#section_1307708600 .slider .flickity-prev-next-button{width:44px}
+#section_1307708600 .slider:hover .flickity-prev-next-button, #section_1307708600 .slider .flickity-prev-next-button:focus-visible{opacity:1}
+#section_1307708600 .slider .flickity-prev-next-button svg{width:44px!important; height:44px!important; padding:14px!important; border:0!important; background:var(--ist-dot-bg)!important; box-shadow:var(--ist-dot-shadow)}
+#section_1307708600 .slider .flickity-prev-next-button svg path{fill:var(--ist-dot)!important}
+#section_1307708600 .slider .flickity-prev-next-button:hover svg{background:var(--ist-dot)!important}
+#section_1307708600 .slider .flickity-prev-next-button:hover svg path{fill:var(--ist-dot-bg)!important}
 /* CHANGE #hero-dots: ở slide 1 chấm nằm ngay dưới 6 điểm mạnh (user 06/12); chấm Flatsome chỉ hiện ở slide 2+ */
 #section_1307708600.ist-on-hero .slider .flickity-page-dots{display:none}
-.ist-dots{display:flex; justify-content:center; gap:2px; margin:-18px auto 18px}
-.ist-dots button{display:flex; align-items:center; justify-content:center; width:44px; height:44px; min-height:0; margin:0; padding:0; border:0; background:transparent; box-shadow:none; cursor:pointer}
-.ist-dots button::before{content:""; width:12px; height:12px; border:2px solid var(--brand-primary); border-radius:50%; box-sizing:border-box}
-.ist-dots button[aria-current=true]::before{background:var(--brand-primary)}
+.ist-dots{position:relative; isolation:isolate; display:flex; align-items:center; width:max-content; margin:-14px auto 22px; padding:0 6px}
+.ist-dots::before{content:""; position:absolute; inset:8px 0; z-index:-1; border-radius:999px; background:var(--ist-dot-bg); box-shadow:var(--ist-dot-shadow)}
+.ist-dots button{display:flex; align-items:center; justify-content:center; width:24px; height:44px; min-height:0; margin:0; padding:0; border:0; background:transparent; box-shadow:none; cursor:pointer}
+.ist-dots button[aria-current=true]{width:42px}
+.ist-dots button::before{content:""; width:8px; height:8px; border-radius:999px; background:var(--ist-dot-off)}
+.ist-dots button:hover::before{background:var(--ist-dot)}
+.ist-dots button[aria-current=true]::before{width:26px; background:var(--ist-dot)}
+/* banner mobile chỉ cao ~133px -> viên nhộng chấm thu nhỏ (chấm chỉ để chỉ vị trí, mobile chuyển bằng vuốt) */
+@media (max-width:767px){#section_1307708600 .slider .flickity-page-dots{bottom:8px!important; gap:8px; padding:5px 9px}#section_1307708600 .slider .flickity-page-dots .dot{width:6px!important; height:6px!important}#section_1307708600 .slider .flickity-page-dots .dot.is-selected{width:16px!important}}
+@media (prefers-reduced-motion:no-preference){#section_1307708600 .slider .flickity-page-dots .dot{transition:width .25s ease-out, background-color .2s ease-out}#section_1307708600 .slider .flickity-prev-next-button svg, #section_1307708600 .slider .flickity-prev-next-button svg path{transition:background-color .2s ease-out, fill .2s ease-out}}
 .ist-hero a:focus-visible, .ist-hero button:focus-visible, .ist-hero select:focus-visible, .ist-hero input:focus-visible, .ist-file input:focus-visible + .ist-icon-btn{outline:2px solid var(--brand-primary); outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.ist-btn,.ist-icon-btn,.ist-video{transition:transform .2s ease-out, box-shadow .2s ease-out}.ist-btn:hover,.ist-icon-btn:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(22,115,221,.25)}}
 @media (max-width:1023px){.ist-br{display:none}.ist-hero h1.ist-h1{font-size:38px}.ist-row{grid-template-columns:1fr 1fr 1fr}.ist-row .ist-btn{grid-column:1/-1}.ist-usp{grid-template-columns:repeat(2,1fr)}}
