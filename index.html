@@ -2402,7 +2402,7 @@ sales.insieutoc@gmail.com
             "lazyLoad": 1,
             "freeScroll": false,
             "wrapAround": true,
-            "autoPlay": false,
+            "autoPlay": 6000,
             "pauseAutoPlayOnHover" : true,
             "prevNextButtons": true,
             "contain" : true,
@@ -6053,6 +6053,8 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
   (function hook(){
     var f=fl(); if(!f) return setTimeout(hook,300);
     if(window.matchMedia('(max-width:767px)').matches){ f.destroy(); sec.classList.add('ist-no-slide'); return; }
+    // tự chuyển chỉ ở desktop; tablet + người bật giảm chuyển động thì đứng yên
+    if(window.matchMedia('(max-width:1023px), (prefers-reduced-motion: reduce)').matches) f.stopPlayer();
     f.on('change',function(i){ sec.classList.toggle('ist-on-hero', i===0); });
     sec.classList.toggle('ist-on-hero', f.selectedIndex===0);
   })();
