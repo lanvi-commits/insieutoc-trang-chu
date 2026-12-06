@@ -2103,19 +2103,21 @@ table th, table td {
 .ist-svc{
   --brand-primary:#1673DD; --brand-primary-dark:#0B4FA8; --brand-surface:#FFFFFF; --brand-line:#D9E2EC;
   --brand-dot-off:#7891B0; --brand-shade:rgba(6,22,46,.92); --brand-shade-mid:rgba(6,22,46,.55); --brand-shade-soft:rgba(6,22,46,.72); --brand-shade-soft-mid:rgba(6,22,46,.32); --brand-link-on-dark:#9CCBFF;
-  --brand-radius-lg:20px; --svc-gap:20px;
-  position:relative; margin:26px 0 10px; text-align:left; font-family:Montserrat,sans-serif;
+  --brand-card-edge:rgba(11,79,168,.12); --brand-radius-lg:20px; --svc-gap:20px;
+  position:relative; margin:26px 0 0; text-align:left; font-family:Montserrat,sans-serif;
 }
 .ist-svc-track{display:grid; grid-template-rows:repeat(2,auto); grid-auto-columns:calc((100% - 3*var(--svc-gap))/4); gap:var(--svc-gap);
   overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; padding:4px 2px 8px}
 .ist-svc-track::-webkit-scrollbar{display:none}
 .ist-svc-track:focus-visible{outline:2px solid var(--brand-primary); outline-offset:4px; border-radius:var(--brand-radius-lg)}
 .ist-svc-card{position:relative; display:flex; flex-direction:column; justify-content:flex-end; grid-column:var(--c4); grid-row:var(--r4); aspect-ratio:3/4; margin:0; overflow:hidden; border-radius:var(--brand-radius-lg);
-  border:2px solid transparent; background:var(--brand-shade); background-clip:padding-box; scroll-snap-align:start; isolation:isolate}
+  /* CHANGE #svc-edge: viền nhạt để ảnh nền trắng (hộp giấy) không lẫn mép vào trang (user 06/12) */
+  border:2px solid var(--brand-card-edge); background:var(--brand-shade); background-clip:padding-box; scroll-snap-align:start; isolation:isolate}
 /* CHANGE #svc-logo: neo ảnh về phía có logo INSIEUTOC.VN (đa số góc trái) để khỏi bị cắt mất logo (user 06/12) */
 .ist-svc-card img{position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:0% 50%; z-index:-2}
 /* ảnh có dải liên hệ in sẵn ở đáy -> kéo ảnh cao hơn khung để cắt dải đó */
 .ist-svc-card img.ist-crop-foot{height:112%; object-position:0% 0%}
+.ist-svc-card img.ist-crop-foot-lg{height:120%; object-position:0% 0%}
 .ist-svc-card img.ist-logo-right{object-position:100% 50%}
 .ist-svc-card::before{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to top, var(--brand-shade) 0%, var(--brand-shade-mid) 38%, rgba(6,22,46,0) 66%)}
 /* CHANGE #svc-whole-card: phần chữ nằm theo dòng ở đáy thẻ (không absolute) để link H3 phủ CẢ thẻ, không chỉ vùng chữ */
@@ -2178,10 +2180,17 @@ table th, table td {
   .ist-svc-card.is-open{border-color:var(--brand-primary)}
   .ist-svc-card.is-open::before{background:linear-gradient(to top, var(--brand-shade) 0%, var(--brand-shade) 45%, var(--brand-shade-mid) 100%)}
   .ist-svc-card.is-open .ist-svc-title{font-size:14px}
-  .ist-svc-card.is-open .ist-svc-desc{display:-webkit-box; -webkit-line-clamp:5; margin-top:6px; font-size:12px; line-height:1.45}
+  .ist-svc-card.is-open .ist-svc-body{max-height:100%; overflow-y:auto; position:relative; z-index:2}  /* máy rất hẹp (320px): thiếu chỗ thì cuộn trong thẻ */
+  .ist-svc-card.is-open .ist-svc-desc{display:block; margin-top:6px; font-size:12px; line-height:1.45}
   .ist-svc-card .ist-svc-rest{display:none}
   .ist-svc-card.is-open .ist-svc-more{display:inline-flex; gap:4px; margin-top:6px; font-size:11px}
   .ist-svc-card.is-open .ist-svc-more svg{width:14px; height:14px}
+  @media (max-width:400px){
+    .ist-svc-card.is-open .ist-svc-body{padding:10px 10px 11px}
+    .ist-svc-card.is-open .ist-svc-title{font-size:13px}
+    .ist-svc-card.is-open .ist-svc-desc{font-size:11px; line-height:1.4; margin-top:4px}
+    .ist-svc-card.is-open .ist-svc-more{margin-top:4px; font-size:10px}
+  }
   .ist-svc-track::after{content:""; grid-row:1; grid-column:var(--c2-pad); width:calc(18% + 6px)}  /* đệm cuối: trang cuối cũng cuộn được về đúng đầu trang dù có mép lộ */
   /* CHANGE #svc-mobile-arrows: mobile cũng có mũi tên để bấm (user 06/12); chấm khít lại cho vừa 360px */
   .ist-svc-nav{gap:8px}
@@ -2189,6 +2198,9 @@ table th, table td {
   .ist-svc-dots span{width:6px; height:6px}
   .ist-svc-dots span.is-on{width:16px}
 }
+/* CHANGE #svc-gap-bottom: rút khoảng trắng tới "ẤN PHẨM NỔI BẬT" 100 -> ~50px (user 06/12) */
+section#section_358545848{padding-bottom:0}
+section#section_453748564{padding-top:20px}
 </style>
 </head>
 
@@ -2569,7 +2581,7 @@ sales.insieutoc@gmail.com
 <article class="ist-svc-card" style="--c4:3;--r4:1;--c3:3;--r3:1;--c2:1;--r2:2"><img src="wp-content/uploads/2020/10/mau-in-catalogue-xay-dung.jpg" srcset="wp-content/uploads/2020/10/mau-in-catalogue-xay-dung.jpg 800w, wp-content/uploads/2020/10/mau-in-catalogue-xay-dung-510x363.jpg 510w, wp-content/uploads/2020/10/mau-in-catalogue-xay-dung-768x546.jpg 768w" sizes="(max-width:767px) 46vw, (max-width:1023px) 31vw, 290px" alt="nội dung catalogue xây dựng" width="800" height="569" loading="lazy" decoding="async"><div class="ist-svc-body"><h3 class="ist-svc-title"><a href="https://insieutoc.vn/in-catalogue/">In Catalogue</a></h3><p class="ist-svc-desc">In catalogue giúp giới thiệu trọn vẹn sản phẩm, dịch vụ đến đối tác.<span class="ist-svc-rest"> Ấn phẩm chỉn chu, màu sắc chuẩn xác giúp thuyết phục khách hàng chốt đơn nhanh chóng.</span></p><span class="ist-svc-more" aria-hidden="true">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
 <article class="ist-svc-card ist-c2-even" style="--c4:4;--r4:1;--c3:1;--r3:2;--c2:2;--r2:2"><img src="wp-content/uploads/2026/03/tui-giay.jpg" srcset="wp-content/uploads/2026/03/tui-giay.jpg 875w, wp-content/uploads/2026/03/tui-giay-768x763.jpg 768w, wp-content/uploads/2026/03/tui-giay-510x507.jpg 510w, wp-content/uploads/2026/03/tui-giay-100x100.jpg 100w" sizes="(max-width:767px) 46vw, (max-width:1023px) 31vw, 290px" alt="In túi giấy đựng hàng theo kích thước, in logo thương hiệu" width="875" height="869" loading="lazy" decoding="async"><div class="ist-svc-body"><h3 class="ist-svc-title"><a href="https://insieutoc.vn/in-tui-giay-gia-re/">In túi giấy</a></h3><p class="ist-svc-desc">In túi giấy sang trọng không chỉ nâng cao giá trị sản phẩm mà còn quảng bá thương hiệu hiệu quả.<span class="ist-svc-rest"> Chúng tôi sử dụng chất liệu bền bỉ, thân thiện môi trường.</span></p><span class="ist-svc-more" aria-hidden="true">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
 <article class="ist-svc-card" style="--c4:1;--r4:2;--c3:2;--r3:2;--c2:3;--r2:1"><img src="wp-content/uploads/2026/03/to-roi.jpg" srcset="wp-content/uploads/2026/03/to-roi.jpg 875w, wp-content/uploads/2026/03/to-roi-768x763.jpg 768w, wp-content/uploads/2026/03/to-roi-510x507.jpg 510w, wp-content/uploads/2026/03/to-roi-100x100.jpg 100w" sizes="(max-width:767px) 46vw, (max-width:1023px) 31vw, 290px" alt="In tờ rơi quảng cáo, tờ gấp giá rẻ, giao hàng nhanh" width="875" height="869" loading="lazy" decoding="async"><div class="ist-svc-body"><h3 class="ist-svc-title"><a href="https://insieutoc.vn/in-to-roi/">In tờ rơi</a></h3><p class="ist-svc-desc">In tờ rơi là giải pháp tiếp thị trực tiếp nhanh chóng, tiết kiệm chi phí.<span class="ist-svc-rest"> Thiết kế bắt mắt, in ấn sắc nét giúp thông điệp tiếp cận khách hàng hiệu quả.</span></p><span class="ist-svc-more" aria-hidden="true">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
-<article class="ist-svc-card ist-c2-even" style="--c4:2;--r4:2;--c3:3;--r3:2;--c2:4;--r2:1"><img src="wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham-.jpg" srcset="wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham-.jpg 800w, wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham--510x340.jpg 510w, wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham--768x512.jpg 768w" sizes="(max-width:767px) 46vw, (max-width:1023px) 31vw, 290px" alt="hộp giấy mỹ phẩm số lượng ít" width="800" height="533" loading="lazy" decoding="async"><div class="ist-svc-body"><h3 class="ist-svc-title"><a href="https://insieutoc.vn/in-hop-giay/">In hộp giấy</a></h3><p class="ist-svc-desc">In hộp giấy cứng cáp giúp bảo vệ hàng hóa và tạo ấn tượng mạnh mẽ.<span class="ist-svc-rest"> Thiết kế tinh tế, sang trọng góp phần tôn vinh giá trị sản phẩm của bạn.</span></p><span class="ist-svc-more" aria-hidden="true">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
+<article class="ist-svc-card ist-c2-even" style="--c4:2;--r4:2;--c3:3;--r3:2;--c2:4;--r2:1"><img class="ist-crop-foot-lg" src="wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham-.jpg" srcset="wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham-.jpg 800w, wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham--510x340.jpg 510w, wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham--768x512.jpg 768w" sizes="(max-width:767px) 46vw, (max-width:1023px) 31vw, 290px" alt="hộp giấy mỹ phẩm số lượng ít" width="800" height="533" loading="lazy" decoding="async"><div class="ist-svc-body"><h3 class="ist-svc-title"><a href="https://insieutoc.vn/in-hop-giay/">In hộp giấy</a></h3><p class="ist-svc-desc">In hộp giấy cứng cáp giúp bảo vệ hàng hóa và tạo ấn tượng mạnh mẽ.<span class="ist-svc-rest"> Thiết kế tinh tế, sang trọng góp phần tôn vinh giá trị sản phẩm của bạn.</span></p><span class="ist-svc-more" aria-hidden="true">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
 <article class="ist-svc-card" style="--c4:3;--r4:2;--c3:4;--r3:1;--c2:3;--r2:2"><img src="wp-content/uploads/2026/03/name-card.jpg" srcset="wp-content/uploads/2026/03/name-card.jpg 875w, wp-content/uploads/2026/03/name-card-768x763.jpg 768w, wp-content/uploads/2026/03/name-card-510x507.jpg 510w, wp-content/uploads/2026/03/name-card-100x100.jpg 100w" sizes="(max-width:767px) 46vw, (max-width:1023px) 31vw, 290px" alt="In name card danh thiếp nhanh giá rẻ, nhiều loại chất liệu" width="875" height="869" loading="lazy" decoding="async"><div class="ist-svc-body"><h3 class="ist-svc-title"><a href="https://insieutoc.vn/in-name-card/">In Name card</a></h3><p class="ist-svc-desc">In name card giúp tạo ấn tượng cá nhân và mở rộng quan hệ kinh doanh.<span class="ist-svc-rest"> Danh thiếp sang trọng, giấy cứng cáp thể hiện đẳng cấp riêng biệt của chủ sở hữu.</span></p><span class="ist-svc-more" aria-hidden="true">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
 <article class="ist-svc-card ist-c2-even" style="--c4:4;--r4:2;--c3:5;--r3:1;--c2:4;--r2:2"><img class="ist-crop-foot" src="wp-content/uploads/2025/12/in-brochure-catalogue.jpeg" alt="In brochure khổ A4" width="800" height="600" loading="lazy" decoding="async"><div class="ist-svc-body"><h3 class="ist-svc-title"><a href="https://insieutoc.vn/in-brochure-va-catalogue/">In Brochure</a></h3><p class="ist-svc-desc">In Siêu Tốc cung cấp giải pháp in ấn chất lượng, chuẩn màu để tối ưu hiệu quả marketing.</p><span class="ist-svc-more" aria-hidden="true">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
 <article class="ist-svc-card" style="--c4:5;--r4:1;--c3:6;--r3:1;--c2:5;--r2:1"><img src="wp-content/uploads/2021/10/in-nhanh-name-card.jpg" srcset="wp-content/uploads/2021/10/in-nhanh-name-card.jpg 600w, wp-content/uploads/2021/10/in-nhanh-name-card-510x388.jpg 510w" sizes="(max-width:767px) 46vw, (max-width:1023px) 31vw, 290px" alt="" width="600" height="456" loading="lazy" decoding="async"><div class="ist-svc-body"><h3 class="ist-svc-title"><a href="https://insieutoc.vn/in-phieu-bao-hanh/">In phiếu bảo hành</a></h3><p class="ist-svc-desc">In phiếu bảo hành giúp xây dựng lòng tin và khẳng định chất lượng doanh nghiệp.<span class="ist-svc-rest"> Giấy in dày dặn, mực rõ nét đảm bảo phiếu lưu giữ lâu dài không phai.</span></p><span class="ist-svc-more" aria-hidden="true">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
@@ -5769,9 +5781,10 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
   // mobile: chạm lần 1 mở mô tả, chạm lần 2 vào thẻ đang mở mới đi tới trang dịch vụ
   function closeAll(except){ t.querySelectorAll('.ist-svc-card.is-open').forEach(function(c){ if(c!==except) c.classList.remove('is-open'); }); }
   t.addEventListener('click',function(e){
-    var a=e.target.closest('.ist-svc-title a'); if(!a || !mob.matches) return;
-    var c=a.closest('.ist-svc-card'); if(c.classList.contains('is-open')) return;
-    e.preventDefault(); closeAll(c); c.classList.add('is-open');
+    var c=e.target.closest('.ist-svc-card'); if(!c || !mob.matches) return;
+    var a=c.querySelector('.ist-svc-title a');
+    if(!c.classList.contains('is-open')){ e.preventDefault(); closeAll(c); c.classList.add('is-open'); return; }
+    if(!e.target.closest('a')) location.href=a.href;  // chạm vào phần mô tả của thẻ đang mở cũng đi tới trang
   });
   document.addEventListener('click',function(e){ if(!t.contains(e.target)) closeAll(); });
   arrows.forEach(function(b){ b.addEventListener('click',function(){ t.scrollBy({left: step()*(+b.getAttribute('data-dir'))}); }); });
