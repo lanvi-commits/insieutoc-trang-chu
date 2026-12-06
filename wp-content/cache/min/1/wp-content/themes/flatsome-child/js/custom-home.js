@@ -1,0 +1,2 @@
+jQuery(document).ready(function($){function checkScreenSize(){var width=$(window).width();if(width>=1025){$('.showForTablet, .showForMobile').remove()}else if(width>=768&&width<=1024){$('.showForDesk, .showForMobile').remove()}else{$('.showForDesk, .showForTablet').remove()}}
+checkScreenSize();$(window).resize(checkScreenSize)})
