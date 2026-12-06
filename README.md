@@ -39,8 +39,9 @@ Script `hero_fix.py` (chạy sau `semantic_fix.py`) thay dải H1 bằng hero m�
 
 Script `services_fix.py` (chạy sau `hero_fix.py`) thay slider Flatsome của 17 thẻ dịch vụ bằng thẻ ảnh dọc theo mẫu khách gửi: ảnh 3:4, lớp tối dần ở đáy, tiêu đề in hoa trắng. Rê chuột/tab vào thẻ thì viền xanh #1673DD, hiện câu mô tả + "Xem dịch vụ →" (màn cảm ứng hiện sẵn). Cả thẻ bấm được (link nằm ở H3).
 
-- Desktop: 8 thẻ (4 cột × 2 hàng), mũi tên trượt 1 cột, 9 thẻ còn lại hiện dần. Tablet: 6 thẻ (3 × 2). Mobile: 1 hàng vuốt ngang.
-- Ảnh, tiêu đề, link, câu mô tả lấy nguyên từ 17 thẻ cũ; thứ tự trong mã nguồn giữ 1 → 17.
+- Desktop: 8 thẻ (4 cột × 2 hàng), cỡ thẻ co theo chiều cao màn hình để 2 hàng vừa 1 màn; mũi tên trượt 1 cột, 10 thẻ còn lại hiện dần. Tablet: 6 thẻ (3 × 2). Mobile: 1 hàng vuốt ngang.
+- 8 thẻ đầu = 7 dịch vụ chính theo thứ tự menu "Dịch vụ" (Decal, Tem nhãn, Catalogue, Túi giấy, Tờ rơi, Hộp giấy, Name card) + **In Brochure**; 10 thẻ còn lại giữ thứ tự cũ. Ảnh, tiêu đề, link, mô tả lấy nguyên từ thẻ cũ.
+- **In Brochure:** site chưa có trang dịch vụ riêng (`/in-brochure/` = 404) → link tạm bài `/in-brochure-va-catalogue/`, ảnh + câu mô tả lấy từ bài đó. Cần trang dịch vụ thật.
 - Slider tự viết (cuộn ngang + scroll-snap, JS thuần), không tự chạy; chấm vị trí cùng kiểu viên nhộng với slider hero.
 
 Thứ tự dựng lại: `mirror.py` → `patch.py` → `semantic_fix.py` → `hero_fix.py` → `services_fix.py`.
