@@ -27,7 +27,7 @@ Kết quả: 1 H1 · 13 H2 · 40 H3 (trước 87 trong mã nguồn) · 0 H5 · k
 
 ## Hero mới theo mẫu khách gửi (06/12/2026)
 
-Script `hero_fix.py` (chạy sau `semantic_fix.py`) thay dải H1 bằng hero mới. Slider banner 3 ảnh giữ nguyên ở trên cùng (vẫn là slider), hero nằm ngay dưới; khung form bo kín 4 góc.
+Script `hero_fix.py` (chạy sau `semantic_fix.py`) thay dải H1 bằng hero mới. Slider banner 3 ảnh chạy làm **nền của hero** (autoplay 6 giây, phủ lớp trắng mờ; tắt nút/chấm/kéo/Tab vì là nền trang trí); khung form bo kín 4 góc.
 
 - Badge đánh giá Google để `[confirm]` (chưa có số sao/lượt đánh giá thật).
 - H1 "In Siêu Tốc VN: In ấn nhanh, giá rẻ, giao tận nơi TP.HCM"; đoạn giới thiệu, 6 ưu điểm + chú thích ⓘ, "50.000+ khách hàng · 200.000+ đơn" đều lấy từ nội dung đang có trên trang.
