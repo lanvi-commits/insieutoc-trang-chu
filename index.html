@@ -2216,77 +2216,11 @@ table th, table td {
 /* CHANGE #svc-gap-bottom: rút khoảng trắng tới "ẤN PHẨM NỔI BẬT" 100 -> ~50px (user 06/12) */
 section#section_358545848{padding-bottom:0}
 section#section_453748564{padding-top:20px}
-</style>
-<style id="ist-feat-css">
-/* CHANGE #featured: tokens cùng hệ hero / dịch vụ (màu site live) */
-.ist-feat{
-  --brand-primary:#1673DD; --brand-primary-dark:#0B4FA8; --brand-surface:#FFFFFF; --brand-panel:#EEF3FB; --brand-line:#D9E2EC;
-  --brand-ink:#111827; --brand-muted:#4B5563; --brand-card-edge:rgba(11,79,168,.12); --brand-radius-lg:20px; --brand-radius:14px;
-  margin:8px 0 10px; text-align:left; font-family:Montserrat,sans-serif; color:var(--brand-ink);
-}
-.ist-feat-tabs{display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:0 0 26px}
-.ist-feat .ist-feat-tab{margin:0; min-height:44px; padding:0 20px; border:1px solid var(--brand-line); border-radius:999px; background:var(--brand-surface);
-  color:var(--brand-ink); font:700 14px/1 Montserrat,sans-serif; letter-spacing:.04em; text-transform:uppercase; cursor:pointer}
-.ist-feat .ist-feat-tab:hover{border-color:var(--brand-primary); color:var(--brand-primary)}
-.ist-feat .ist-feat-tab[aria-selected=true]{background:var(--brand-primary); border-color:var(--brand-primary); color:var(--brand-surface)}
-.ist-feat .ist-feat-tab:focus-visible{outline:2px solid var(--brand-primary); outline-offset:2px}
-.ist-feat-panel{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:28px; align-items:start}
-.ist-feat-panel[hidden]{display:none}
-.ist-feat-media{position:relative; aspect-ratio:4/3; overflow:hidden; border-radius:var(--brand-radius-lg); border:2px solid var(--brand-card-edge); background:var(--brand-panel)}
-.ist-feat-media img{position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:0% 0%}
-.ist-feat-media img.ist-crop-foot-lg{height:120%}
-.ist-feat-intro{padding:18px 2px 0}
-.ist-feat .ist-feat-kicker{margin:0 0 6px; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand-primary)}
-.ist-feat .ist-feat-desc{margin:0; font-size:15px; line-height:1.6; color:var(--brand-muted)}
-.ist-feat-cta{display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin-top:16px}
-.ist-feat .ist-feat-btn{display:inline-flex; align-items:center; min-height:46px; padding:0 22px; border-radius:var(--brand-radius); color:var(--brand-surface);
-  background:linear-gradient(90deg, var(--brand-primary), var(--brand-primary-dark)); font-size:15px; font-weight:700; text-decoration:none}
-.ist-feat .ist-feat-more{display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:14px; font-weight:700; color:var(--brand-primary); text-decoration:none}
-.ist-feat svg{width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
-.ist-feat-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none}
-.ist-feat ul.ist-feat-list{margin:0; padding:0}
-.ist-feat ul.ist-feat-list li{margin:0; padding:0; list-style:none}  /* theme thụt lề li 1.3em */
-.ist-feat .ist-feat-item{display:flex; align-items:center; gap:14px; height:100%; min-height:80px; padding:10px 14px 10px 10px; border:1px solid var(--brand-line);
-  border-radius:var(--brand-radius); background:var(--brand-surface); color:var(--brand-ink); text-decoration:none}
-.ist-feat-thumb{width:56px; height:56px; flex:none; overflow:hidden; border-radius:10px; background:var(--brand-panel)}
-.ist-feat-thumb img{display:block; width:100%; height:100%; object-fit:cover}
-.ist-feat .ist-feat-name{flex:1; margin:0; font-size:15px; line-height:1.35; font-weight:600; text-transform:none; color:inherit;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-.ist-feat-item svg{color:var(--brand-primary)}
-.ist-feat .ist-feat-item:hover{border-color:var(--brand-primary); background:var(--brand-panel)}
-.ist-feat .ist-feat-item:focus-visible, .ist-feat .ist-feat-btn:focus-visible, .ist-feat .ist-feat-more:focus-visible{outline:2px solid var(--brand-primary); outline-offset:2px}
-/* CHANGE #img-zoom: ảnh phóng nhẹ khi rê chuột — khối này + ảnh bài blog + ảnh bài báo chí (theme chưa có) (user 06/12) */
+/* CHANGE #img-zoom: ảnh bài blog + ảnh bài báo chí phóng nhẹ khi rê chuột (user 06/12; theme chưa có) */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .ist-feat-media img, .ist-feat-thumb img, .box-blog-post .image-cover img, article[aria-label^="Bài viết về In Siêu Tốc"] .img-inner img{transition:transform .5s ease-out}
+  .box-blog-post .image-cover img, article[aria-label^="Bài viết về In Siêu Tốc"] .img-inner img{transition:transform .5s ease-out}
   article[aria-label^="Bài viết về In Siêu Tốc"] .img-inner{overflow:hidden}
-  .ist-feat-media:hover img{transform:scale(1.04)}
-  .ist-feat-item:hover .ist-feat-thumb img, .ist-feat-item:focus-visible .ist-feat-thumb img{transform:scale(1.08)}
   .box-blog-post:hover .image-cover img, article[aria-label^="Bài viết về In Siêu Tốc"]:hover .img-inner img{transform:scale(1.04)}
-}
-@media (prefers-reduced-motion:no-preference){
-  .ist-feat-tab, .ist-feat-item{transition:background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out}
-  .ist-feat-item svg, .ist-feat-more svg{transition:transform .2s ease-out}
-  .ist-feat-item:hover svg, .ist-feat-more:hover svg{transform:translateX(3px)}
-}
-@media (max-width:1023px){
-  .ist-feat-panel{grid-template-columns:1fr; gap:20px}
-  .ist-feat-hero{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:20px; align-items:center}
-  .ist-feat-intro{padding:0}
-}
-@media (max-width:767px){
-  /* tab thành dãy chip vuốt ngang */
-  .ist-feat-tabs{flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scrollbar-width:none; margin:0 -15px 18px; padding:2px 15px}
-  .ist-feat-tabs::-webkit-scrollbar{display:none}
-  .ist-feat .ist-feat-tab{flex:none; padding:0 16px; font-size:13px}
-  .ist-feat-hero{grid-template-columns:1fr; gap:0}
-  .ist-feat-media{aspect-ratio:16/9}
-  .ist-feat-intro{padding-top:14px}
-  .ist-feat .ist-feat-desc{font-size:14px}
-  .ist-feat-cta{gap:4px 16px}
-  .ist-feat .ist-feat-btn{flex:1 1 100%; justify-content:center}
-  .ist-feat-list{grid-template-columns:1fr; gap:10px}
-  .ist-feat .ist-feat-item{min-height:72px}
-  .ist-feat .ist-feat-name{font-size:14px}
 }
 </style>
 </head>
@@ -2743,76 +2677,853 @@ sales.insieutoc@gmail.com
 			
 			
 
-		<!-- CHANGE #featured: 6 tab, mỗi tab ảnh + mô tả + CTA Zalo + đủ danh sách loại con, bỏ slider (user 06/12) -->
-<div class="ist-feat">
-<div class="ist-feat-tabs" role="tablist" aria-label="Chọn nhóm ấn phẩm"><button type="button" role="tab" class="ist-feat-tab" id="ist-ft-decal" aria-controls="ist-fp-decal" aria-selected="true" tabindex="0">In decal</button><button type="button" role="tab" class="ist-feat-tab" id="ist-ft-tem-nhan" aria-controls="ist-fp-tem-nhan" aria-selected="false" tabindex="-1">In tem nhãn</button><button type="button" role="tab" class="ist-feat-tab" id="ist-ft-to-roi" aria-controls="ist-fp-to-roi" aria-selected="false" tabindex="-1">In tờ rơi</button><button type="button" role="tab" class="ist-feat-tab" id="ist-ft-hop-giay" aria-controls="ist-fp-hop-giay" aria-selected="false" tabindex="-1">In hộp giấy</button><button type="button" role="tab" class="ist-feat-tab" id="ist-ft-tui-giay" aria-controls="ist-fp-tui-giay" aria-selected="false" tabindex="-1">In túi giấy</button><button type="button" role="tab" class="ist-feat-tab" id="ist-ft-catalogue" aria-controls="ist-fp-catalogue" aria-selected="false" tabindex="-1">In catalogue</button></div>
-<div class="ist-feat-panel" role="tabpanel" id="ist-fp-decal" aria-labelledby="ist-ft-decal">
-<div class="ist-feat-hero"><div class="ist-feat-media"><img src="wp-content/uploads/2026/03/in-decal.jpg" srcset="wp-content/uploads/2026/03/in-decal.jpg 875w, wp-content/uploads/2026/03/in-decal-768x763.jpg 768w, wp-content/uploads/2026/03/in-decal-510x507.jpg 510w, wp-content/uploads/2026/03/in-decal-100x100.jpg 100w" alt="In decal tem nhãn dán chống nước, chất lượng bền màu" width="875" height="869" sizes="(max-width:767px) 92vw, (max-width:1023px) 40vw, 480px" loading="lazy" decoding="async"></div><div class="ist-feat-intro"><p class="ist-feat-kicker">9 loại in decal đang nhận in</p><p class="ist-feat-desc">Dịch vụ in decal sắc nét, bám dính tốt trên mọi chất liệu giúp tem nhãn bền màu, nâng tầm thẩm mỹ và chuyên nghiệp cho thương hiệu của bạn.</p><div class="ist-feat-cta"><a class="ist-feat-btn" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Báo giá in decal qua Zalo</a><a class="ist-feat-more" href="https://insieutoc.vn/in-decal/">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
-<ul class="ist-feat-list" aria-label="Các loại in decal">
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-decal-7-mau/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/05/decal-7-mau-dung-1-lan-247x296.jpg" alt="Miếng dán dùng được duy nhất một lần không sợ bị làm giả" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Decal 7 Màu</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-decal-chat-luong-cao/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/10/in-tem-decal-chat-luong-cao-247x296.jpg" alt="dịch vụ in decal chất lượng" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In decal chất lượng cao</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-decal-lay-ngay/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/09/in-sieu-toc-cung-cap-dich-vu-in-decal-lay-ngay-247x296.jpg" alt="Dịch vụ in decal lấy liền" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Decal Lấy Ngay</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-decal-logo/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/05/decal-logo-giay-kraft-dep-co-dien-247x296.jpg" alt="mẫu logo giấy kraft đẹp cổ điển" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Decal Logo – In Logo dán</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-decal-sticker/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2026/11/in-decal-sticker-anh-bia-247x296.webp" alt="Nền họa tiết xanh trắng kèm tiêu đề dịch vụ in sticker lẻ" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Decal Sticker</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-decal-sua/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/04/in-decal-sua-1-247x296.jpg" alt="in decal sữa" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Decal Sữa Giá Rẻ</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-decal-trang-tri/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/04/decal-trang-tri-de-su-dung-247x296.jpg" alt="decal trang trí dễ thi công và sử dụng" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Decal Trang Trí</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-decal-trong/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2026/11/in-decal-trong-anh-bia-247x296.webp" alt="Decal trong in hình bộ ấm trà và cà phê dán trên cửa kính quán" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In decal trong</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-decal-mo/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/05/in-decal-mo-tao-khong-gian-rieng-tu-2-247x296.jpg" alt="Decal mờ tạo không gian riêng tư" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In decal mờ</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-</ul>
+		<div class="tabbed-content home-category-tab">
+			
+			<ul class="nav nav-line-bottom nav-uppercase nav-size-xlarge nav-left" role="tablist"><li id="tab-in-decal" class="tab active has-icon" role="presentation"><a href="#tab_in-decal" role="tab" aria-selected="true" aria-controls="tab_in-decal"><span>In decal</span></a></li>
+<li id="tab-in-tem-nhãn" class="tab has-icon" role="presentation"><a href="#tab_in-tem-nhãn" tabindex="-1" role="tab" aria-selected="false" aria-controls="tab_in-tem-nhãn"><span>In tem nhãn</span></a></li>
+<li id="tab-in-tờ-rơi" class="tab has-icon" role="presentation"><a href="#tab_in-tờ-rơi" tabindex="-1" role="tab" aria-selected="false" aria-controls="tab_in-tờ-rơi"><span>In tờ rơi</span></a></li>
+<li id="tab-in-hộp-giấy" class="tab has-icon" role="presentation"><a href="#tab_in-hộp-giấy" tabindex="-1" role="tab" aria-selected="false" aria-controls="tab_in-hộp-giấy"><span>In hộp giấy</span></a></li>
+<li id="tab-in-túi-giấy" class="tab has-icon" role="presentation"><a href="#tab_in-túi-giấy" tabindex="-1" role="tab" aria-selected="false" aria-controls="tab_in-túi-giấy"><span>In túi giấy</span></a></li>
+<li id="tab-in-catalouge" class="tab has-icon" role="presentation"><a href="#tab_in-catalouge" tabindex="-1" role="tab" aria-selected="false" aria-controls="tab_in-catalouge"><span>In catalouge</span></a></li></ul><div class="tab-panels"><div id="tab_in-decal" class="panel active entry-content" role="tabpanel" aria-labelledby="tab-in-decal">
+	
+  
+    <div class="row  equalize-box large-columns-4 medium-columns-3 small-columns-2 row-small has-shadow row-box-shadow-1 row-box-shadow-2-hover slider row-slider slider-nav-simple slider-nav-push"  data-flickity-options='{&quot;imagesLoaded&quot;: true, &quot;groupCells&quot;: &quot;100%&quot;, &quot;dragThreshold&quot; : 5, &quot;cellAlign&quot;: &quot;left&quot;,&quot;wrapAround&quot;: true,&quot;prevNextButtons&quot;: true,&quot;percentPosition&quot;: true,&quot;pageDots&quot;: true, &quot;rightToLeft&quot;: false, &quot;autoPlay&quot; : false}' >
+
+  
+	     <div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
 </div>
-<div class="ist-feat-panel" role="tabpanel" id="ist-fp-tem-nhan" aria-labelledby="ist-ft-tem-nhan" hidden>
-<div class="ist-feat-hero"><div class="ist-feat-media"><img src="wp-content/uploads/2026/03/tem-nhan.jpg" srcset="wp-content/uploads/2026/03/tem-nhan.jpg 875w, wp-content/uploads/2026/03/tem-nhan-768x763.jpg 768w, wp-content/uploads/2026/03/tem-nhan-510x507.jpg 510w, wp-content/uploads/2026/03/tem-nhan-100x100.jpg 100w" alt="In tem nhãn sản phẩm, nhãn dán thương hiệu theo số lượng" width="875" height="869" sizes="(max-width:767px) 92vw, (max-width:1023px) 40vw, 480px" loading="lazy" decoding="async"></div><div class="ist-feat-intro"><p class="ist-feat-kicker">5 loại in tem nhãn đang nhận in</p><p class="ist-feat-desc">In tem nhãn sắc nét giúp sản phẩm dễ nhận diện và chuyên nghiệp hơn. Chúng tôi cam kết màu sắc trung thực và độ bền cao trên mọi bề mặt.</p><div class="ist-feat-cta"><a class="ist-feat-btn" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Báo giá in tem nhãn qua Zalo</a><a class="ist-feat-more" href="https://insieutoc.vn/in-tem-nhan/">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
-<ul class="ist-feat-list" aria-label="Các loại in tem nhãn">
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-tem-nhan-san-pham/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/10/in-tem-nhan-cho-san-pham-gia-re-247x296.jpg" alt="in tem nhãn cho sản phẩm giá rẻ" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Tem Nhãn Sản Phẩm</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-tem-nhan-so-luong-it/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/04/mau-tem-nhan-tron-247x296.jpg" alt="mẫu tem nhãn tròn" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In tem nhãn số lượng ít , in decal số lượng ít</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-nhan-mac-bao-bi/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2023/06/in-tem-nhan-bao-bi-247x296.jpg" alt="in tem nhãn bao bì - In Siêu Tốc" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Tem Nhãn Dán Bao Bì</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-nhan-mac/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/08/in-tem-nhan-mac-247x296.jpg" alt="in tem nhãn mác - In Siêu Tốc" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Tem Nhãn Mác Decal</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-tem-nhan-ma-vach/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2025/11/decal-in-tem-nhan-ma-vach-gia-re-247x296.jpg" alt="Các mẫu tem nhãn mã vạch đa dạng kích thước trên cuộn và tờ rời" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In tem nhãn mã vạch</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-</ul>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-decal-7-mau/" aria-label="In Decal 7 Màu">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Decal 7 màu dùng làm tem chống hàng giả" data-lazy-src="wp-content/uploads/2021/05/decal-7-mau-tem-chong-hang-gia-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/05/decal-7-mau-tem-chong-hang-gia-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="Decal 7 màu dùng làm tem chống hàng giả" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Miếng dán dùng được duy nhất một lần không sợ bị làm giả" data-lazy-src="wp-content/uploads/2021/05/decal-7-mau-dung-1-lan-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/05/decal-7-mau-dung-1-lan-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Miếng dán dùng được duy nhất một lần không sợ bị làm giả" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-decal-7-mau/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Decal 7 Màu</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
 </div>
-<div class="ist-feat-panel" role="tabpanel" id="ist-fp-to-roi" aria-labelledby="ist-ft-to-roi" hidden>
-<div class="ist-feat-hero"><div class="ist-feat-media"><img src="wp-content/uploads/2026/03/to-roi.jpg" srcset="wp-content/uploads/2026/03/to-roi.jpg 875w, wp-content/uploads/2026/03/to-roi-768x763.jpg 768w, wp-content/uploads/2026/03/to-roi-510x507.jpg 510w, wp-content/uploads/2026/03/to-roi-100x100.jpg 100w" alt="In tờ rơi quảng cáo, tờ gấp giá rẻ, giao hàng nhanh" width="875" height="869" sizes="(max-width:767px) 92vw, (max-width:1023px) 40vw, 480px" loading="lazy" decoding="async"></div><div class="ist-feat-intro"><p class="ist-feat-kicker">5 loại in tờ rơi đang nhận in</p><p class="ist-feat-desc">In tờ rơi là giải pháp tiếp thị trực tiếp nhanh chóng, tiết kiệm chi phí. Thiết kế bắt mắt, in ấn sắc nét giúp thông điệp tiếp cận khách hàng hiệu quả.</p><div class="ist-feat-cta"><a class="ist-feat-btn" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Báo giá in tờ rơi qua Zalo</a><a class="ist-feat-more" href="https://insieutoc.vn/in-to-roi/">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
-<ul class="ist-feat-list" aria-label="Các loại in tờ rơi">
-<li><a class="ist-feat-item" href="https://insieutoc.vn/bao-gia-in-to-roi-a4/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2023/06/bao-gia-in-to-roi-a4-247x296.jpg" alt="báo giá in tờ rơi a4 - In Siêu Tốc" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">Bảng giá in tờ rơi A4 giá rẻ tận xưởng cập nhật mới nhất</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-to-roi-a5/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2023/06/in-to-roi-a5-gia-re-247x296.jpg" alt="in to roi a5 gia re - In Siêu Tốc" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">Báo Giá In Tờ Rơi A5 Giá Rẻ | [Cập Nhật Mới Nhất 2025]</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-to-roi-so-luong-it/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2023/06/in-to-roi-so-luong-it-tai-tphcm-247x296.jpg" alt="in tờ rơi số lượng ít tại tphcm" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Tờ Rơi Số Lượng Ít</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-to-roi-so-luong-lon/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2024/12/in-to-roi-so-luong-lon-dep-1-247x296.jpg" alt="in tờ rơi số lượng lớn đẹp" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In tờ rơi số lượng lớn</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-to-roi-leaflet/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2024/12/in-to-roi-leaflet-chat-luong-3-247x296.jpg" alt="" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In tờ rơi leaflet</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-</ul>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-decal-chat-luong-cao/" aria-label="In decal chất lượng cao">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="dịch vụ in decal chất lượng cao" data-lazy-src="wp-content/uploads/2021/10/dich-vu-in-decal-chat-luong-cao-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/10/dich-vu-in-decal-chat-luong-cao-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="dịch vụ in decal chất lượng cao" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="dịch vụ in decal chất lượng" data-lazy-src="wp-content/uploads/2021/10/in-tem-decal-chat-luong-cao-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/10/in-tem-decal-chat-luong-cao-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="dịch vụ in decal chất lượng" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-decal-chat-luong-cao/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In decal chất lượng cao</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
 </div>
-<div class="ist-feat-panel" role="tabpanel" id="ist-fp-hop-giay" aria-labelledby="ist-ft-hop-giay" hidden>
-<div class="ist-feat-hero"><div class="ist-feat-media"><img class="ist-crop-foot-lg" src="wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham-.jpg" srcset="wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham-.jpg 800w, wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham--510x340.jpg 510w, wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham--768x512.jpg 768w" alt="hộp giấy mỹ phẩm số lượng ít" width="800" height="533" sizes="(max-width:767px) 92vw, (max-width:1023px) 40vw, 480px" loading="lazy" decoding="async"></div><div class="ist-feat-intro"><p class="ist-feat-kicker">6 loại in hộp giấy đang nhận in</p><p class="ist-feat-desc">In hộp giấy cứng cáp giúp bảo vệ hàng hóa và tạo ấn tượng mạnh mẽ. Thiết kế tinh tế, sang trọng góp phần tôn vinh giá trị sản phẩm của bạn.</p><div class="ist-feat-cta"><a class="ist-feat-btn" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Báo giá in hộp giấy qua Zalo</a><a class="ist-feat-more" href="https://insieutoc.vn/in-hop-giay/">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
-<ul class="ist-feat-list" aria-label="Các loại in hộp giấy">
-<li><a class="ist-feat-item" href="https://insieutoc.vn/hop-giay-dung-qua/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/06/ban-hop-dung-qua-tang-247x296.jpg" alt="Mẫu hộp gấp gắn nam châm" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">Hộp giấy đựng quà</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-hop-giay-my-pham/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/04/in-hop-giay-my-pham-so-luong-it-HCM-247x296.jpg" alt="In hộp giấy mỹ phẩm giá rẻ - đẹp - chất lượng" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Hộp Giấy Mỹ Phẩm</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/hop-giay-dung-giay/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/05/in-hop-giay-dung-giay-gia-si-247x296.jpg" alt="In hộp giấy đựng giày giá sỉ" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Hộp Giấy Đựng Giày</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-hop-giay-so-luong-it-tphcm/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/10/in-sieu-toc-nhan-in-hop-giay-so-luong-it-tai-tp-hcm-247x296.jpg" alt="" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Hộp Giấy Số Lượng Ít</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-hop-giay-kraft/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2023/04/thiet-ke-hop-giay-kraft-nho-gon-don-gian-247x296.jpg" alt="" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Hộp Giấy Kraft</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-hop-giay-dung-banh/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2025/12/in-bao-bi-dung-banh-247x296.jpeg" alt="In hộp giấy đựng bánh giúp thương hiệu nổi bật tiết kiệm chi phí và thời gian nhanh" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In hộp giấy đựng bánh</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-</ul>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-decal-lay-ngay/" aria-label="In Decal Lấy Ngay">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="decal sticker tròn" data-lazy-src="wp-content/uploads/2021/09/decal-nhan-sticker-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/09/decal-nhan-sticker-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="decal sticker tròn" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Dịch vụ in decal lấy liền" data-lazy-src="wp-content/uploads/2021/09/in-sieu-toc-cung-cap-dich-vu-in-decal-lay-ngay-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/09/in-sieu-toc-cung-cap-dich-vu-in-decal-lay-ngay-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Dịch vụ in decal lấy liền" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-decal-lay-ngay/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Decal Lấy Ngay</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
 </div>
-<div class="ist-feat-panel" role="tabpanel" id="ist-fp-tui-giay" aria-labelledby="ist-ft-tui-giay" hidden>
-<div class="ist-feat-hero"><div class="ist-feat-media"><img src="wp-content/uploads/2026/03/tui-giay.jpg" srcset="wp-content/uploads/2026/03/tui-giay.jpg 875w, wp-content/uploads/2026/03/tui-giay-768x763.jpg 768w, wp-content/uploads/2026/03/tui-giay-510x507.jpg 510w, wp-content/uploads/2026/03/tui-giay-100x100.jpg 100w" alt="In túi giấy đựng hàng theo kích thước, in logo thương hiệu" width="875" height="869" sizes="(max-width:767px) 92vw, (max-width:1023px) 40vw, 480px" loading="lazy" decoding="async"></div><div class="ist-feat-intro"><p class="ist-feat-kicker">6 loại in túi giấy đang nhận in</p><p class="ist-feat-desc">In túi giấy sang trọng không chỉ nâng cao giá trị sản phẩm mà còn quảng bá thương hiệu hiệu quả. Chúng tôi sử dụng chất liệu bền bỉ, thân thiện môi trường.</p><div class="ist-feat-cta"><a class="ist-feat-btn" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Báo giá in túi giấy qua Zalo</a><a class="ist-feat-more" href="https://insieutoc.vn/in-tui-giay-gia-re/">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
-<ul class="ist-feat-list" aria-label="Các loại in túi giấy">
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-tui-giay-cao-cap/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/06/mau-tui-giay-cao-cap-247x296.jpg" alt="Nhận in túi giấy cao cấp - in đẹp - nhanh chóng" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In túi giấy cao cấp</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-tui-giay-dung-banh-mi/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/06/tui-giay-dung-banh-mi-thiet-ke-da-dang-247x296.jpg" alt="Mẫu túi giấy đựng bánh mì phổ biến" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In túi giấy đựng bánh mì</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-tui-giay-kraft/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/04/in-tui-giay-kraft-gia-re-tphcm-1-247x296.jpg" alt="in túi giấy kraft giá rẻ tphcm - In Siêu Tốc" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Túi Giấy Kraft</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-tui-giay-so-luong-it/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/04/mau-tui-giay-so-luong-it-247x296.jpg" alt="mẫu túi giấy số lượng ít" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In túi giấy số lượng ít</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/tui-giay-dung-my-pham/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/11/mau-sac-va-hoa-tiet-tui-dung-my-pham-247x296.jpg" alt="màu sắc và họa tiết đẹp mắt" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">Túi giấy đựng mỹ phẩm</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/tui-giay-in-logo/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2023/08/in-logo-len-tui-giay-247x296.jpg" alt="in logo lên túi giấy - In Siêu Tốc" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">Túi Giấy In Logo</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-</ul>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-decal-logo/" aria-label="In Decal Logo - In Logo dán">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Thiết kế logo phù hợp với nhiều lĩnh vực kinh doanh" data-lazy-src="wp-content/uploads/2021/05/thiet-ke-decal-logo-khong-gioi-han-linh-vuc-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/05/thiet-ke-decal-logo-khong-gioi-han-linh-vuc-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="Thiết kế logo phù hợp với nhiều lĩnh vực kinh doanh" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="mẫu logo giấy kraft đẹp cổ điển" data-lazy-src="wp-content/uploads/2021/05/decal-logo-giay-kraft-dep-co-dien-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/05/decal-logo-giay-kraft-dep-co-dien-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="mẫu logo giấy kraft đẹp cổ điển" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-decal-logo/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Decal Logo &#8211; In Logo dán</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
 </div>
-<div class="ist-feat-panel" role="tabpanel" id="ist-fp-catalogue" aria-labelledby="ist-ft-catalogue" hidden>
-<div class="ist-feat-hero"><div class="ist-feat-media"><img src="wp-content/uploads/2020/10/mau-in-catalogue-xay-dung.jpg" srcset="wp-content/uploads/2020/10/mau-in-catalogue-xay-dung.jpg 800w, wp-content/uploads/2020/10/mau-in-catalogue-xay-dung-510x363.jpg 510w, wp-content/uploads/2020/10/mau-in-catalogue-xay-dung-768x546.jpg 768w" alt="nội dung catalogue xây dựng" width="800" height="569" sizes="(max-width:767px) 92vw, (max-width:1023px) 40vw, 480px" loading="lazy" decoding="async"></div><div class="ist-feat-intro"><p class="ist-feat-kicker">5 loại in catalogue đang nhận in</p><p class="ist-feat-desc">In catalogue giúp giới thiệu trọn vẹn sản phẩm, dịch vụ đến đối tác. Ấn phẩm chỉn chu, màu sắc chuẩn xác giúp thuyết phục khách hàng chốt đơn nhanh chóng.</p><div class="ist-feat-cta"><a class="ist-feat-btn" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Báo giá in catalogue qua Zalo</a><a class="ist-feat-more" href="https://insieutoc.vn/in-catalogue/">Xem dịch vụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
-<ul class="ist-feat-list" aria-label="Các loại in catalogue">
-<li><a class="ist-feat-item" href="https://insieutoc.vn/catalogue-spa/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/04/mau-catalogue-spa-doc-dao-247x296.jpg" alt="mẫu catalogue spa độc đáo" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">Catalogue Spa</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/catalogue-thoi-trang/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2021/04/mau-catalogue-thoi-trang-doc-dao-1-247x296.jpg" alt="" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">Catalogue thời trang</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-catalogue-lay-ngay/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2024/12/mau-in-catalogue-lay-lien-doc-dao-1-1-247x296.jpg" alt="mẫu in catalogue lấy liền độc đáo" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In catalogue lấy ngay</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-catalogue-a5/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2026/11/in-catalogue-kho-a5-anh-bia-247x296.webp" alt="Catalogue du lịch mở trang với ảnh phong cảnh và biển" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Catalogue A5</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a class="ist-feat-item" href="https://insieutoc.vn/in-catalogue-bia-cung/"><span class="ist-feat-thumb"><img src="wp-content/uploads/2023/08/co-so-in-catalogue-bia-cung-1-247x296.jpg" alt="cơ sở in catalogue bìa cứng" width="56" height="56" loading="lazy" decoding="async"></span><h3 class="ist-feat-name">In Catalogue Bìa Cứng</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-</ul>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-decal-sticker/" aria-label="In Decal Sticker">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="cuộn nhãn sticker decal lẻ" data-lazy-src="wp-content/uploads/2021/09/in-decal-sticker-le-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/09/in-decal-sticker-le-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="cuộn nhãn sticker decal lẻ" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Nền họa tiết xanh trắng kèm tiêu đề dịch vụ in sticker lẻ" data-lazy-src="wp-content/uploads/2026/11/in-decal-sticker-anh-bia-247x296.webp" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2026/11/in-decal-sticker-anh-bia-247x296.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Nền họa tiết xanh trắng kèm tiêu đề dịch vụ in sticker lẻ" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-decal-sticker/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Decal Sticker</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
 </div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-decal-sua/" aria-label="In Decal Sữa Giá Rẻ">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="mẫu decal sữa hình tròn" data-lazy-src="wp-content/uploads/2021/04/decal-tem-nhan-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/decal-tem-nhan-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="mẫu decal sữa hình tròn" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in decal sữa" data-lazy-src="wp-content/uploads/2021/04/in-decal-sua-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/in-decal-sua-1-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in decal sữa" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-decal-sua/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Decal Sữa Giá Rẻ</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
 </div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-decal-trang-tri/" aria-label="In Decal Trang Trí">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Đề Can Trang Trí Tường Xinh Xắn" data-lazy-src="wp-content/uploads/2021/04/in-de-can-trang-tri-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/in-de-can-trang-tri-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="Đề Can Trang Trí Tường Xinh Xắn" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="decal trang trí dễ thi công và sử dụng" data-lazy-src="wp-content/uploads/2021/04/decal-trang-tri-de-su-dung-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/decal-trang-tri-de-su-dung-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="decal trang trí dễ thi công và sử dụng" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-decal-trang-tri/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Decal Trang Trí</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-decal-trong/" aria-label="In decal trong">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Mẫu decal trong dành cho các spa, thẩm mỹ viện" data-lazy-src="wp-content/uploads/2021/05/decal-trong-tham-my-vien-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/05/decal-trong-tham-my-vien-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="Mẫu decal trong dành cho các spa, thẩm mỹ viện" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Decal trong in hình bộ ấm trà và cà phê dán trên cửa kính quán" data-lazy-src="wp-content/uploads/2026/11/in-decal-trong-anh-bia-247x296.webp" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2026/11/in-decal-trong-anh-bia-247x296.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Decal trong in hình bộ ấm trà và cà phê dán trên cửa kính quán" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-decal-trong/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In decal trong</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-decal-mo/" aria-label="In decal mờ">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="in decal mờ dán kính" data-lazy-src="wp-content/uploads/2020/10/in-decal-mo-dan-kinh-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2020/10/in-decal-mo-dan-kinh-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="in decal mờ dán kính" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Decal mờ tạo không gian riêng tư" data-lazy-src="wp-content/uploads/2021/05/in-decal-mo-tao-khong-gian-rieng-tu-2-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/05/in-decal-mo-tao-khong-gian-rieng-tu-2-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Decal mờ tạo không gian riêng tư" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-decal-mo/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In decal mờ</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div></div>
+</div>
+<div id="tab_in-tem-nhãn" class="panel entry-content" role="tabpanel" aria-labelledby="tab-in-tem-nhãn">
+	
+  
+    <div class="row  equalize-box large-columns-4 medium-columns-3 small-columns-2 row-small has-shadow row-box-shadow-1 row-box-shadow-2-hover slider row-slider slider-nav-simple slider-nav-push"  data-flickity-options='{&quot;imagesLoaded&quot;: true, &quot;groupCells&quot;: &quot;100%&quot;, &quot;dragThreshold&quot; : 5, &quot;cellAlign&quot;: &quot;left&quot;,&quot;wrapAround&quot;: true,&quot;prevNextButtons&quot;: true,&quot;percentPosition&quot;: true,&quot;pageDots&quot;: true, &quot;rightToLeft&quot;: false, &quot;autoPlay&quot; : false}' >
+
+  
+	     <div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-tem-nhan-san-pham/" aria-label="In Tem Nhãn Sản Phẩm">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="in decal tem sản phẩm" data-lazy-src="wp-content/uploads/2021/10/in-decal-tem-san-pham-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/10/in-decal-tem-san-pham-1-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="in decal tem sản phẩm" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in tem nhãn cho sản phẩm giá rẻ" data-lazy-src="wp-content/uploads/2021/10/in-tem-nhan-cho-san-pham-gia-re-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/10/in-tem-nhan-cho-san-pham-gia-re-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in tem nhãn cho sản phẩm giá rẻ" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-tem-nhan-san-pham/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Tem Nhãn Sản Phẩm</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-tem-nhan-so-luong-it/" aria-label="In tem nhãn số lượng ít , in decal số lượng ít">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="tem nhãn số lượng ít hình chữ nhật" data-lazy-src="wp-content/uploads/2021/04/tem-nhan-so-luong-it-hinh-chu-nhat-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/tem-nhan-so-luong-it-hinh-chu-nhat-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="tem nhãn số lượng ít hình chữ nhật" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="mẫu tem nhãn tròn" data-lazy-src="wp-content/uploads/2021/04/mau-tem-nhan-tron-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/mau-tem-nhan-tron-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="mẫu tem nhãn tròn" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-tem-nhan-so-luong-it/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In tem nhãn số lượng ít , in decal số lượng ít</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-nhan-mac-bao-bi/" aria-label="In Tem Nhãn Dán Bao Bì">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="kiểu nhãn bao bì đơn giản" data-lazy-src="wp-content/uploads/2021/08/mau-nhan-mac-bao-bi-don-gian-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/08/mau-nhan-mac-bao-bi-don-gian-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="kiểu nhãn bao bì đơn giản" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in tem nhãn bao bì - In Siêu Tốc" data-lazy-src="wp-content/uploads/2023/06/in-tem-nhan-bao-bi-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/06/in-tem-nhan-bao-bi-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in tem nhãn bao bì - In Siêu Tốc" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-nhan-mac-bao-bi/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Tem Nhãn Dán Bao Bì</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-nhan-mac/" aria-label="In Tem Nhãn Mác Decal">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="nhãn tag treo đẹp" data-lazy-src="wp-content/uploads/2021/08/thiet-ke-nhan-treo-thanh-lich-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/08/thiet-ke-nhan-treo-thanh-lich-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="nhãn tag treo đẹp" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in tem nhãn mác - In Siêu Tốc" data-lazy-src="wp-content/uploads/2021/08/in-tem-nhan-mac-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/08/in-tem-nhan-mac-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in tem nhãn mác - In Siêu Tốc" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-nhan-mac/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Tem Nhãn Mác Decal</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-tem-nhan-ma-vach/" aria-label="In tem nhãn mã vạch">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Cuộn tem nhãn mã vạch decal xi bạc với số serial và logo thiết bị điện tử" data-lazy-src="wp-content/uploads/2025/11/in-tem-nhan-ma-vach-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2025/11/in-tem-nhan-ma-vach-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="Cuộn tem nhãn mã vạch decal xi bạc với số serial và logo thiết bị điện tử" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Các mẫu tem nhãn mã vạch đa dạng kích thước trên cuộn và tờ rời" data-lazy-src="wp-content/uploads/2025/11/decal-in-tem-nhan-ma-vach-gia-re-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2025/11/decal-in-tem-nhan-ma-vach-gia-re-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Các mẫu tem nhãn mã vạch đa dạng kích thước trên cuộn và tờ rời" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-tem-nhan-ma-vach/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In tem nhãn mã vạch</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div></div>
+</div>
+<div id="tab_in-tờ-rơi" class="panel entry-content" role="tabpanel" aria-labelledby="tab-in-tờ-rơi">
+	
+  
+    <div class="row  equalize-box large-columns-4 medium-columns-3 small-columns-2 row-small has-shadow row-box-shadow-1 row-box-shadow-2-hover slider row-slider slider-nav-simple slider-nav-push"  data-flickity-options='{&quot;imagesLoaded&quot;: true, &quot;groupCells&quot;: &quot;100%&quot;, &quot;dragThreshold&quot; : 5, &quot;cellAlign&quot;: &quot;left&quot;,&quot;wrapAround&quot;: true,&quot;prevNextButtons&quot;: true,&quot;percentPosition&quot;: true,&quot;pageDots&quot;: true, &quot;rightToLeft&quot;: false, &quot;autoPlay&quot; : false}' >
+
+  
+	     <div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/bao-gia-in-to-roi-a4/" aria-label="Bảng giá in tờ rơi A4 giá rẻ tận xưởng cập nhật mới nhất">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="dịch vụ in tờ rơi a4 tphcm" data-lazy-src="wp-content/uploads/2021/08/dich-vu-in-to-roi-a4-gia-re-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/08/dich-vu-in-to-roi-a4-gia-re-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="dịch vụ in tờ rơi a4 tphcm" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="báo giá in tờ rơi a4 - In Siêu Tốc" data-lazy-src="wp-content/uploads/2023/06/bao-gia-in-to-roi-a4-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/06/bao-gia-in-to-roi-a4-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="báo giá in tờ rơi a4 - In Siêu Tốc" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/bao-gia-in-to-roi-a4/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">Bảng giá in tờ rơi A4 giá rẻ tận xưởng cập nhật mới nhất</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-to-roi-a5/" aria-label="Báo Giá In Tờ Rơi A5 Giá Rẻ | [Cập Nhật Mới Nhất 2025]">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="bảng giá in tờ rơi a5 theo chất liệu in" data-lazy-src="wp-content/uploads/2021/08/bao-gia-in-to-roi-a5-theo-chat-lieu-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/08/bao-gia-in-to-roi-a5-theo-chat-lieu-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="bảng giá in tờ rơi a5 theo chất liệu in" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in to roi a5 gia re - In Siêu Tốc" data-lazy-src="wp-content/uploads/2023/06/in-to-roi-a5-gia-re-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/06/in-to-roi-a5-gia-re-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in to roi a5 gia re - In Siêu Tốc" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-to-roi-a5/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">Báo Giá In Tờ Rơi A5 Giá Rẻ | [Cập Nhật Mới Nhất 2025]</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-to-roi-so-luong-it/" aria-label="In Tờ Rơi Số Lượng Ít">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="in tờ rơi số lượng ít hcm" data-lazy-src="wp-content/uploads/2023/06/in-to-roi-so-luong-it-hcm-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/06/in-to-roi-so-luong-it-hcm-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="in tờ rơi số lượng ít hcm" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in tờ rơi số lượng ít tại tphcm" data-lazy-src="wp-content/uploads/2023/06/in-to-roi-so-luong-it-tai-tphcm-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/06/in-to-roi-so-luong-it-tai-tphcm-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in tờ rơi số lượng ít tại tphcm" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-to-roi-so-luong-it/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Tờ Rơi Số Lượng Ít</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-to-roi-so-luong-lon/" aria-label="In tờ rơi số lượng lớn">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="mẫu in tờ rơi số lượng lớn đẹp" data-lazy-src="wp-content/uploads/2024/12/mau-in-to-roi-so-luong-lon-dep-1-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2024/12/mau-in-to-roi-so-luong-lon-dep-1-1-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="mẫu in tờ rơi số lượng lớn đẹp" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in tờ rơi số lượng lớn đẹp" data-lazy-src="wp-content/uploads/2024/12/in-to-roi-so-luong-lon-dep-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2024/12/in-to-roi-so-luong-lon-dep-1-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in tờ rơi số lượng lớn đẹp" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-to-roi-so-luong-lon/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In tờ rơi số lượng lớn</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-to-roi-leaflet/" aria-label="In tờ rơi leaflet">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="in tờ rơi leaflet uy tín" data-lazy-src="wp-content/uploads/2024/12/in-to-roi-leaflet-uy-tin-2-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2024/12/in-to-roi-leaflet-uy-tin-2-1-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="in tờ rơi leaflet uy tín" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="" data-lazy-src="wp-content/uploads/2024/12/in-to-roi-leaflet-chat-luong-3-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2024/12/in-to-roi-leaflet-chat-luong-3-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-to-roi-leaflet/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In tờ rơi leaflet</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div></div>
+</div>
+<div id="tab_in-hộp-giấy" class="panel entry-content" role="tabpanel" aria-labelledby="tab-in-hộp-giấy">
+	
+  
+    <div class="row  equalize-box large-columns-4 medium-columns-3 small-columns-2 row-small has-shadow row-box-shadow-1 row-box-shadow-2-hover slider row-slider slider-nav-simple slider-nav-push"  data-flickity-options='{&quot;imagesLoaded&quot;: true, &quot;groupCells&quot;: &quot;100%&quot;, &quot;dragThreshold&quot; : 5, &quot;cellAlign&quot;: &quot;left&quot;,&quot;wrapAround&quot;: true,&quot;prevNextButtons&quot;: true,&quot;percentPosition&quot;: true,&quot;pageDots&quot;: true, &quot;rightToLeft&quot;: false, &quot;autoPlay&quot; : false}' >
+
+  
+	     <div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/hop-giay-dung-qua/" aria-label="Hộp giấy đựng quà">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Hộp giấy đựng quà cưới cao cấp" data-lazy-src="wp-content/uploads/2021/06/nhung-hop-qua-dep-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/06/nhung-hop-qua-dep-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="Hộp giấy đựng quà cưới cao cấp" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Mẫu hộp gấp gắn nam châm" data-lazy-src="wp-content/uploads/2021/06/ban-hop-dung-qua-tang-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/06/ban-hop-dung-qua-tang-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Mẫu hộp gấp gắn nam châm" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/hop-giay-dung-qua/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">Hộp giấy đựng quà</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-hop-giay-my-pham/" aria-label="In Hộp Giấy Mỹ Phẩm">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Vỏ hộp mỹ phẩm" data-lazy-src="wp-content/uploads/2021/05/vo-hop-my-pham-gia-re-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/05/vo-hop-my-pham-gia-re-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="Vỏ hộp mỹ phẩm" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="In hộp giấy mỹ phẩm giá rẻ - đẹp - chất lượng" data-lazy-src="wp-content/uploads/2021/04/in-hop-giay-my-pham-so-luong-it-HCM-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/in-hop-giay-my-pham-so-luong-it-HCM-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="In hộp giấy mỹ phẩm giá rẻ - đẹp - chất lượng" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-hop-giay-my-pham/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Hộp Giấy Mỹ Phẩm</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/hop-giay-dung-giay/" aria-label="In Hộp Giấy Đựng Giày">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Hộp giấy đựng giày bắt mắt" data-lazy-src="wp-content/uploads/2021/05/thiet-ke-hop-giay-dung-giay-tphcm-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/05/thiet-ke-hop-giay-dung-giay-tphcm-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="Hộp giấy đựng giày bắt mắt" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="In hộp giấy đựng giày giá sỉ" data-lazy-src="wp-content/uploads/2021/05/in-hop-giay-dung-giay-gia-si-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/05/in-hop-giay-dung-giay-gia-si-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="In hộp giấy đựng giày giá sỉ" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/hop-giay-dung-giay/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Hộp Giấy Đựng Giày</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-hop-giay-so-luong-it-tphcm/" aria-label="In Hộp Giấy Số Lượng Ít">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="hộp giấy mỹ phẩm số lượng ít" data-lazy-src="wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham--247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/10/thiet-ke-mau-va-in-hop-giay-my-pham--247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="hộp giấy mỹ phẩm số lượng ít" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="" data-lazy-src="wp-content/uploads/2021/10/in-sieu-toc-nhan-in-hop-giay-so-luong-it-tai-tp-hcm-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/10/in-sieu-toc-nhan-in-hop-giay-so-luong-it-tai-tp-hcm-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-hop-giay-so-luong-it-tphcm/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Hộp Giấy Số Lượng Ít</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-hop-giay-kraft/" aria-label="In Hộp Giấy Kraft">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="" data-lazy-src="wp-content/uploads/2023/04/hop-giay-kraft-giup-bao-ve-tot-san-pham-hang-hoa-ben-trong-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/04/hop-giay-kraft-giup-bao-ve-tot-san-pham-hang-hoa-ben-trong-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="" data-lazy-src="wp-content/uploads/2023/04/thiet-ke-hop-giay-kraft-nho-gon-don-gian-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/04/thiet-ke-hop-giay-kraft-nho-gon-don-gian-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-hop-giay-kraft/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Hộp Giấy Kraft</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-hop-giay-dung-banh/" aria-label="In hộp giấy đựng bánh">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Mẫu in hộp giấy đựng bánh dễ thương tone màu vàng" data-lazy-src="wp-content/uploads/2025/12/in-vo-hop-banh-247x296.jpeg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2025/12/in-vo-hop-banh-247x296.jpeg" class="show-on-hover absolute fill hide-for-small back-image" alt="Mẫu in hộp giấy đựng bánh dễ thương tone màu vàng" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="In hộp giấy đựng bánh giúp thương hiệu nổi bật tiết kiệm chi phí và thời gian nhanh" data-lazy-src="wp-content/uploads/2025/12/in-bao-bi-dung-banh-247x296.jpeg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2025/12/in-bao-bi-dung-banh-247x296.jpeg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="In hộp giấy đựng bánh giúp thương hiệu nổi bật tiết kiệm chi phí và thời gian nhanh" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-hop-giay-dung-banh/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In hộp giấy đựng bánh</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div></div>
+</div>
+<div id="tab_in-túi-giấy" class="panel entry-content" role="tabpanel" aria-labelledby="tab-in-túi-giấy">
+	
+  
+    <div class="row  equalize-box large-columns-4 medium-columns-3 small-columns-2 row-small has-shadow row-box-shadow-1 row-box-shadow-2-hover slider row-slider slider-nav-simple slider-nav-push"  data-flickity-options='{&quot;imagesLoaded&quot;: true, &quot;groupCells&quot;: &quot;100%&quot;, &quot;dragThreshold&quot; : 5, &quot;cellAlign&quot;: &quot;left&quot;,&quot;wrapAround&quot;: true,&quot;prevNextButtons&quot;: true,&quot;percentPosition&quot;: true,&quot;pageDots&quot;: true, &quot;rightToLeft&quot;: false, &quot;autoPlay&quot; : false}' >
+
+  
+	     <div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-tui-giay-cao-cap/" aria-label="In túi giấy cao cấp">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Túi giấy nền trắng kết hợp dây quai màu nâu" data-lazy-src="wp-content/uploads/2021/06/tui-xach-giay-cao-cap-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/06/tui-xach-giay-cao-cap-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="Túi giấy nền trắng kết hợp dây quai màu nâu" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Nhận in túi giấy cao cấp - in đẹp - nhanh chóng" data-lazy-src="wp-content/uploads/2021/06/mau-tui-giay-cao-cap-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/06/mau-tui-giay-cao-cap-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Nhận in túi giấy cao cấp - in đẹp - nhanh chóng" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-tui-giay-cao-cap/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In túi giấy cao cấp</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-tui-giay-dung-banh-mi/" aria-label="In túi giấy đựng bánh mì">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Túi giấy đựng bánh mì có quai" data-lazy-src="wp-content/uploads/2021/06/tui-giay-dung-banh-mi-tien-dung-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/06/tui-giay-dung-banh-mi-tien-dung-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="Túi giấy đựng bánh mì có quai" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Mẫu túi giấy đựng bánh mì phổ biến" data-lazy-src="wp-content/uploads/2021/06/tui-giay-dung-banh-mi-thiet-ke-da-dang-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/06/tui-giay-dung-banh-mi-thiet-ke-da-dang-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Mẫu túi giấy đựng bánh mì phổ biến" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-tui-giay-dung-banh-mi/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In túi giấy đựng bánh mì</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-tui-giay-kraft/" aria-label="In Túi Giấy Kraft">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="túi giấy kraft trơn" data-lazy-src="wp-content/uploads/2021/06/tui-giay-kraft-tron-khong-quai-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/06/tui-giay-kraft-tron-khong-quai-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="túi giấy kraft trơn" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in túi giấy kraft giá rẻ tphcm - In Siêu Tốc" data-lazy-src="wp-content/uploads/2021/04/in-tui-giay-kraft-gia-re-tphcm-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/in-tui-giay-kraft-gia-re-tphcm-1-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in túi giấy kraft giá rẻ tphcm - In Siêu Tốc" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-tui-giay-kraft/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Túi Giấy Kraft</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-tui-giay-so-luong-it/" aria-label="In túi giấy số lượng ít">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="Túi giấy nền trắng" data-lazy-src="wp-content/uploads/2021/06/tui-giay-so-luong-it-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/06/tui-giay-so-luong-it-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="Túi giấy nền trắng" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="mẫu túi giấy số lượng ít" data-lazy-src="wp-content/uploads/2021/04/mau-tui-giay-so-luong-it-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/mau-tui-giay-so-luong-it-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="mẫu túi giấy số lượng ít" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-tui-giay-so-luong-it/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In túi giấy số lượng ít</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/tui-giay-dung-my-pham/" aria-label="Túi giấy đựng mỹ phẩm">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="mẫu túi giấy dành cho các shop mỹ phẩm" data-lazy-src="wp-content/uploads/2021/11/tui-giay-dung-my-pham-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/11/tui-giay-dung-my-pham-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="mẫu túi giấy dành cho các shop mỹ phẩm" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="màu sắc và họa tiết đẹp mắt" data-lazy-src="wp-content/uploads/2021/11/mau-sac-va-hoa-tiet-tui-dung-my-pham-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/11/mau-sac-va-hoa-tiet-tui-dung-my-pham-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="màu sắc và họa tiết đẹp mắt" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/tui-giay-dung-my-pham/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">Túi giấy đựng mỹ phẩm</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/tui-giay-in-logo/" aria-label="Túi Giấy In Logo">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="" data-lazy-src="wp-content/uploads/2023/04/tui-giay-than-thien-voi-moi-truong-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/04/tui-giay-than-thien-voi-moi-truong-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in logo lên túi giấy - In Siêu Tốc" data-lazy-src="wp-content/uploads/2023/08/in-logo-len-tui-giay-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/08/in-logo-len-tui-giay-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="in logo lên túi giấy - In Siêu Tốc" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/tui-giay-in-logo/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">Túi Giấy In Logo</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div></div>
+</div>
+<div id="tab_in-catalouge" class="panel entry-content" role="tabpanel" aria-labelledby="tab-in-catalouge">
+	
+  
+    <div class="row  equalize-box large-columns-4 medium-columns-3 small-columns-2 row-small has-shadow row-box-shadow-1 row-box-shadow-2-hover slider row-slider slider-nav-simple slider-nav-push"  data-flickity-options='{&quot;imagesLoaded&quot;: true, &quot;groupCells&quot;: &quot;100%&quot;, &quot;dragThreshold&quot; : 5, &quot;cellAlign&quot;: &quot;left&quot;,&quot;wrapAround&quot;: true,&quot;prevNextButtons&quot;: true,&quot;percentPosition&quot;: true,&quot;pageDots&quot;: true, &quot;rightToLeft&quot;: false, &quot;autoPlay&quot; : false}' >
+
+  
+	     <div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/catalogue-spa/" aria-label="Catalogue Spa">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="mẫu catalogue spa độc đáo" data-lazy-src="wp-content/uploads/2021/04/mau-catalogue-spa-doc-dao-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/mau-catalogue-spa-doc-dao-1-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="mẫu catalogue spa độc đáo" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="mẫu catalogue spa độc đáo" data-lazy-src="wp-content/uploads/2021/04/mau-catalogue-spa-doc-dao-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/mau-catalogue-spa-doc-dao-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="mẫu catalogue spa độc đáo" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/catalogue-spa/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">Catalogue Spa</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/catalogue-thoi-trang/" aria-label="Catalogue thời trang">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="" data-lazy-src="wp-content/uploads/2021/04/catalogue-thoi-trang-dep-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/catalogue-thoi-trang-dep-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="" data-lazy-src="wp-content/uploads/2021/04/mau-catalogue-thoi-trang-doc-dao-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2021/04/mau-catalogue-thoi-trang-doc-dao-1-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/catalogue-thoi-trang/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">Catalogue thời trang</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-catalogue-lay-ngay/" aria-label="In catalogue lấy ngay">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="" data-lazy-src="wp-content/uploads/2024/12/mau-in-catalogue-lay-lien-dep-1-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2024/12/mau-in-catalogue-lay-lien-dep-1-1-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="mẫu in catalogue lấy liền độc đáo" data-lazy-src="wp-content/uploads/2024/12/mau-in-catalogue-lay-lien-doc-dao-1-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2024/12/mau-in-catalogue-lay-lien-doc-dao-1-1-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="mẫu in catalogue lấy liền độc đáo" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-catalogue-lay-ngay/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In catalogue lấy ngay</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-catalogue-a5/" aria-label="In Catalogue A5">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="" data-lazy-src="wp-content/uploads/2023/05/in-catalogue-hcm-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/05/in-catalogue-hcm-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Catalogue du lịch mở trang với ảnh phong cảnh và biển" data-lazy-src="wp-content/uploads/2026/11/in-catalogue-kho-a5-anh-bia-247x296.webp" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2026/11/in-catalogue-kho-a5-anh-bia-247x296.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Catalogue du lịch mở trang với ảnh phong cảnh và biển" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-catalogue-a5/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Catalogue A5</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div><div class="col" >
+						<div class="col-inner">
+						
+<div class="badge-container absolute left top z-1">
+
+</div>
+						<div class="product-small box has-hover box-normal box-text-bottom">
+							<div class="box-image" >
+								<div class="" >
+									<a href="https://insieutoc.vn/in-catalogue-bia-cung/" aria-label="In Catalogue Bìa Cứng">
+										<img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="show-on-hover absolute fill hide-for-small back-image" alt="thiết kế catalogue bìa cứng" data-lazy-src="wp-content/uploads/2023/08/thiet-ke-catalogue-bia-cung-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/08/thiet-ke-catalogue-bia-cung-1-247x296.jpg" class="show-on-hover absolute fill hide-for-small back-image" alt="thiết kế catalogue bìa cứng" /></noscript><img decoding="async" width="247" height="296" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20247%20296'%3E%3C/svg%3E" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="cơ sở in catalogue bìa cứng" data-lazy-src="wp-content/uploads/2023/08/co-so-in-catalogue-bia-cung-1-247x296.jpg" /><noscript><img decoding="async" width="247" height="296" src="wp-content/uploads/2023/08/co-so-in-catalogue-bia-cung-1-247x296.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="cơ sở in catalogue bìa cứng" /></noscript>									</a>
+																		 								</div>
+								<div class="image-tools top right show-on-hover">
+																	</div>
+																	<div class="image-tools grid-tools text-center hide-for-small bottom hover-slide-in show-on-hover">
+																			</div>
+																							</div>
+
+							<div class="box-text text-center" >
+								<div class="title-wrapper"><p class="name product-title woocommerce-loop-product__title"><a href="https://insieutoc.vn/in-catalogue-bia-cung/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">In Catalogue Bìa Cứng</a></p></div><div class="price-wrapper"></div>							</div>
+						</div>
+						</div>
+					</div></div>
+</div></div></div>
 		</div>
 					</div>
 
@@ -5102,26 +5813,21 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
   var raf; t.addEventListener('scroll',function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(render); },{passive:true});
   window.addEventListener('resize',render);
   render();
-})();
-</script>
-<script id="ist-feat-js">
-(function(){
-  // tab ARIA: bấm hoặc phím ←/→/Home/End; mobile cuộn chip đang chọn vào giữa dãy
-  var list=document.querySelector('.ist-feat-tabs'); if(!list) return;
-  var tabs=[].slice.call(list.querySelectorAll('[role=tab]'));
-  function select(t, focus){
-    tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected', on); x.tabIndex=on?0:-1;
-      document.getElementById(x.getAttribute('aria-controls')).hidden=!on; });
-    if(focus) t.focus();
-    list.scrollTo({left: t.offsetLeft - (list.clientWidth - t.offsetWidth)/2, behavior:'smooth'});
+  // CHANGE #svc-autoplay: tự trượt 5s, hết thì quay về đầu (user 06/12). Dừng khi rê chuột/focus, đang mở mô tả,
+  // ngoài màn hình, tab ẩn; vuốt/bấm mũi tên thì nghỉ 8s; máy bật giảm chuyển động thì không tự chạy
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)'), hover=false, focus=false, seen=false, idleUntil=0;
+  function tick(){
+    if(reduce.matches || hover || focus || !seen || document.hidden || Date.now()<idleUntil || t.querySelector('.ist-svc-card.is-open')) return;
+    var n=Math.max(1, Math.round(max()/step())+1), cur=Math.round(t.scrollLeft/step());  // cùng cách tính với dãy chấm (mobile có đệm cuối)
+    if(cur>=n-1 || t.scrollLeft>=max()-2) t.scrollTo({left:0}); else t.scrollBy({left:step()});
   }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){ select(t); });
-    t.addEventListener('keydown',function(e){
-      var k={ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:tabs.length-1}[e.key]; if(k===undefined) return;
-      e.preventDefault(); select(tabs[(k+tabs.length)%tabs.length], true);
-    });
-  });
+  setInterval(tick,5000);
+  function rest(){ idleUntil=Date.now()+8000; }
+  root.addEventListener('mouseenter',function(){ hover=true; }); root.addEventListener('mouseleave',function(){ hover=false; });
+  root.addEventListener('focusin',function(){ focus=true; }); root.addEventListener('focusout',function(){ focus=root.contains(document.activeElement); });
+  t.addEventListener('touchstart',rest,{passive:true}); t.addEventListener('wheel',rest,{passive:true});
+  arrows.forEach(function(b){ b.addEventListener('click',rest); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen=es[0].isIntersecting; },{threshold:.4}).observe(t); else seen=true;
 })();
 </script>
 </body>
