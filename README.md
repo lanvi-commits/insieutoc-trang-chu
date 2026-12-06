@@ -24,3 +24,13 @@ Từ commit này, trang đã sửa 5 lỗi ưu tiên của bản review Semantic
 5. "Thông tin liên hệ chính thức" và "YÊU CẦU BÁO GIÁ" → H3; bỏ `<strong>` trong 17 H3. Cả 100 thẻ `<p>&nbsp;</p>` nằm trong các bản slider phụ nên đã mất khi gộp.
 
 Kết quả: 1 H1 · 13 H2 · 40 H3 (trước 87 trong mã nguồn) · 0 H5 · không nhảy cấp · 38 `<article>` · 9 `<time>`. Desktop chỉ cao thêm 68px (dải H1).
+
+## Hero mới theo mẫu khách gửi (06/12/2026)
+
+Script `hero_fix.py` (chạy sau `semantic_fix.py`) thay dải H1 bằng hero mới; slider banner 3 ảnh giữ nguyên ngay bên dưới.
+
+- Badge đánh giá Google để `[confirm]` (chưa có số sao/lượt đánh giá thật).
+- H1 "In Siêu Tốc VN: In ấn nhanh, giá rẻ, giao tận nơi TP.HCM"; đoạn giới thiệu, 6 ưu điểm + chú thích ⓘ, "50.000+ khách hàng · 200.000+ đơn" đều lấy từ nội dung đang có trên trang.
+- Video YouTube của kênh In Siêu Tốc VN (thumbnail lưu ở `assets/ist-hero/`), nút Chat Zalo 0903796829.
+- Form báo giá nhanh: ấn phẩm (18 lựa chọn) · số lượng · SĐT/Zalo + gửi file (không bắt buộc) + nút Zalo. **Bản demo: không gửi dữ liệu đi đâu.** Dòng "Trả lời trong [X] phút" chờ số thật.
+- Màu theo site live (#1673DD); mọi cặp chữ/nền đạt WCAG AA; không tràn ngang ở 360 · 390 · 820 · 1440px; mọi vùng bấm ≥ 44px.

@@ -1921,7 +1921,113 @@ table th, table td {
   src: url(wp-content/fonts/montserrat/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }</style><noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript>	
-	<style id="rocket-lazyrender-inline-css">[data-wpr-lazyrender] {content-visibility: auto;}</style><meta name="generator" content="WP Rocket 3.21.3" data-wpr-features="wpr_delay_js wpr_defer_js wpr_minify_js wpr_lazyload_images wpr_lazyload_iframes wpr_preconnect_external_domains wpr_automatic_lazy_rendering wpr_oci wpr_image_dimensions wpr_minify_css wpr_preload_links wpr_desktop" /><style id="sem-fix">
+	<style id="rocket-lazyrender-inline-css">[data-wpr-lazyrender] {content-visibility: auto;}</style><meta name="generator" content="WP Rocket 3.21.3" data-wpr-features="wpr_delay_js wpr_defer_js wpr_minify_js wpr_lazyload_images wpr_lazyload_iframes wpr_preconnect_external_domains wpr_automatic_lazy_rendering wpr_oci wpr_image_dimensions wpr_minify_css wpr_preload_links wpr_desktop" /><style id="ist-hero-css">
+/* CHANGE #hero: tokens = màu site live (đo 06/12/2026), chỉ khai trong scope hero */
+.ist-hero{
+  --brand-primary:#1673DD; --brand-primary-dark:#0B4FA8; --brand-band:#DCEFFB; --brand-glow:#CFEAFB;
+  --brand-ink:#111111; --brand-text:#2B2B2B; --brand-muted:#5B6470; --brand-line:#D9E2EC; --brand-line-strong:#7B8794;
+  --brand-surface:#FFFFFF; --brand-panel:#EEF3FB; --brand-ok:#1A9E5C; --brand-zalo:#0068FF;
+  --brand-err:#C4161C; --brand-tbd:#B45309; --brand-tbd-bg:#FFF7E6;
+  --brand-radius:14px; --brand-radius-lg:24px;
+  position:relative; overflow:hidden; padding:28px 0 0; font-family:Montserrat,sans-serif; color:var(--brand-text);
+  background:radial-gradient(70% 55% at 50% 100%, var(--brand-glow) 0%, rgba(255,255,255,0) 70%), var(--brand-surface);
+}
+.ist-hero *{box-sizing:border-box}
+.ist-hero .ist-wrap{position:relative; z-index:1; max-width:1220px; margin:0 auto; padding:0 16px; text-align:center}
+.ist-hero ul,.ist-hero li{list-style:none}
+.ist-hero li{margin-left:0}
+.ist-br{display:inline}
+.ist-sr{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+.ist-tbd{display:inline-block; padding:0 6px; border:1px dashed var(--brand-tbd); border-radius:6px; background:var(--brand-tbd-bg); color:var(--brand-tbd); font-weight:700}
+
+/* rating badge */
+.ist-rating{display:inline-flex; align-items:center; gap:14px; margin:0 0 18px; font-size:15px; color:var(--brand-ink)}
+.ist-rating .ist-g{display:flex; align-items:center; gap:8px; padding-right:14px; border-right:1px solid var(--brand-ink)}
+.ist-rating svg{width:30px; height:30px}
+
+/* H1 */
+.ist-hero h1.ist-h1{margin:0 auto 22px; max-width:1100px; font-size:48px; line-height:1.15; font-weight:700; color:var(--brand-ink); text-transform:none; letter-spacing:-.01em}
+.ist-h1 .ist-hl{background:linear-gradient(transparent 60%, var(--brand-band) 60%); padding:0 4px}
+.ist-h1 .ist-hl span{background:linear-gradient(90deg, var(--brand-primary), var(--brand-primary-dark)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.ist-hero .ist-lead{max-width:880px; margin:0 auto 26px; font-size:17px; line-height:1.7; color:var(--brand-text)}
+
+/* 6 ưu điểm */
+.ist-usp{list-style:none; margin:0 auto 30px; padding:0; max-width:1000px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px 24px}
+.ist-usp li{display:flex; align-items:center; justify-content:center; gap:8px; margin:0; font-size:16px; font-weight:700; color:var(--brand-ink)}
+.ist-usp .ist-check{flex:none; width:22px; height:22px; color:var(--brand-ok)}
+.ist-tip{position:relative; display:inline-flex}
+.ist-tip button{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; min-height:0; margin:0; padding:0; border:0; border-radius:50%; background:transparent; color:var(--brand-muted); cursor:help; box-shadow:none}
+.ist-tip button svg{width:15px; height:15px}
+.ist-tip [role=tooltip]{position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); width:240px; padding:10px 12px; border-radius:10px; background:var(--brand-ink); color:var(--brand-surface); font-size:13px; font-weight:400; line-height:1.5; text-align:left; opacity:0; visibility:hidden; pointer-events:none; z-index:5}
+.ist-tip:hover [role=tooltip], .ist-tip button:focus-visible + [role=tooltip]{opacity:1; visibility:visible}
+
+/* video + trust */
+.ist-proof{display:flex; justify-content:center; align-items:stretch; gap:14px; margin:0 auto 30px}
+.ist-video{position:relative; display:block; width:190px; flex:none; border-radius:var(--brand-radius); overflow:hidden; background:var(--brand-ink)}
+.ist-video img{display:block; width:100%; height:100%; object-fit:cover}
+.ist-video .ist-play{position:absolute; inset:0; margin:auto; width:52px; height:52px; border-radius:50%; background:rgba(22,115,221,.85); display:flex; align-items:center; justify-content:center}
+.ist-video .ist-play svg{width:22px; height:22px; color:var(--brand-surface); margin-left:3px}
+.ist-trust{display:flex; align-items:center; gap:18px; padding:10px 10px 10px 16px; border:1px solid var(--brand-line); border-radius:var(--brand-radius-lg); background:var(--brand-surface); box-shadow:0 0 0 6px var(--brand-panel)}
+.ist-faces{display:flex}
+.ist-faces img{width:48px; height:48px; border-radius:50%; object-fit:cover; border:3px solid var(--brand-surface); margin-left:-14px; background:var(--brand-panel)}
+.ist-faces img:first-child{margin-left:0}
+.ist-trust p{margin:0; font-size:19px; font-weight:700; color:var(--brand-ink); text-align:left; line-height:1.3}
+.ist-trust p small{display:block; font-size:13px; font-weight:400; color:var(--brand-muted)}
+.ist-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin:0; padding:0 24px; border:0; border-radius:12px; background:linear-gradient(90deg, var(--brand-primary), var(--brand-primary-dark)); color:var(--brand-surface)!important; font:700 16px/1.2 Montserrat,sans-serif; text-transform:none; letter-spacing:0; text-decoration:none; cursor:pointer; white-space:nowrap}
+
+/* form ngang */
+.ist-quote{max-width:1180px; margin:0 auto; padding:26px 22px 18px; border:1px solid var(--brand-line); border-bottom:0; border-radius:var(--brand-radius-lg) var(--brand-radius-lg) 0 0; background:var(--brand-panel); text-align:left}
+.ist-quote h2{margin:0 0 14px; font-size:18px; font-weight:700; color:var(--brand-ink); text-transform:none; text-align:left}
+.ist-row{display:grid; grid-template-columns:1.25fr .8fr 1.1fr 56px 56px 1fr; gap:12px; align-items:stretch}
+.ist-quote input[type=text], .ist-quote input[type=tel], .ist-quote input[type=number], .ist-quote select{width:100%; height:56px; margin:0; padding:0 16px; border:1px solid var(--brand-line-strong); border-radius:12px; background:var(--brand-surface); box-shadow:none; color:var(--brand-ink); font:500 16px Montserrat,sans-serif}
+.ist-quote select{appearance:auto}
+.ist-quote [aria-invalid=true]{border-color:var(--brand-err)}
+.ist-icon-btn{display:flex; align-items:center; justify-content:center; height:56px; margin:0; border:1px solid var(--brand-line-strong); border-radius:12px; background:var(--brand-surface); color:var(--brand-ink); cursor:pointer}
+.ist-icon-btn svg{width:24px; height:24px}
+.ist-icon-btn.ist-zalo{color:var(--brand-zalo)}
+.ist-file input{position:absolute; width:1px; height:1px; opacity:0}
+.ist-quote .ist-btn{height:56px; width:100%}
+.ist-note{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 10px; margin:12px 0 0; padding:0; list-style:none; font-size:14px; color:var(--brand-muted)}
+.ist-note li{margin:0}
+.ist-note li+li::before{content:"·"; margin-right:10px}
+.ist-status{margin:10px 0 0; font-size:14px; text-align:center; color:var(--brand-ink)}
+.ist-status.is-err{color:var(--brand-err)}
+
+/* trang trí 2 bên (chỉ màn rộng) */
+.ist-float{position:absolute; z-index:0}
+.ist-float-left{top:150px; left:max(16px, calc(50% - 760px)); display:flex; align-items:center; gap:12px; padding:14px 20px; border:1px solid var(--brand-line); border-radius:16px; background:var(--brand-surface); box-shadow:0 10px 30px rgba(17,17,17,.06); font-size:16px; color:var(--brand-muted)}
+.ist-float-left svg{width:30px; height:30px; color:var(--brand-primary)}
+.ist-float-right{top:24px; right:max(0px, calc(50% - 780px)); width:300px; border-radius:22px; overflow:hidden; opacity:.12; -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%); mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.ist-float-right img{display:block; width:100%; height:auto}
+
+.ist-hero a:focus-visible, .ist-hero button:focus-visible, .ist-hero select:focus-visible, .ist-hero input:focus-visible, .ist-file input:focus-visible + .ist-icon-btn{outline:2px solid var(--brand-primary); outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.ist-btn,.ist-icon-btn,.ist-video{transition:transform .2s ease-out, box-shadow .2s ease-out}.ist-btn:hover,.ist-icon-btn:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(22,115,221,.25)}}
+@media (max-width:1439px){.ist-float{display:none}}
+@media (max-width:1023px){.ist-br{display:none}.ist-hero h1.ist-h1{font-size:38px}.ist-row{grid-template-columns:1fr 1fr 1fr}.ist-row .ist-btn{grid-column:1/-1}.ist-usp{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:767px){
+  .ist-hero{padding-top:20px}
+  .ist-hero .ist-wrap{display:flex; flex-direction:column}
+  .ist-quote{order:5; margin-bottom:22px; border-bottom:1px solid var(--brand-line); border-radius:var(--brand-radius-lg)}
+  .ist-proof{order:6; margin-bottom:28px}
+  .ist-rating{flex-wrap:wrap; justify-content:center; gap:4px 10px; font-size:13px}
+  .ist-rating .ist-g{border-right:0; padding-right:0}
+  .ist-video{max-width:360px}
+  .ist-hero h1.ist-h1{font-size:28px}
+  .ist-hero .ist-lead{font-size:15px; text-align:left}
+  .ist-usp{grid-template-columns:1fr; gap:10px; max-width:340px}
+  .ist-usp li{justify-content:flex-start; font-size:15px}
+  .ist-proof{flex-direction:column; align-items:center}
+  .ist-video{width:100%; max-width:360px; aspect-ratio:16/9}
+  .ist-trust{flex-wrap:wrap; justify-content:center; width:100%; max-width:360px; padding:14px}
+  .ist-trust p{text-align:center}
+  .ist-trust .ist-btn{width:100%}
+  .ist-quote{padding:20px 14px 14px}
+  .ist-row{grid-template-columns:1fr 1fr}
+  .ist-row .ist-f-item, .ist-row .ist-f-phone{grid-column:1/-1}
+  .ist-row .ist-f-qty{grid-column:1/-1}
+}
+</style>
+<style id="sem-fix">
 .sem-h1-wrap{padding-top:18px;padding-bottom:16px}
 .sem-h1{font-size:1.6em;line-height:1.3;text-align:center;text-transform:none;margin:0}
 @media (max-width:549px){.sem-h1{font-size:1.2em}}
@@ -2149,7 +2255,45 @@ sales.insieutoc@gmail.com
 
 		
 			
-			<div class="container sem-h1-wrap"><h1 class="sem-h1">In Siêu Tốc VN – Chuyên in ấn nhanh giá rẻ, giao hàng tận nơi TP.HCM</h1></div>
+			<section class="ist-hero" aria-labelledby="ist-h1">
+<!-- CHANGE #hero: hero HTML theo mẫu khách gửi; slider banner giữ nguyên ngay bên dưới -->
+<div class="ist-float ist-float-left" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Giao tận nơi TP.HCM</div>
+<div class="ist-float ist-float-right" aria-hidden="true"><img src="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-510x383.jpeg" alt="" width="510" height="383" loading="lazy"></div>
+<div class="ist-wrap">
+  <p class="ist-rating"><span class="ist-g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Đánh giá Google</span><span>Điểm <span class="ist-tbd">[confirm] x,x/5</span> · <span class="ist-tbd">[N]</span> lượt đánh giá</span></p>
+  <h1 class="ist-h1" id="ist-h1"><span class="ist-hl"><span>In Siêu Tốc VN:</span></span> In ấn nhanh, giá rẻ,<br class="ist-br"> giao tận nơi TP.HCM</h1>
+  <p class="ist-lead">In Siêu Tốc VN là xưởng in ấn nhanh tại TP.HCM, nhận in decal, tem nhãn, túi giấy, hộp giấy, catalogue và hơn 12 loại ấn phẩm quảng cáo khác cho doanh nghiệp vừa và nhỏ. Thành lập từ năm 2015, xưởng trang bị máy in kỹ thuật số Konica, Fuji và máy Offset 4–6 màu công nghệ Nhật Bản, cùng dây chuyền gia công khép kín từ cắt bế, cán màng đến ép kim. Bạn gửi file thiết kế hoặc nhờ thiết kế miễn phí, chọn ấn phẩm và số lượng, In Siêu Tốc báo giá, in và giao tận nơi. Giá phụ thuộc vào loại ấn phẩm, chất liệu và số lượng; đơn gấp, số lượng ít vẫn nhận in.</p>
+  <ul class="ist-usp" aria-label="Điểm mạnh của In Siêu Tốc">
+<li><svg class="ist-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Thiết kế miễn phí</span><span class="ist-tip"><button type="button" aria-describedby="ist-tip-1" aria-label="Chi tiết: Thiết kế miễn phí"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-1">Giao hàng miễn phí – thiết kế miễn phí. Đội ngũ chuyên nghiệp từ khâu tư vấn thiết kế đến in ấn sản phẩm.</span></span></li>
+<li><svg class="ist-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hoàn tiền 100% nếu lỗi</span><span class="ist-tip"><button type="button" aria-describedby="ist-tip-2" aria-label="Chi tiết: Hoàn tiền 100% nếu lỗi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-2">Cam kết hoàn tiền 100% khi không hài lòng về chất lượng sản phẩm.</span></span></li>
+<li><svg class="ist-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nhận đơn gấp, số lượng ít</span><span class="ist-tip"><button type="button" aria-describedby="ist-tip-3" aria-label="Chi tiết: Nhận đơn gấp, số lượng ít"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-3">Hỗ trợ đơn hàng gấp, số lượng ít.</span></span></li>
+<li><svg class="ist-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Freeship đơn từ 1 triệu</span><span class="ist-tip"><button type="button" aria-describedby="ist-tip-4" aria-label="Chi tiết: Freeship đơn từ 1 triệu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-4">Giao hàng miễn phí đối với các đơn hàng có giá trị từ 1.000.000đ.</span></span></li>
+<li><svg class="ist-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Máy Konica, Fuji, Offset</span><span class="ist-tip"><button type="button" aria-describedby="ist-tip-5" aria-label="Chi tiết: Máy Konica, Fuji, Offset"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-5">Hệ thống máy in kỹ thuật số Konica, Fuji và máy Offset 4–6 màu công nghệ Nhật Bản.</span></span></li>
+<li><svg class="ist-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gia công khép kín</span><span class="ist-tip"><button type="button" aria-describedby="ist-tip-6" aria-label="Chi tiết: Gia công khép kín"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-6">Dây chuyền gia công khép kín từ cắt bế, cán màng đến ép kim.</span></span></li>
+  </ul>
+  <div class="ist-proof">
+    <a class="ist-video" href="https://www.youtube.com/watch?v=F84L7waK_9A" target="_blank" rel="noopener" aria-label="Xem video: In Tem Nhãn Số Lượng Ít Tận Tình - Nhanh Chóng - Giá Hết Hồn (YouTube, mở tab mới)"><img src="assets/ist-hero/video-in-tem-nhan.jpg" alt="" width="1280" height="720" loading="lazy"><span class="ist-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></a>
+    <div class="ist-trust">
+      <div class="ist-faces" aria-hidden="true"><img src="wp-content/uploads/2026/03/tem-nhan.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/tui-giay.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/to-roi.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/name-card.jpg" alt="" width="48" height="48" loading="lazy"></div>
+      <p>50.000+ khách hàng<small>200.000+ đơn hàng đã hoàn thành</small></p>
+      <a class="ist-btn" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Chat Zalo nhận báo giá</a>
+    </div>
+  </div>
+  <form class="ist-quote" id="ist-quote" novalidate aria-labelledby="ist-quote-t">
+    <h2 id="ist-quote-t">Nhận báo giá nhanh</h2>
+    <div class="ist-row">
+      <div class="ist-f-item"><label class="ist-sr" for="ist-item">Bạn cần in gì?</label><select id="ist-item" name="an_pham" required><option value="">Bạn cần in gì?</option><option>In decal</option><option>In tem nhãn</option><option>In túi giấy</option><option>In tờ rơi</option><option>In hộp giấy</option><option>In catalogue</option><option>In name card</option><option>In phiếu bảo hành</option><option>In bìa hồ sơ</option><option>In gift voucher</option><option>In giấy tiêu đề</option><option>In biểu mẫu</option><option>In menu</option><option>In bao thư</option><option>In vé giữ xe</option><option>In poster</option><option>In lịch</option><option>Ấn phẩm khác</option></select></div>
+      <div class="ist-f-qty"><label class="ist-sr" for="ist-qty">Số lượng</label><input id="ist-qty" name="so_luong" type="number" inputmode="numeric" min="1" placeholder="Số lượng, vd 500" required></div>
+      <div class="ist-f-phone"><label class="ist-sr" for="ist-phone">Số điện thoại hoặc Zalo</label><input id="ist-phone" name="dien_thoai" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại / Zalo" required></div>
+      <div class="ist-file"><input id="ist-file" name="file" type="file" accept=".pdf,.ai,.psd,.cdr,.eps,.svg,.png,.jpg,.jpeg,.zip"><label class="ist-icon-btn" for="ist-file" title="Gửi file thiết kế (không bắt buộc)"><span class="ist-sr">Gửi file thiết kế (không bắt buộc)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l8.6-8.6a3.7 3.7 0 015.2 5.2l-8.6 8.6a1.8 1.8 0 01-2.6-2.6l8-8"/></svg></label></div>
+      <a class="ist-icon-btn ist-zalo" href="https://zalo.me/0903796829" target="_blank" rel="noopener" title="Chat Zalo"><span class="ist-sr">Chat Zalo 0903 79 68 29 (mở tab mới)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h4l-4 4h4M14.5 9v4M17 9.5a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2z"/></svg></a>
+      <button class="ist-btn" type="submit">Nhận báo giá</button>
+    </div>
+    <ul class="ist-note"><li>Miễn phí</li><li>Không ràng buộc</li><li>Trả lời trong <span class="ist-tbd">[X] phút</span></li></ul>
+    <p class="ist-status" id="ist-status" role="status" aria-live="polite"></p>
+  </form>
+</div>
+</section>
 
 	<section class="section" id="section_1307708600">
 		<div class="section-bg fill" >
@@ -6288,6 +6432,23 @@ var wpcf7 = {"api":{"root":"https:\/\/form-tat-tren-ban-sao.invalid\/","namespac
 if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
 images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
 if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script><script>function lazyLoadThumb(e,alt,l){var t='<img data-lazy-src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"><noscript><img src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"></noscript>',a='<button class="play" aria-label="Play Youtube video"></button>';if(l){t=t.replace('data-lazy-','');t=t.replace('loading="lazy"','');t=t.replace(/<noscript>.*?<\/noscript>/g,'');}t=t.replace('alt=""','alt="'+alt+'"');return t.replace("ID",e)+a}function lazyLoadYoutubeIframe(){var e=document.createElement("iframe"),t="ID?autoplay=1";t+=0===this.parentNode.dataset.query.length?"":"&"+this.parentNode.dataset.query;e.setAttribute("src",t.replace("ID",this.parentNode.dataset.src)),e.setAttribute("frameborder","0"),e.setAttribute("allowfullscreen","1"),e.setAttribute("allow","accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"),this.parentNode.parentNode.replaceChild(e,this.parentNode)}document.addEventListener("DOMContentLoaded",function(){var exclusions=[];var e,t,p,u,l,a=document.getElementsByClassName("rll-youtube-player");for(t=0;t<a.length;t++)(e=document.createElement("div")),(u='https://i.ytimg.com/vi/ID/hqdefault.jpg'),(u=u.replace('ID',a[t].dataset.id)),(l=exclusions.some(exclusion=>u.includes(exclusion))),e.setAttribute("data-id",a[t].dataset.id),e.setAttribute("data-query",a[t].dataset.query),e.setAttribute("data-src",a[t].dataset.src),(e.innerHTML=lazyLoadThumb(a[t].dataset.id,a[t].dataset.alt,l)),a[t].appendChild(e),(p=e.querySelector(".play")),(p.onclick=lazyLoadYoutubeIframe)});</script>
+<script id="ist-hero-js">
+(function(){
+  var f=document.getElementById('ist-quote'); if(!f) return;
+  var st=document.getElementById('ist-status'), file=document.getElementById('ist-file');
+  file.addEventListener('change',function(){ st.className='ist-status'; st.textContent=file.files.length?('Đã chọn file: '+file.files[0].name):''; });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var miss=[];
+    [['ist-item','ấn phẩm'],['ist-qty','số lượng'],['ist-phone','số điện thoại/Zalo']].forEach(function(p){
+      var el=document.getElementById(p[0]), ok=el.value.trim()!=='' && (p[0]!=='ist-phone' || /^[0-9 +.]{9,15}$/.test(el.value.trim()));
+      el.setAttribute('aria-invalid', ok?'false':'true'); if(!ok) miss.push(p[1]);
+    });
+    if(miss.length){ st.className='ist-status is-err'; st.textContent='Vui lòng điền '+miss.join(', ')+'.'; document.getElementById(f.querySelector('[aria-invalid=true]').id).focus(); return; }
+    st.className='ist-status'; st.textContent='Bản demo: form chưa nối máy chủ nên chưa gửi đi. Gọi 0903 79 68 29 hoặc Chat Zalo để nhận báo giá ngay.';
+  });
+})();
+</script>
 </body>
 
 </html>
