@@ -2043,6 +2043,9 @@ table th, table td {
 #section_1307708600 .slider .flickity-prev-next-button:hover svg path{fill:var(--ist-dot-bg)!important}
 /* CHANGE #hero-dots: ở slide 1 chấm nằm ngay dưới 6 điểm mạnh (user 06/12); chấm Flatsome chỉ hiện ở slide 2+ */
 #section_1307708600.ist-on-hero .slider .flickity-page-dots{display:none}
+/* CHANGE #mobile-no-slide: mobile chỉ còn hero, bỏ slider + chấm (user 06/12); JS gỡ Flickity rồi gắn .ist-no-slide */
+@media (max-width:767px){#section_1307708600 .ist-dots{display:none}}
+#section_1307708600.ist-no-slide .slider > :not(.ist-cell-hero){display:none!important}
 .ist-dots{position:relative; isolation:isolate; display:flex; align-items:center; width:max-content; margin:-14px auto 6px; padding:0 6px}
 .ist-dots::before{content:""; position:absolute; inset:8px 0; z-index:-1; border-radius:999px; background:var(--ist-dot-bg); box-shadow:var(--ist-dot-shadow)}
 .ist-dots button{display:flex; align-items:center; justify-content:center; width:24px; height:44px; min-height:0; margin:0; padding:0; border:0; background:transparent; box-shadow:none; cursor:pointer}
@@ -6049,6 +6052,7 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
   });
   (function hook(){
     var f=fl(); if(!f) return setTimeout(hook,300);
+    if(window.matchMedia('(max-width:767px)').matches){ f.destroy(); sec.classList.add('ist-no-slide'); return; }
     f.on('change',function(i){ sec.classList.toggle('ist-on-hero', i===0); });
     sec.classList.toggle('ist-on-hero', f.selectedIndex===0);
   })();
