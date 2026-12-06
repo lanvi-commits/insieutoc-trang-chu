@@ -2003,6 +2003,12 @@ table th, table td {
 #section_1307708600{--ist-dot:#1673DD}
 #section_1307708600 .slider .flickity-page-dots .dot{border-color:var(--ist-dot)!important; opacity:1}
 #section_1307708600 .slider .flickity-page-dots .dot.is-selected{background:var(--ist-dot)!important}
+/* CHANGE #hero-dots: ở slide 1 chấm nằm ngay dưới 6 điểm mạnh (user 06/12); chấm Flatsome chỉ hiện ở slide 2+ */
+#section_1307708600.ist-on-hero .slider .flickity-page-dots{display:none}
+.ist-dots{display:flex; justify-content:center; gap:2px; margin:-18px auto 18px}
+.ist-dots button{display:flex; align-items:center; justify-content:center; width:44px; height:44px; min-height:0; margin:0; padding:0; border:0; background:transparent; box-shadow:none; cursor:pointer}
+.ist-dots button::before{content:""; width:12px; height:12px; border:2px solid var(--brand-primary); border-radius:50%; box-sizing:border-box}
+.ist-dots button[aria-current=true]::before{background:var(--brand-primary)}
 .ist-hero a:focus-visible, .ist-hero button:focus-visible, .ist-hero select:focus-visible, .ist-hero input:focus-visible, .ist-file input:focus-visible + .ist-icon-btn{outline:2px solid var(--brand-primary); outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.ist-btn,.ist-icon-btn,.ist-video{transition:transform .2s ease-out, box-shadow .2s ease-out}.ist-btn:hover,.ist-icon-btn:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(22,115,221,.25)}}
 @media (max-width:1023px){.ist-br{display:none}.ist-hero h1.ist-h1{font-size:38px}.ist-row{grid-template-columns:1fr 1fr 1fr}.ist-row .ist-btn{grid-column:1/-1}.ist-usp{grid-template-columns:repeat(2,1fr)}}
@@ -2259,7 +2265,7 @@ sales.insieutoc@gmail.com
 			
 			
 
-	<section class="section" id="section_1307708600">
+	<section class="section ist-on-hero" id="section_1307708600">
 		<div class="section-bg fill" >
 									
 			
@@ -2306,6 +2312,7 @@ sales.insieutoc@gmail.com
 <li><svg class="ist-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Máy Konica, Fuji, Offset</span><span class="ist-tip"><button type="button" aria-describedby="ist-tip-5" aria-label="Chi tiết: Máy Konica, Fuji, Offset"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-5">Hệ thống máy in kỹ thuật số Konica, Fuji và máy Offset 4–6 màu công nghệ Nhật Bản.</span></span></li>
 <li><svg class="ist-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gia công khép kín</span><span class="ist-tip"><button type="button" aria-describedby="ist-tip-6" aria-label="Chi tiết: Gia công khép kín"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-6">Dây chuyền gia công khép kín từ cắt bế, cán màng đến ép kim.</span></span></li>
   </ul>
+  <div class="ist-dots" role="group" aria-label="Chuyển slide"><button type="button" data-i="0" aria-label="Slide 1" aria-current="true"></button><button type="button" data-i="1" aria-label="Slide 2"></button><button type="button" data-i="2" aria-label="Slide 3"></button><button type="button" data-i="3" aria-label="Slide 4"></button></div>
   <div class="ist-proof">
     <a class="ist-video" href="https://www.youtube.com/watch?v=F84L7waK_9A" target="_blank" rel="noopener" aria-label="Xem video: In Tem Nhãn Số Lượng Ít Tận Tình - Nhanh Chóng - Giá Hết Hồn (YouTube, mở tab mới)"><img src="assets/ist-hero/video-in-tem-nhan.jpg" alt="" width="1280" height="720" loading="lazy"><span class="ist-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></a>
     <div class="ist-trust">
@@ -6448,6 +6455,22 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
     if(miss.length){ st.className='ist-status is-err'; st.textContent='Vui lòng điền '+miss.join(', ')+'.'; document.getElementById(f.querySelector('[aria-invalid=true]').id).focus(); return; }
     st.className='ist-status'; st.textContent='Bản demo: form chưa nối máy chủ nên chưa gửi đi. Gọi 0903 79 68 29 hoặc Chat Zalo để nhận báo giá ngay.';
   });
+})();
+(function(){
+  // chấm dưới 6 điểm mạnh điều khiển slider Flatsome (Flickity, khởi tạo trễ do WP Rocket delay_js)
+  var sec=document.getElementById('section_1307708600'), dots=sec && sec.querySelector('.ist-dots'); if(!dots) return;
+  var el=sec.querySelector('.slider');
+  function fl(){ return window.jQuery && jQuery(el).data('flickity'); }
+  dots.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-i]'); if(!b) return;
+    var i=+b.getAttribute('data-i'), tries=0;
+    (function go(){ var f=fl(); if(f) f.select(i); else if(tries++<50) setTimeout(go,200); })();
+  });
+  (function hook(){
+    var f=fl(); if(!f) return setTimeout(hook,300);
+    f.on('change',function(i){ sec.classList.toggle('ist-on-hero', i===0); });
+    sec.classList.toggle('ist-on-hero', f.selectedIndex===0);
+  })();
 })();
 </script>
 </body>
