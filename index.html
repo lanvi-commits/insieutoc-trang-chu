@@ -2018,8 +2018,8 @@ table th, table td {
 /* quầng sáng xanh chỉ ở khối đứng yên bên dưới */
 /* CHANGE #hero-bg: nền hero xanh nhạt (user 06/12), slide 1 + khối đứng yên cùng màu cho liền mạch */
 .ist-cell-hero .ist-hero{background:var(--brand-hero-bg)}
-/* trên nền xanh nhạt: vệt tô H1 xanh nhạt bị chìm -> chuyển trắng */
-.ist-h1 .ist-hl{background:linear-gradient(transparent 60%, var(--brand-surface) 60%)}
+/* CHANGE #h1-no-band: bỏ vệt tô dưới "In Siêu Tốc VN:" (user 06/12) — chỉ giữ chữ gradient xanh */
+.ist-h1 .ist-hl{background:none; padding:0}
 /* CHANGE #fixed-white: video + form nằm trên nền trắng (user 06/12); form về nền --brand-panel để tách khỏi nền trắng như mẫu */
 .ist-hero.ist-hero-fixed{padding-top:32px; background:var(--brand-surface)}
 .ist-cell-hero .ist-hero{padding-bottom:20px}
@@ -2102,7 +2102,7 @@ table th, table td {
 /* CHANGE #services: thẻ dịch vụ ảnh dọc — tokens cùng hệ hero (màu site live) */
 .ist-svc{
   --brand-primary:#1673DD; --brand-primary-dark:#0B4FA8; --brand-surface:#FFFFFF; --brand-line:#D9E2EC;
-  --brand-dot-off:#7891B0; --brand-shade:rgba(6,22,46,.92); --brand-shade-mid:rgba(6,22,46,.55); --brand-shade-soft:rgba(6,22,46,.72); --brand-shade-soft-mid:rgba(6,22,46,.32); --brand-link-on-dark:#9CCBFF;
+  --brand-dot-off:#7891B0; --brand-shade:rgba(6,22,46,.92); --brand-shade-mid:rgba(6,22,46,.55); --brand-shade-soft:rgba(6,22,46,.72); --brand-shade-soft-mid:rgba(6,22,46,.58); --brand-shade-faint:rgba(6,22,46,.14); --brand-link-on-dark:#9CCBFF;
   --brand-card-edge:rgba(11,79,168,.12); --brand-radius-lg:20px; --svc-gap:20px;
   position:relative; margin:26px 0 0; text-align:left; font-family:Montserrat,sans-serif;
 }
@@ -2114,7 +2114,7 @@ table th, table td {
   /* CHANGE #svc-edge: viền nhạt để ảnh nền trắng (hộp giấy) không lẫn mép vào trang (user 06/12) */
   border:2px solid var(--brand-card-edge); background:var(--brand-shade); background-clip:padding-box; scroll-snap-align:start; isolation:isolate}
 /* CHANGE #svc-logo: neo ảnh về phía có logo INSIEUTOC.VN (đa số góc trái) để khỏi bị cắt mất logo (user 06/12) */
-.ist-svc-card img{position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:0% 50%; z-index:-2}
+.ist-svc-card img{position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:0% 50%; z-index:-2; filter:brightness(1.06)}
 /* ảnh có dải liên hệ in sẵn ở đáy -> kéo ảnh cao hơn khung để cắt dải đó */
 .ist-svc-card img.ist-crop-foot{height:112%; object-position:0% 0%}
 .ist-svc-card img.ist-crop-foot-lg{height:120%; object-position:0% 0%}
@@ -2128,7 +2128,7 @@ table th, table td {
 .ist-svc .ist-svc-title a:focus-visible{outline:none}
 .ist-svc-card:focus-within{border-color:var(--brand-primary); box-shadow:0 0 0 3px var(--brand-surface), 0 0 0 5px var(--brand-primary)}
 .ist-svc .ist-svc-desc{margin:10px 0 0; font-size:14px; line-height:1.55; color:var(--brand-surface); display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden}
-.ist-svc-more{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand-link-on-dark)}
+.ist-svc-more{display:flex; width:fit-content; align-items:center; gap:8px; margin-top:12px; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand-link-on-dark)}
 .ist-svc-more svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
 /* chuột: mô tả + "Xem dịch vụ" hiện khi rê/tab vào thẻ, như mẫu; màn cảm ứng thì hiện sẵn */
 @media (hover:hover) and (min-width:768px){
@@ -2137,7 +2137,8 @@ table th, table td {
   .ist-svc-card:hover .ist-svc-more, .ist-svc-card:focus-within .ist-svc-more{max-height:2em; margin-top:12px; opacity:1}
   .ist-svc-card:hover{border-color:var(--brand-primary)}
   /* CHANGE #svc-lighter: lúc chưa rê chuột ảnh sáng hơn (user 06/12) — lớp tối chỉ ở 1/3 dưới, chữ thêm bóng nhẹ */
-  .ist-svc-card::before{background:linear-gradient(to top, var(--brand-shade-soft) 0%, var(--brand-shade-soft-mid) 30%, rgba(6,22,46,0) 55%)}
+  /* CHANGE #svc-lighter-2: sáng thêm (user 06/12) — 2/3 trên không phủ, chỉ dải đậm thấp ở đáy cho tiêu đề (tương phản ~4,7:1) */
+  .ist-svc-card::before{background:linear-gradient(to top, var(--brand-shade-soft) 0%, var(--brand-shade-soft-mid) 18%, var(--brand-shade-faint) 28%, rgba(6,22,46,0) 36%)}
   .ist-svc .ist-svc-title{text-shadow:0 1px 10px rgba(6,22,46,.45)}
   .ist-svc-card:hover::before{background:linear-gradient(to top, var(--brand-shade) 0%, var(--brand-shade-mid) 55%, rgba(6,22,46,.15) 100%)}
 }
@@ -2177,6 +2178,8 @@ table th, table td {
   .ist-svc .ist-svc-desc, .ist-svc-more{display:none}
   .ist-svc-card.ist-c2-even{scroll-snap-align:none}  /* vuốt dừng ở đầu mỗi trang 4 thẻ */
   /* CHANGE #svc-mobile-tap: chạm lần 1 = hiện mô tả trên thẻ, chạm lần 2 = mở trang dịch vụ (user 06/12) */
+  .ist-svc-card::before{background:linear-gradient(to top, var(--brand-shade-soft) 0%, var(--brand-shade-soft-mid) 26%, var(--brand-shade-faint) 38%, rgba(6,22,46,0) 46%)}  /* thẻ đóng chỉ có tiêu đề (tới 2 dòng) -> dải đáy cao hơn desktop chút */
+  .ist-svc .ist-svc-title{text-shadow:0 1px 10px rgba(6,22,46,.45)}
   .ist-svc-card.is-open{border-color:var(--brand-primary)}
   .ist-svc-card.is-open::before{background:linear-gradient(to top, var(--brand-shade) 0%, var(--brand-shade) 45%, var(--brand-shade-mid) 100%)}
   .ist-svc-card.is-open .ist-svc-title{font-size:14px}

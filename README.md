@@ -44,7 +44,7 @@ Script `services_fix.py` (chạy sau `hero_fix.py`) thay slider Flatsome của 1
 - **In Brochure:** site chưa có trang dịch vụ riêng (`/in-brochure/` = 404) → link tạm bài `/in-brochure-va-catalogue/`, ảnh + câu mô tả lấy từ bài đó. Cần trang dịch vụ thật.
 - Slider tự viết (cuộn ngang + scroll-snap, JS thuần), không tự chạy; chấm vị trí cùng kiểu viên nhộng với slider hero.
 
-Trên máy có chuột, lớp tối trên ảnh thẻ nhẹ (chỉ 1/3 dưới), rê chuột mới đậm để đọc mô tả; màn cảm ứng giữ lớp tối đậm vì mô tả hiện sẵn.
+Ảnh thẻ sáng thêm 6%; lớp tối chỉ là dải thấp ở đáy (desktop ~1/3, mobile ~45% vì tiêu đề tới 2 dòng), 2/3 trên không phủ; tiêu đề trắng vẫn đạt ≥4,7:1 trên cả 18 thẻ. Rê chuột (desktop) / chạm (mobile) mới phủ đậm để đọc mô tả; tablet cảm ứng giữ lớp đậm vì mô tả hiện sẵn. H1 hero không còn vệt tô dưới "In Siêu Tốc VN:" (chỉ chữ gradient xanh).
 
 `services_fix.py` cũng **bỏ khối "MẪU THIẾT KẾ"** (user 06/12). Khoảng cách form báo giá → heading Dịch vụ rút từ 80px xuống 50px.
 
