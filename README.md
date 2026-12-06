@@ -44,4 +44,8 @@ Script `services_fix.py` (chạy sau `hero_fix.py`) thay slider Flatsome của 1
 - **In Brochure:** site chưa có trang dịch vụ riêng (`/in-brochure/` = 404) → link tạm bài `/in-brochure-va-catalogue/`, ảnh + câu mô tả lấy từ bài đó. Cần trang dịch vụ thật.
 - Slider tự viết (cuộn ngang + scroll-snap, JS thuần), không tự chạy; chấm vị trí cùng kiểu viên nhộng với slider hero.
 
+Trên máy có chuột, lớp tối trên ảnh thẻ nhẹ (chỉ 1/3 dưới), rê chuột mới đậm để đọc mô tả; màn cảm ứng giữ lớp tối đậm vì mô tả hiện sẵn.
+
+`services_fix.py` cũng **bỏ khối "MẪU THIẾT KẾ"** (user 06/12). Khoảng cách form báo giá → heading Dịch vụ rút từ 80px xuống 50px.
+
 Thứ tự dựng lại: `mirror.py` → `patch.py` → `semantic_fix.py` → `hero_fix.py` → `services_fix.py`.
