@@ -1926,11 +1926,11 @@ table th, table td {
 .ist-hero{
   --brand-primary:#1673DD; --brand-primary-dark:#0B4FA8; --brand-band:#DCEFFB; --brand-glow:#CFEAFB;
   --brand-ink:#111111; --brand-text:#2B2B2B; --brand-muted:#5B6470; --brand-line:#D9E2EC; --brand-line-strong:#7B8794;
-  --brand-surface:#FFFFFF; --brand-panel:#EEF3FB; --brand-ok:#1A9E5C; --brand-zalo:#0068FF;
+  --brand-surface:#FFFFFF; --brand-panel:#EEF3FB; --brand-hero-bg:#EAF5FE; --brand-ok:#1A9E5C; --brand-zalo:#0068FF;
   --brand-err:#C4161C; --brand-tbd:#B45309; --brand-tbd-bg:#FFF7E6;
   --brand-radius:14px; --brand-radius-lg:24px;
   position:relative; overflow:hidden; padding:44px 0 0; font-family:Montserrat,sans-serif; color:var(--brand-text);
-  background:radial-gradient(70% 55% at 50% 100%, var(--brand-glow) 0%, rgba(255,255,255,0) 70%), var(--brand-surface);
+  background:radial-gradient(70% 55% at 50% 100%, var(--brand-glow) 0%, rgba(255,255,255,0) 70%), var(--brand-hero-bg);
 }
 .ist-hero *{box-sizing:border-box}
 .ist-hero .ist-wrap{position:relative; z-index:1; max-width:1220px; margin:0 auto; padding:0 16px; text-align:center}
@@ -1997,8 +1997,12 @@ table th, table td {
 /* CHANGE #hero-slide: hero = slide 1 của slider banner, slide 2+ = 3 banner cũ (user 06/12) */
 .ist-cell-hero{width:100%}
 .ist-cell-hero .ist-hero{margin:0} 
-/* slide 1 nền trắng trơn; quầng sáng xanh chuyển xuống khối đứng yên bên dưới để 2 phần liền mạch */
-.ist-cell-hero .ist-hero{background:var(--brand-surface)}
+/* quầng sáng xanh chỉ ở khối đứng yên bên dưới */
+/* CHANGE #hero-bg: nền hero xanh nhạt (user 06/12), slide 1 + khối đứng yên cùng màu cho liền mạch */
+.ist-cell-hero .ist-hero{background:var(--brand-hero-bg)}
+/* trên nền xanh nhạt: vệt tô H1 + khung form xanh nhạt bị chìm -> chuyển trắng */
+.ist-h1 .ist-hl{background:linear-gradient(transparent 60%, var(--brand-surface) 60%)}
+.ist-quote{background:var(--brand-surface)}
 .ist-hero.ist-hero-fixed{padding-top:24px}
 /* CHANGE #slider-nav: nút slide "đẹp lại" (user 06/12) — cùng 1 kiểu viên nhộng cho hero lẫn banner:
    slide đang xem = vạch dài xanh brand, slide khác = chấm xám xanh 3,24:1 trên nền trắng */
