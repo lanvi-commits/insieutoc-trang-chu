@@ -27,10 +27,20 @@ Kết quả: 1 H1 · 13 H2 · 40 H3 (trước 87 trong mã nguồn) · 0 H5 · k
 
 ## Hero mới theo mẫu khách gửi (06/12/2026)
 
-Script `hero_fix.py` (chạy sau `semantic_fix.py`) thay dải H1 bằng hero mới. Hero là **slide 1** của slider banner, 3 banner cũ là slide 2–4. Chỉ phần chữ (đánh giá Google, H1, đoạn giới thiệu, 6 điểm mạnh) trượt theo slide; khối video + 50.000+ khách hàng + form báo giá **đứng yên ngay dưới slider** ở mọi slide. Nền hero xanh nhạt #EAF5FE (slide 1 + khối đứng yên), form là thẻ trắng. Màn ≥1200px có ảnh nền chìm bên phải như mẫu: ảnh xưởng thật (máy offset Komori Lithrone G37 + máy in KTS tem nhãn), mờ 16–18%, nhạt dần sang trái. Slider không tự chuyển (slide 1 có form, chiều cao hero và banner chênh nhau nhiều); chuyển bằng mũi tên/chấm trên desktop, vuốt trên mobile. Ở slide 1, dãy chấm nằm ngay dưới 6 điểm mạnh (bấm được cả trên mobile); sang slide 2–4 thì hiện lại dãy chấm của theme ở đáy banner. Nút slide: chấm gom trong viên nhộng trắng (slide đang xem = vạch dài xanh #1673DD, slide khác = chấm #7891B0), cùng một kiểu ở hero và banner; mũi tên là nút tròn trắng mũi xanh, rê chuột thì đảo màu, cách mép 72px để không bị cột liên hệ nổi bên phải che (từ 1025px). Khung form bo kín 4 góc.
+Script `hero_fix.py` (chạy sau `semantic_fix.py`) thay dải H1 bằng hero mới. Hero là **slide 1** của slider banner, 3 banner cũ là slide 2–4. Chỉ phần chữ (đánh giá Google, H1, đoạn giới thiệu, 6 điểm mạnh) trượt theo slide; khối video + 50.000+ khách hàng + form báo giá **đứng yên ngay dưới slider** ở mọi slide. Nền hero xanh nhạt #EAF5FE (slide 1 + khối đứng yên), form là thẻ trắng. Màn ≥1200px có ảnh nền chìm bên phải như mẫu: ảnh xưởng thật (máy offset Komori Lithrone G37 + máy in KTS tem nhãn), mờ 16–18%, nhạt dần sang trái. Slider không tự chuyển (chiều cao hero và banner chênh nhau, nhất là trên mobile); chuyển bằng mũi tên/chấm trên desktop, vuốt trên mobile. Ở slide 1, dãy chấm nằm ngay dưới 6 điểm mạnh (bấm được cả trên mobile); sang slide 2–4 thì hiện lại dãy chấm của theme ở đáy banner. Nút slide: chấm gom trong viên nhộng trắng (slide đang xem = vạch dài xanh #1673DD, slide khác = chấm #7891B0), cùng một kiểu ở hero và banner; mũi tên là nút tròn trắng mũi xanh, rê chuột thì đảo màu, cách mép 72px để không bị cột liên hệ nổi bên phải che (từ 1025px). Khung form bo kín 4 góc.
 
 - Badge đánh giá Google: 5,0/5 · 364 lượt (số thật từ Google, cập nhật 06/12/2026).
 - H1 "In Siêu Tốc VN: In ấn nhanh, giá rẻ, giao tận nơi TP.HCM"; đoạn giới thiệu, 6 ưu điểm + chú thích ⓘ, "50.000+ khách hàng · 200.000+ đơn" đều lấy từ nội dung đang có trên trang.
 - Video YouTube của kênh In Siêu Tốc VN (thumbnail lưu ở `assets/ist-hero/`), nút Chat Zalo 0903796829.
 - Form báo giá nhanh: ấn phẩm (18 lựa chọn) · số lượng · SĐT/Zalo + gửi file (không bắt buộc) + nút Zalo. **Bản demo: không gửi dữ liệu đi đâu.** Nút Zalo dùng đúng logo của nút Zalo ở cột liên hệ sitewide (`uploads/2024/12/zalo-1.png` trên nền #007FF7). Đã bỏ dòng "Miễn phí · Không ràng buộc · Trả lời trong [X] phút".
 - Màu theo site live (#1673DD); mọi cặp chữ/nền đạt WCAG AA; không tràn ngang ở 360 · 390 · 820 · 1440px; mọi vùng bấm ≥ 44px.
+
+## Khối "Dịch vụ in ấn" — thẻ ảnh dọc (06/12/2026)
+
+Script `services_fix.py` (chạy sau `hero_fix.py`) thay slider Flatsome của 17 thẻ dịch vụ bằng thẻ ảnh dọc theo mẫu khách gửi: ảnh 3:4, lớp tối dần ở đáy, tiêu đề in hoa trắng. Rê chuột/tab vào thẻ thì viền xanh #1673DD, hiện câu mô tả + "Xem dịch vụ →" (màn cảm ứng hiện sẵn). Cả thẻ bấm được (link nằm ở H3).
+
+- Desktop: 8 thẻ (4 cột × 2 hàng), mũi tên trượt 1 cột, 9 thẻ còn lại hiện dần. Tablet: 6 thẻ (3 × 2). Mobile: 1 hàng vuốt ngang.
+- Ảnh, tiêu đề, link, câu mô tả lấy nguyên từ 17 thẻ cũ; thứ tự trong mã nguồn giữ 1 → 17.
+- Slider tự viết (cuộn ngang + scroll-snap, JS thuần), không tự chạy; chấm vị trí cùng kiểu viên nhộng với slider hero.
+
+Thứ tự dựng lại: `mirror.py` → `patch.py` → `semantic_fix.py` → `hero_fix.py` → `services_fix.py`.
