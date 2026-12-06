@@ -2012,10 +2012,11 @@ table th, table td {
 /* quầng sáng xanh chỉ ở khối đứng yên bên dưới */
 /* CHANGE #hero-bg: nền hero xanh nhạt (user 06/12), slide 1 + khối đứng yên cùng màu cho liền mạch */
 .ist-cell-hero .ist-hero{background:var(--brand-hero-bg)}
-/* trên nền xanh nhạt: vệt tô H1 + khung form xanh nhạt bị chìm -> chuyển trắng */
+/* trên nền xanh nhạt: vệt tô H1 xanh nhạt bị chìm -> chuyển trắng */
 .ist-h1 .ist-hl{background:linear-gradient(transparent 60%, var(--brand-surface) 60%)}
-.ist-quote{background:var(--brand-surface)}
-.ist-hero.ist-hero-fixed{padding-top:24px}
+/* CHANGE #fixed-white: video + form nằm trên nền trắng (user 06/12); form về nền --brand-panel để tách khỏi nền trắng như mẫu */
+.ist-hero.ist-hero-fixed{padding-top:32px; background:var(--brand-surface)}
+.ist-cell-hero .ist-hero{padding-bottom:20px}
 /* CHANGE #slider-nav: nút slide "đẹp lại" (user 06/12) — cùng 1 kiểu viên nhộng cho hero lẫn banner:
    slide đang xem = vạch dài xanh brand, slide khác = chấm xám xanh 3,24:1 trên nền trắng */
 #section_1307708600{--ist-dot:#1673DD; --ist-dot-off:#7891B0; --ist-dot-bg:#FFFFFF; --ist-dot-shadow:0 4px 14px rgba(11,79,168,.16)}
