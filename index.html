@@ -1963,7 +1963,8 @@ table th, table td {
 .ist-tip button{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; min-height:0; margin:0; padding:0; border:0; border-radius:50%; background:transparent; color:var(--brand-muted); cursor:help; box-shadow:none}
 .ist-tip button svg{width:15px; height:15px}
 .ist-tip [role=tooltip]{position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); width:240px; padding:10px 12px; border-radius:10px; background:var(--brand-ink); color:var(--brand-surface); font-size:13px; font-weight:400; line-height:1.5; text-align:left; opacity:0; visibility:hidden; pointer-events:none; z-index:5}
-.ist-tip:hover [role=tooltip], .ist-tip button:focus-visible + [role=tooltip]{opacity:1; visibility:visible}
+.ist-tip:hover [role=tooltip], .ist-tip button:focus-visible + [role=tooltip], .ist-tip.is-open [role=tooltip]{opacity:1; visibility:visible}
+.ist-tip [role=tooltip]{transform:translateX(calc(-50% + var(--tip-dx, 0px))); max-width:calc(100vw - 16px)}
 
 /* video + trust */
 .ist-proof{display:flex; justify-content:center; align-items:stretch; gap:14px; margin:0 auto 30px}
@@ -1978,6 +1979,10 @@ table th, table td {
 .ist-trust p{margin:0; font-size:19px; font-weight:700; color:var(--brand-ink); text-align:left; line-height:1.3}
 .ist-trust p small{display:block; font-size:13px; font-weight:400; color:var(--brand-muted)}
 .ist-trust p.ist-years{padding-left:18px; border-left:1px solid var(--brand-line)}
+.ist-trust p small strong{font-weight:700; color:var(--brand-ink)}
+.ist-trust .ist-tip{vertical-align:middle; margin-left:2px}
+.ist-trust .ist-tip button{width:22px; height:22px}
+.ist-trust .ist-tip button svg{width:14px; height:14px}
 @media (min-width:768px) and (max-width:1023px){.ist-trust{flex-wrap:wrap; justify-content:center}.ist-trust .ist-btn{flex:1 1 100%}.ist-faces{display:none}}  /* tablet: ẩn ảnh tròn để 2 con số cùng hàng, nút Zalo xuống hàng riêng */
 @media (max-width:767px){.ist-trust p.ist-years{padding-left:0; border-left:0}}
 .ist-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin:0; padding:0 24px; border:0; border-radius:12px; background:linear-gradient(90deg, var(--brand-primary), var(--brand-primary-dark)); color:var(--brand-surface)!important; font:700 16px/1.2 Montserrat,sans-serif; text-transform:none; letter-spacing:0; text-decoration:none; cursor:pointer; white-space:nowrap}
@@ -2216,6 +2221,8 @@ table th, table td {
 /* CHANGE #svc-gap-bottom: rút khoảng trắng tới "ẤN PHẨM NỔI BẬT" 100 -> ~50px (user 06/12) */
 section#section_358545848{padding-bottom:0}
 section#section_453748564{padding-top:20px}
+/* CHANGE #intro-width: đoạn mô tả dưới heading section gọn lại, rộng tối đa 800px như mô tả mục Blog của site (user 06/12) */
+.col-inner.text-center > h2 + p{max-width:800px; margin-left:auto; margin-right:auto}
 /* CHANGE #img-zoom: ảnh bài blog + ảnh bài báo chí phóng nhẹ khi rê chuột (user 06/12; theme chưa có) */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .box-blog-post .image-cover img, article[aria-label^="Bài viết về In Siêu Tốc"] .img-inner img{transition:transform .5s ease-out}
@@ -2555,8 +2562,9 @@ sales.insieutoc@gmail.com
     <a class="ist-video" href="https://www.youtube.com/watch?v=F84L7waK_9A" target="_blank" rel="noopener" aria-label="Xem video: In Tem Nhãn Số Lượng Ít Tận Tình - Nhanh Chóng - Giá Hết Hồn (YouTube, mở tab mới)"><img src="assets/ist-hero/video-in-tem-nhan.jpg" alt="" width="1280" height="720" loading="lazy"><span class="ist-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></a>
     <div class="ist-trust">
       <div class="ist-faces" aria-hidden="true"><img src="wp-content/uploads/2026/03/tem-nhan.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/tui-giay.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/to-roi.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/name-card.jpg" alt="" width="48" height="48" loading="lazy"></div>
-      <p>50.000+ khách hàng<small>200.000+ đơn hàng đã hoàn thành</small></p>
-      <p class="ist-years">12 năm<small>kinh nghiệm in ấn</small></p>  <!-- CHANGE #proof-years: user 06/12 -->
+      <!-- CHANGE #proof-tips: tooltip cho 3 chỉ số (câu lấy nguyên từ insieutoc.vn) + in đậm 200.000+ (user 06/12) -->
+      <p>50.000+ khách hàng<span class="ist-tip"><button type="button" aria-describedby="ist-tip-7" aria-label="Chi tiết: 50.000+ khách hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-7">Trong suốt 1 thập kỷ nỗ lực không ngừng, In Siêu Tốc tự hào đã đồng hành cùng hơn 50.000 khách hàng.</span></span><small><strong>200.000+</strong> đơn hàng đã hoàn thành<span class="ist-tip"><button type="button" aria-describedby="ist-tip-8" aria-label="Chi tiết: 200.000+ đơn hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-8">In Siêu Tốc tự hào đã hoàn thành xuất sắc hơn 200.000 đơn hàng.</span></span></small></p>
+      <p class="ist-years">12 năm<span class="ist-tip"><button type="button" aria-describedby="ist-tip-9" aria-label="Chi tiết: 12 năm kinh nghiệm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-9">Được thành lập từ năm 2015 dưới sự dẫn dắt tâm huyết của CEO Phạm Đăng Hưng.</span></span><small>kinh nghiệm in ấn</small></p>  <!-- CHANGE #proof-years: user 06/12 -->
       <a class="ist-btn" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Chat Zalo nhận báo giá</a>
     </div>
   </div>
@@ -5782,6 +5790,22 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
     f.on('change',function(i){ sec.classList.toggle('ist-on-hero', i===0); });
     sec.classList.toggle('ist-on-hero', f.selectedIndex===0);
   })();
+  // CHANGE #tip-touch: tooltip ⓘ — chạm để bật/tắt (điện thoại không có hover), chạm ngoài/Esc thì đóng;
+  // tự dịch vào trong khi chạm mép màn hình (user 06/12)
+  var tips=[].slice.call(document.querySelectorAll('.ist-tip'));
+  function fit(tp){ var b=tp.querySelector('[role=tooltip]'); b.style.setProperty('--tip-dx','0px');
+    var r=b.getBoundingClientRect(), dx=0, m=8;
+    if(r.right>innerWidth-m) dx=innerWidth-m-r.right; if(r.left+dx<m) dx=m-r.left;
+    b.style.setProperty('--tip-dx', dx+'px'); }
+  function closeTips(except){ tips.forEach(function(x){ if(x!==except) x.classList.remove('is-open'); }); }
+  tips.forEach(function(tp){
+    tp.addEventListener('mouseenter',function(){ fit(tp); });
+    var btn=tp.querySelector('button');
+    btn.addEventListener('focus',function(){ fit(tp); });
+    btn.addEventListener('click',function(e){ e.stopPropagation(); closeTips(tp); var on=tp.classList.toggle('is-open'); if(on) fit(tp); });
+  });
+  document.addEventListener('click',function(){ closeTips(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeTips(); });
 })();
 </script>
 <script id="ist-svc-js">
