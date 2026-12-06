@@ -48,4 +48,6 @@ Script `services_fix.py` (chạy sau `hero_fix.py`) thay slider Flatsome của 1
 
 `services_fix.py` cũng **bỏ khối "MẪU THIẾT KẾ"** (user 06/12). Khoảng cách form báo giá → heading Dịch vụ rút từ 80px xuống 50px.
 
-Thứ tự dựng lại: `mirror.py` → `patch.py` → `semantic_fix.py` → `hero_fix.py` → `services_fix.py`.
+Script `featured_fix.py` (chạy sau `services_fix.py`) đổi khối "ẤN PHẨM NỔI BẬT" từ 6 tab + slider 4 thẻ thành "chọn đúng loại bạn cần": vẫn 6 tab (nút viên nhộng, tab đang chọn nền xanh; sửa "catalouge" → "catalogue"), mỗi tab gồm ảnh lớn + câu mô tả lấy lại từ thẻ dịch vụ cùng nhóm, dòng "N loại … đang nhận in", nút "Báo giá … qua Zalo" (cùng số với hero) và link "Xem dịch vụ"; bên phải là **đủ** các loại con dạng danh sách 2 cột (ảnh nhỏ 56px + tên H3 + mũi tên), không còn slider. Giữ nguyên 36 link sản phẩm con (Decal 9, Tem nhãn 5, Tờ rơi 5, Hộp giấy 6, Túi giấy 6, Catalogue 5); tab ẩn dùng thuộc tính `hidden` nên cả 36 link vẫn nằm trong HTML. Tab đổi bằng chuột/chạm hoặc phím ←/→/Home/End. Tablet: ảnh + mô tả nằm ngang, danh sách 2 cột bên dưới. Mobile: tab thành dãy chip vuốt ngang, ảnh 16:9, nút Zalo rộng hết hàng, danh sách 1 cột. Chữ "In catalouge" ở footer site chưa sửa (ngoài phạm vi khối này).
+
+Thứ tự dựng lại: `mirror.py` → `patch.py` → `semantic_fix.py` → `hero_fix.py` → `services_fix.py` → `featured_fix.py`.
