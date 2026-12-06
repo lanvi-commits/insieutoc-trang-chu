@@ -51,4 +51,6 @@ Script `services_fix.py` (chạy sau `hero_fix.py`) thay slider Flatsome của 1
 
 `services_fix.py` cũng **bỏ khối "MẪU THIẾT KẾ"** (user 06/12). Khoảng cách form báo giá → heading Dịch vụ rút từ 80px xuống 50px.
 
-Thứ tự dựng lại: `mirror.py` → `patch.py` → `semantic_fix.py` → `hero_fix.py` → `services_fix.py`.
+Script `featured_fix.py` (chạy sau `services_fix.py`) giữ nguyên 6 tab của khối "ẤN PHẨM NỔI BẬT" nhưng thay slider trong mỗi tab bằng đúng kiểu thẻ của khối Dịch vụ: 2 hàng (desktop 4 cột, tablet 3, mobile 2×2 có mép lộ), hover/tab hiện mô tả + "Xem chi tiết →" (mobile chạm lần 1 hiện mô tả, lần 2 mở trang), nút trượt + chấm ở cuối, tự trượt 5 giây chạy vòng. Tab ít thẻ vừa 1 trang thì lưới căn giữa và ẩn nút trượt. Tên sản phẩm chữ thường 16px (tên dài tới 56 ký tự). Giữ nguyên tên, link, thứ tự 36 sản phẩm. Mô tả = meta description của từng trang sản phẩm trên insieutoc.vn (lưu ở `featured_data.json` ngoài repo, tải 06/12/2026), chỉ đổi icon thành dấu chấm và bỏ câu kêu gọi cụt cuối. Ảnh = bản gốc 800px của 36 ảnh sản phẩm, đã tải vào `wp-content/uploads/` (5,3 MB). Một số ảnh gốc có dải địa chỉ in sẵn ở đáy.
+
+Thứ tự dựng lại: `mirror.py` → `patch.py` → `semantic_fix.py` → `hero_fix.py` → `services_fix.py` → `featured_fix.py`.
