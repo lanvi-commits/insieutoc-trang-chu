@@ -1996,7 +1996,10 @@ table th, table td {
 /* trang trí 2 bên (chỉ màn rộng) */
 /* CHANGE #hero-slide: hero = slide 1 của slider banner, slide 2+ = 3 banner cũ (user 06/12) */
 .ist-cell-hero{width:100%}
-.ist-cell-hero .ist-hero{margin:0}
+.ist-cell-hero .ist-hero{margin:0} 
+/* slide 1 nền trắng trơn; quầng sáng xanh chuyển xuống khối đứng yên bên dưới để 2 phần liền mạch */
+.ist-cell-hero .ist-hero{background:var(--brand-surface)}
+.ist-hero.ist-hero-fixed{padding-top:24px}
 /* CHANGE #slider-nav: nút slide "đẹp lại" (user 06/12) — cùng 1 kiểu viên nhộng cho hero lẫn banner:
    slide đang xem = vạch dài xanh brand, slide khác = chấm xám xanh 3,24:1 trên nền trắng */
 #section_1307708600{--ist-dot:#1673DD; --ist-dot-off:#7891B0; --ist-dot-bg:#FFFFFF; --ist-dot-shadow:0 4px 14px rgba(11,79,168,.16)}
@@ -2013,7 +2016,7 @@ table th, table td {
 #section_1307708600 .slider .flickity-prev-next-button:hover svg path{fill:var(--ist-dot-bg)!important}
 /* CHANGE #hero-dots: ở slide 1 chấm nằm ngay dưới 6 điểm mạnh (user 06/12); chấm Flatsome chỉ hiện ở slide 2+ */
 #section_1307708600.ist-on-hero .slider .flickity-page-dots{display:none}
-.ist-dots{position:relative; isolation:isolate; display:flex; align-items:center; width:max-content; margin:-14px auto 22px; padding:0 6px}
+.ist-dots{position:relative; isolation:isolate; display:flex; align-items:center; width:max-content; margin:-14px auto 6px; padding:0 6px}
 .ist-dots::before{content:""; position:absolute; inset:8px 0; z-index:-1; border-radius:999px; background:var(--ist-dot-bg); box-shadow:var(--ist-dot-shadow)}
 .ist-dots button{display:flex; align-items:center; justify-content:center; width:24px; height:44px; min-height:0; margin:0; padding:0; border:0; background:transparent; box-shadow:none; cursor:pointer}
 .ist-dots button[aria-current=true]{width:42px}
@@ -2028,6 +2031,7 @@ table th, table td {
 @media (max-width:1023px){.ist-br{display:none}.ist-hero h1.ist-h1{font-size:38px}.ist-row{grid-template-columns:1fr 1fr 1fr}.ist-row .ist-btn{grid-column:1/-1}.ist-usp{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:767px){
   .ist-hero{padding-top:20px}
+  .ist-hero.ist-hero-fixed{padding-top:20px}
   .ist-hero .ist-wrap{display:flex; flex-direction:column}
   .ist-quote{order:5; margin-bottom:22px; border-bottom:1px solid var(--brand-line); border-radius:var(--brand-radius-lg)}
   .ist-proof{order:6; margin-bottom:28px}
@@ -2327,27 +2331,6 @@ sales.insieutoc@gmail.com
 <li><svg class="ist-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gia công khép kín</span><span class="ist-tip"><button type="button" aria-describedby="ist-tip-6" aria-label="Chi tiết: Gia công khép kín"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-6">Dây chuyền gia công khép kín từ cắt bế, cán màng đến ép kim.</span></span></li>
   </ul>
   <div class="ist-dots" role="group" aria-label="Chuyển slide"><button type="button" data-i="0" aria-label="Slide 1" aria-current="true"></button><button type="button" data-i="1" aria-label="Slide 2"></button><button type="button" data-i="2" aria-label="Slide 3"></button><button type="button" data-i="3" aria-label="Slide 4"></button></div>
-  <div class="ist-proof">
-    <a class="ist-video" href="https://www.youtube.com/watch?v=F84L7waK_9A" target="_blank" rel="noopener" aria-label="Xem video: In Tem Nhãn Số Lượng Ít Tận Tình - Nhanh Chóng - Giá Hết Hồn (YouTube, mở tab mới)"><img src="assets/ist-hero/video-in-tem-nhan.jpg" alt="" width="1280" height="720" loading="lazy"><span class="ist-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></a>
-    <div class="ist-trust">
-      <div class="ist-faces" aria-hidden="true"><img src="wp-content/uploads/2026/03/tem-nhan.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/tui-giay.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/to-roi.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/name-card.jpg" alt="" width="48" height="48" loading="lazy"></div>
-      <p>50.000+ khách hàng<small>200.000+ đơn hàng đã hoàn thành</small></p>
-      <a class="ist-btn" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Chat Zalo nhận báo giá</a>
-    </div>
-  </div>
-  <form class="ist-quote" id="ist-quote" novalidate aria-labelledby="ist-quote-t">
-    <h2 id="ist-quote-t">Nhận báo giá nhanh</h2>
-    <div class="ist-row">
-      <div class="ist-f-item"><label class="ist-sr" for="ist-item">Bạn cần in gì?</label><select id="ist-item" name="an_pham" required><option value="">Bạn cần in gì?</option><option>In decal</option><option>In tem nhãn</option><option>In túi giấy</option><option>In tờ rơi</option><option>In hộp giấy</option><option>In catalogue</option><option>In name card</option><option>In phiếu bảo hành</option><option>In bìa hồ sơ</option><option>In gift voucher</option><option>In giấy tiêu đề</option><option>In biểu mẫu</option><option>In menu</option><option>In bao thư</option><option>In vé giữ xe</option><option>In poster</option><option>In lịch</option><option>Ấn phẩm khác</option></select></div>
-      <div class="ist-f-qty"><label class="ist-sr" for="ist-qty">Số lượng</label><input id="ist-qty" name="so_luong" type="number" inputmode="numeric" min="1" placeholder="Số lượng, vd 500" required></div>
-      <div class="ist-f-phone"><label class="ist-sr" for="ist-phone">Số điện thoại hoặc Zalo</label><input id="ist-phone" name="dien_thoai" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại / Zalo" required></div>
-      <div class="ist-file"><input id="ist-file" name="file" type="file" accept=".pdf,.ai,.psd,.cdr,.eps,.svg,.png,.jpg,.jpeg,.zip"><label class="ist-icon-btn" for="ist-file" title="Gửi file thiết kế (không bắt buộc)"><span class="ist-sr">Gửi file thiết kế (không bắt buộc)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l8.6-8.6a3.7 3.7 0 015.2 5.2l-8.6 8.6a1.8 1.8 0 01-2.6-2.6l8-8"/></svg></label></div>
-      <a class="ist-icon-btn ist-zalo" href="https://zalo.me/0903796829" target="_blank" rel="noopener" title="Chat Zalo"><span class="ist-sr">Chat Zalo 0903 79 68 29 (mở tab mới)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h4l-4 4h4M14.5 9v4M17 9.5a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2z"/></svg></a>
-      <button class="ist-btn" type="submit">Nhận báo giá</button>
-    </div>
-    <ul class="ist-note"><li>Miễn phí</li><li>Không ràng buộc</li><li>Trả lời trong <span class="ist-tbd">[X] phút</span></li></ul>
-    <p class="ist-status" id="ist-status" role="status" aria-live="polite"></p>
-  </form>
 </div>
 </section></div>
         
@@ -2404,6 +2387,31 @@ sales.insieutoc@gmail.com
 }
 </style>
 	</section>
+<div class="ist-hero ist-hero-fixed">
+<div class="ist-wrap">
+  <div class="ist-proof">
+    <a class="ist-video" href="https://www.youtube.com/watch?v=F84L7waK_9A" target="_blank" rel="noopener" aria-label="Xem video: In Tem Nhãn Số Lượng Ít Tận Tình - Nhanh Chóng - Giá Hết Hồn (YouTube, mở tab mới)"><img src="assets/ist-hero/video-in-tem-nhan.jpg" alt="" width="1280" height="720" loading="lazy"><span class="ist-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></a>
+    <div class="ist-trust">
+      <div class="ist-faces" aria-hidden="true"><img src="wp-content/uploads/2026/03/tem-nhan.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/tui-giay.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/to-roi.jpg" alt="" width="48" height="48" loading="lazy"><img src="wp-content/uploads/2026/03/name-card.jpg" alt="" width="48" height="48" loading="lazy"></div>
+      <p>50.000+ khách hàng<small>200.000+ đơn hàng đã hoàn thành</small></p>
+      <a class="ist-btn" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Chat Zalo nhận báo giá</a>
+    </div>
+  </div>
+  <form class="ist-quote" id="ist-quote" novalidate aria-labelledby="ist-quote-t">
+    <h2 id="ist-quote-t">Nhận báo giá nhanh</h2>
+    <div class="ist-row">
+      <div class="ist-f-item"><label class="ist-sr" for="ist-item">Bạn cần in gì?</label><select id="ist-item" name="an_pham" required><option value="">Bạn cần in gì?</option><option>In decal</option><option>In tem nhãn</option><option>In túi giấy</option><option>In tờ rơi</option><option>In hộp giấy</option><option>In catalogue</option><option>In name card</option><option>In phiếu bảo hành</option><option>In bìa hồ sơ</option><option>In gift voucher</option><option>In giấy tiêu đề</option><option>In biểu mẫu</option><option>In menu</option><option>In bao thư</option><option>In vé giữ xe</option><option>In poster</option><option>In lịch</option><option>Ấn phẩm khác</option></select></div>
+      <div class="ist-f-qty"><label class="ist-sr" for="ist-qty">Số lượng</label><input id="ist-qty" name="so_luong" type="number" inputmode="numeric" min="1" placeholder="Số lượng, vd 500" required></div>
+      <div class="ist-f-phone"><label class="ist-sr" for="ist-phone">Số điện thoại hoặc Zalo</label><input id="ist-phone" name="dien_thoai" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại / Zalo" required></div>
+      <div class="ist-file"><input id="ist-file" name="file" type="file" accept=".pdf,.ai,.psd,.cdr,.eps,.svg,.png,.jpg,.jpeg,.zip"><label class="ist-icon-btn" for="ist-file" title="Gửi file thiết kế (không bắt buộc)"><span class="ist-sr">Gửi file thiết kế (không bắt buộc)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l8.6-8.6a3.7 3.7 0 015.2 5.2l-8.6 8.6a1.8 1.8 0 01-2.6-2.6l8-8"/></svg></label></div>
+      <a class="ist-icon-btn ist-zalo" href="https://zalo.me/0903796829" target="_blank" rel="noopener" title="Chat Zalo"><span class="ist-sr">Chat Zalo 0903 79 68 29 (mở tab mới)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h4l-4 4h4M14.5 9v4M17 9.5a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2z"/></svg></a>
+      <button class="ist-btn" type="submit">Nhận báo giá</button>
+    </div>
+    <ul class="ist-note"><li>Miễn phí</li><li>Không ràng buộc</li><li>Trả lời trong <span class="ist-tbd">[X] phút</span></li></ul>
+    <p class="ist-status" id="ist-status" role="status" aria-live="polite"></p>
+  </form>
+</div>
+</div>
 	
 
 	<section class="section custom_p_slider" id="section_358545848">
