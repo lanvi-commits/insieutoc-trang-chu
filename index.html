@@ -2053,24 +2053,26 @@ table th, table td {
   .ist-hero{padding-top:20px}
   .ist-hero.ist-hero-fixed{padding-top:20px}
   .ist-hero .ist-wrap{display:flex; flex-direction:column}
-  .ist-quote{order:5; margin-bottom:22px; border-bottom:1px solid var(--brand-line); border-radius:var(--brand-radius-lg)}
-  .ist-proof{order:6; margin-bottom:28px}
+  .ist-quote{order:6; width:100%; margin-bottom:28px; border-bottom:1px solid var(--brand-line); border-radius:var(--brand-radius-lg)}
+  .ist-proof{order:5; margin-bottom:20px} /* CHANGE #mobile-order: video lên trước form (user 06/12) */
   .ist-rating{flex-wrap:wrap; justify-content:center; gap:4px 10px; font-size:13px}
   .ist-rating .ist-g{border-right:0; padding-right:0}
-  .ist-video{max-width:360px}
   .ist-hero h1.ist-h1{font-size:26px}
   .ist-hero .ist-lead{font-size:15px; text-align:left}
   .ist-usp{grid-template-columns:1fr; gap:10px; max-width:340px}
   .ist-usp li{justify-content:flex-start; font-size:15px}
-  .ist-proof{flex-direction:column; align-items:center}
-  .ist-video{width:100%; max-width:360px; aspect-ratio:16/9}
-  .ist-trust{flex-wrap:wrap; justify-content:center; width:100%; max-width:360px; padding:14px}
+  .ist-proof{flex-direction:column; align-items:stretch; width:100%}
+  .ist-video{width:100%; max-width:none; aspect-ratio:16/9} /* rộng bằng form */
+  .ist-trust{flex-wrap:wrap; justify-content:center; width:100%; max-width:none; padding:14px}
   .ist-trust p{text-align:center}
   .ist-trust .ist-btn{width:100%}
   .ist-quote{padding:20px 14px 14px}
-  .ist-row{grid-template-columns:1fr 1fr}
-  .ist-row .ist-f-item, .ist-row .ist-f-phone{grid-column:1/-1}
-  .ist-row .ist-f-qty{grid-column:1/-1}
+  /* như mẫu: 3 ô nhập đủ rộng, hàng cuối = nút gửi dài + 2 nút vuông (file, Zalo) */
+  .ist-row{grid-template-columns:1fr 56px 56px}
+  .ist-row .ist-f-item, .ist-row .ist-f-phone, .ist-row .ist-f-qty{grid-column:1/-1}
+  .ist-row .ist-btn{grid-column:1; grid-row:4}
+  .ist-row .ist-file{grid-column:2; grid-row:4}
+  .ist-row .ist-zalo{grid-column:3; grid-row:4}
 }
 </style>
 <style id="sem-fix">
