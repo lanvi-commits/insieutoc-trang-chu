@@ -2150,8 +2150,9 @@ table th, table td {
   .ist-svc-card, .ist-svc-desc, .ist-svc-more, .ist-svc-dots span, .ist-svc-arrow{transition:opacity .25s ease-out, max-height .3s ease-out, margin .3s ease-out, width .25s ease-out, border-color .2s ease-out, background-color .2s ease-out}
 }
 @media (min-width:1024px){
-  /* CHANGE #svc-fit: 2 hàng thẻ vừa 1 màn hình (user 06/12) — bề rộng thẻ theo chiều cao cửa sổ (tỉ lệ 3:4), 180–290px */
-  .ist-svc{--card-w:clamp(180px, calc((100vh - 250px) / 2 * .75), 290px); max-width:calc(4 * var(--card-w) + 3 * var(--svc-gap)); margin-left:auto; margin-right:auto}
+  /* CHANGE #svc-fit: 2 hàng thẻ vừa 1 màn hình (user 06/12) — chiều cao thẻ theo chiều cao cửa sổ;
+     bề ngang full khung để thẳng lề với khối "Ấn phẩm nổi bật" bên dưới (user 06/12) */
+  .ist-svc-card{aspect-ratio:auto; height:clamp(240px, calc((100vh - 250px) / 2), 376px)}
   .ist-svc .ist-svc-title{font-size:18px}
 }
 @media (max-width:1023px){
