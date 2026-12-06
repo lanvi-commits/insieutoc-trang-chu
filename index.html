@@ -1995,6 +1995,8 @@ table th, table td {
 .ist-status{margin:10px 0 0; font-size:14px; text-align:center; color:var(--brand-ink)}
 .ist-status.is-err{color:var(--brand-err)}
 
+/* CHANGE #mobile-topbar: header mobile bỏ dòng email trên cùng (user 06/12); ≤849px = header mobile của Flatsome, thanh này chỉ còn email */
+@media (max-width:849px){#top-bar{display:none!important}}
 /* trang trí 2 bên (chỉ màn rộng) */
 /* CHANGE #hero-bgart: ảnh nền chìm bên phải như mẫu (user 06/12) — ảnh xưởng thật, mờ + nhạt dần sang trái, chỉ màn ≥1200px */
 .ist-bgart{display:none}
