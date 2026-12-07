@@ -2000,9 +2000,12 @@ table th, table td {
 /* form ngang */
 .ist-quote{max-width:1180px; margin:0 auto 10px; /* CHANGE #gap-svc: 40→10, kéo heading Dịch vụ lại gần (user 06/12) */ padding:26px 22px 18px; border:1px solid var(--brand-line); border-radius:var(--brand-radius-lg); background:var(--brand-panel); text-align:left}
 .ist-quote h2{margin:0 0 14px; font-size:18px; font-weight:700; color:var(--brand-ink); text-transform:none; text-align:left}
-.ist-row{display:grid; grid-template-columns:1.25fr .8fr 1.1fr 56px 56px 1fr; gap:12px; align-items:stretch}
-.ist-quote input[type=text], .ist-quote input[type=tel], .ist-quote input[type=number], .ist-quote select{width:100%; height:56px; margin:0; padding:0 16px; border:1px solid var(--brand-line-strong); border-radius:12px; background:var(--brand-surface); box-shadow:none; color:var(--brand-ink); font:500 16px Montserrat,sans-serif}
+.ist-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; align-items:stretch}
+.ist-f-msg{grid-column:span 2}
+.ist-actions{display:grid; grid-template-columns:56px 56px 1fr; gap:12px; align-items:start}
+.ist-quote input[type=text], .ist-quote input[type=email], .ist-quote input[type=tel], .ist-quote input[type=number], .ist-quote select, .ist-quote textarea{width:100%; height:56px; margin:0; padding:0 16px; border:1px solid var(--brand-line-strong); border-radius:12px; background:var(--brand-surface); box-shadow:none; color:var(--brand-ink); font:500 16px Montserrat,sans-serif}
 .ist-quote select{appearance:auto}
+.ist-quote textarea{display:block; min-height:56px; max-height:200px; padding:15px 16px; line-height:24px; resize:vertical}
 .ist-quote [aria-invalid=true]{border-color:var(--brand-err)}
 .ist-icon-btn{display:flex; align-items:center; justify-content:center; height:56px; margin:0; border:1px solid var(--brand-line-strong); border-radius:12px; background:var(--brand-surface); color:var(--brand-ink); cursor:pointer}
 .ist-icon-btn svg{width:24px; height:24px}
@@ -2076,11 +2079,11 @@ table th, table td {
 /* banner mobile chỉ cao ~133px -> viên nhộng chấm thu nhỏ (chấm chỉ để chỉ vị trí, mobile chuyển bằng vuốt) */
 @media (max-width:767px){#section_1307708600 .slider .flickity-page-dots{bottom:8px!important; gap:8px; padding:5px 9px}#section_1307708600 .slider .flickity-page-dots .dot{width:6px!important; height:6px!important}#section_1307708600 .slider .flickity-page-dots .dot.is-selected{width:16px!important}}
 @media (prefers-reduced-motion:no-preference){#section_1307708600 .slider .flickity-page-dots .dot{transition:width .25s ease-out, background-color .2s ease-out}#section_1307708600 .slider .flickity-prev-next-button svg, #section_1307708600 .slider .flickity-prev-next-button svg path{transition:background-color .2s ease-out, fill .2s ease-out}}
-.ist-hero a:focus-visible, .ist-hero button:focus-visible, .ist-hero select:focus-visible, .ist-hero input:focus-visible, .ist-file input:focus-visible + .ist-icon-btn{outline:2px solid var(--brand-primary); outline-offset:2px}
+.ist-hero a:focus-visible, .ist-hero button:focus-visible, .ist-hero select:focus-visible, .ist-hero input:focus-visible, .ist-hero textarea:focus-visible, .ist-file input:focus-visible + .ist-icon-btn{outline:2px solid var(--brand-primary); outline-offset:2px}
 /* CHANGE #img-zoom: ảnh video phóng nhẹ khi rê chuột (user 06/12) */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.ist-video img{transition:transform .5s ease-out}.ist-video:hover img, .ist-video:focus-visible img{transform:scale(1.04)}}
 @media (prefers-reduced-motion:no-preference){.ist-btn,.ist-icon-btn,.ist-video{transition:transform .2s ease-out, box-shadow .2s ease-out}.ist-btn:hover,.ist-icon-btn:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(22,115,221,.25)}}
-@media (max-width:1023px){.ist-br{display:none}.ist-hero h1.ist-h1{font-size:34px}.ist-row{grid-template-columns:1fr 1fr 1fr}.ist-row .ist-btn{grid-column:1/-1}.ist-usp{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1023px){.ist-br{display:none}.ist-hero h1.ist-h1{font-size:34px}.ist-f-msg, .ist-actions{grid-column:1/-1}.ist-usp{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:767px){
   .ist-hero{padding-top:20px}
   .ist-hero.ist-hero-fixed{padding-top:20px}
@@ -2104,11 +2107,11 @@ table th, table td {
   .ist-trust .ist-btn{width:100%}
   .ist-quote{padding:20px 14px 14px}
   /* như mẫu: 3 ô nhập đủ rộng, hàng cuối = nút gửi dài + 2 nút vuông (file, Zalo) */
-  .ist-row{grid-template-columns:1fr 56px 56px}
-  .ist-row .ist-f-item, .ist-row .ist-f-phone, .ist-row .ist-f-qty{grid-column:1/-1}
-  .ist-row .ist-btn{grid-column:1; grid-row:4}
-  .ist-row .ist-file{grid-column:2; grid-row:4}
-  .ist-row .ist-zalo{grid-column:3; grid-row:4}
+  .ist-row{grid-template-columns:1fr}
+  .ist-actions{grid-template-columns:1fr 56px 56px}
+  .ist-actions .ist-btn{grid-column:1; grid-row:1}
+  .ist-actions .ist-file{grid-column:2; grid-row:1}
+  .ist-actions .ist-zalo{grid-column:3; grid-row:1}
 }
 </style>
 <style id="sem-fix">
@@ -2236,6 +2239,8 @@ section#section_453748564{padding-top:20px}
 section#section_453748564{padding-bottom:0}
 section#section_2001135560{padding-top:20px}
 #section_2001135560 .col-inner.text-center > h2 + p{margin-bottom:8px!important}
+/* CHANGE #facility-logo: ảnh 4:3 cắt vuông, neo trái để hiện đủ logo INSIEUTOC.VN góc trên trái (user 07/12) */
+#section_2001135560 .img-inner img{object-position:0% 50%}
 /* CHANGE #intro-width: đoạn mô tả dưới heading section gọn lại, rộng tối đa 800px như mô tả mục Blog của site (user 06/12) */
 .col-inner.text-center > h2 + p{max-width:800px; margin-left:auto; margin-right:auto}
 /* CHANGE #blog-grid: lưới blog 2 hàng, khoảng cách giữa hàng */
@@ -2613,12 +2618,16 @@ sales.insieutoc@gmail.com
   <form class="ist-quote" id="ist-quote" novalidate aria-labelledby="ist-quote-t">
     <h2 id="ist-quote-t">Nhận báo giá nhanh</h2>
     <div class="ist-row">
-      <div class="ist-f-item"><label class="ist-sr" for="ist-item">Bạn cần in gì?</label><select id="ist-item" name="an_pham" required><option value="">Bạn cần in gì?</option><option>In decal</option><option>In tem nhãn</option><option>In túi giấy</option><option>In tờ rơi</option><option>In hộp giấy</option><option>In catalogue</option><option>In name card</option><option>In phiếu bảo hành</option><option>In bìa hồ sơ</option><option>In gift voucher</option><option>In giấy tiêu đề</option><option>In biểu mẫu</option><option>In menu</option><option>In bao thư</option><option>In vé giữ xe</option><option>In poster</option><option>In lịch</option><option>Ấn phẩm khác</option></select></div>
-      <div class="ist-f-qty"><label class="ist-sr" for="ist-qty">Số lượng</label><input id="ist-qty" name="so_luong" type="number" inputmode="numeric" min="1" placeholder="Số lượng, vd 500" required></div>
-      <div class="ist-f-phone"><label class="ist-sr" for="ist-phone">Số điện thoại hoặc Zalo</label><input id="ist-phone" name="dien_thoai" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại / Zalo" required></div>
+      <!-- CHANGE #quote-cf7: 4 ô như form "Yêu cầu báo giá" (Tên, Email, SĐT, Nội dung) thay ấn phẩm/số lượng/SĐT (user 07/12) -->
+      <div class="ist-f-name"><label class="ist-sr" for="ist-name">Tên của bạn</label><input id="ist-name" name="ten" type="text" autocomplete="name" placeholder="Tên của bạn" required></div>
+      <div class="ist-f-email"><label class="ist-sr" for="ist-email">Email</label><input id="ist-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" required></div>
+      <div class="ist-f-phone"><label class="ist-sr" for="ist-phone">Số điện thoại</label><input id="ist-phone" name="dien_thoai" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại" required></div>
+      <div class="ist-f-msg"><label class="ist-sr" for="ist-msg">Nội dung cần hỗ trợ</label><textarea id="ist-msg" name="noi_dung" rows="1" maxlength="2000" placeholder="Nội dung cần hỗ trợ"></textarea></div>
+      <div class="ist-actions">
       <div class="ist-file"><input id="ist-file" name="file" type="file" accept=".pdf,.ai,.psd,.cdr,.eps,.svg,.png,.jpg,.jpeg,.zip"><label class="ist-icon-btn" for="ist-file" title="Gửi file thiết kế (không bắt buộc)"><span class="ist-sr">Gửi file thiết kế (không bắt buộc)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l8.6-8.6a3.7 3.7 0 015.2 5.2l-8.6 8.6a1.8 1.8 0 01-2.6-2.6l8-8"/></svg></label></div>
       <a class="ist-icon-btn ist-zalo" href="https://zalo.me/0903796829" target="_blank" rel="noopener" title="Chat Zalo"><span class="ist-sr">Chat Zalo 0903 79 68 29 (mở tab mới)</span><img src="wp-content/uploads/2024/12/zalo-1.png" alt="" width="30" height="30"></a>
       <button class="ist-btn" type="submit">Nhận báo giá</button>
+      </div>
     </div>
     <p class="ist-status" id="ist-status" role="status" aria-live="polite"></p>
   </form>
@@ -4823,8 +4832,8 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var miss=[];
-    [['ist-item','ấn phẩm'],['ist-qty','số lượng'],['ist-phone','số điện thoại/Zalo']].forEach(function(p){
-      var el=document.getElementById(p[0]), ok=el.value.trim()!=='' && (p[0]!=='ist-phone' || /^[0-9 +.]{9,15}$/.test(el.value.trim()));
+    [['ist-name','tên'],['ist-email','email'],['ist-phone','số điện thoại']].forEach(function(p){
+      var el=document.getElementById(p[0]), v=el.value.trim(), ok=v!=='' && (p[0]!=='ist-phone' || /^[0-9 +.]{9,15}$/.test(v)) && (p[0]!=='ist-email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
       el.setAttribute('aria-invalid', ok?'false':'true'); if(!ok) miss.push(p[1]);
     });
     if(miss.length){ st.className='ist-status is-err'; st.textContent='Vui lòng điền '+miss.join(', ')+'.'; document.getElementById(f.querySelector('[aria-invalid=true]').id).focus(); return; }
