@@ -2297,11 +2297,12 @@ section#section_2001135560{padding-top:20px}
 .ist-rv-who img{flex:none; width:48px; height:48px; border-radius:50%; object-fit:cover; background:#EEF3FB}
 .ist-rv-who > span{display:flex; flex-direction:column; gap:2px; font-size:13px; line-height:1.4; color:#5B6470}
 .ist-rv-name{font-size:15px; color:#111}
-.ist-rv-gallery{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
-.ist-rv-ph{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; aspect-ratio:4/3; border:2px dashed #B9C7D8; border-radius:var(--brand-radius-lg); background:#F7FAFD; color:#5B6470; font-size:14px; line-height:1.5; text-align:center}
+.ist-rv-track.ist-rv-gal{grid-auto-columns:calc((100% - 4*20px)/5); gap:20px}  /* 1 hàng trượt ngang, 5 ô/khung (user 07/12) */
+.ist-rv-panel.is-one .ist-svc-nav{display:none}
+.ist-rv-ph{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; aspect-ratio:9/16; scroll-snap-align:start; border:2px dashed #B9C7D8; border-radius:var(--brand-radius-lg); background:#F7FAFD; color:#5B6470; font-size:14px; line-height:1.5; text-align:center}
 .ist-rv-ph svg{width:40px; height:40px; fill:none; stroke:#7891B0; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
-@media (max-width:1023px){.ist-rv-track{grid-auto-columns:calc((100% - 24px)/2)}}
-@media (max-width:767px){.ist-rv-track{grid-auto-columns:calc(100% - 36px); gap:16px}.ist-rv-gallery{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}.ist-rv-card{padding:22px 18px 18px}}
+@media (max-width:1023px){.ist-rv-track{grid-auto-columns:calc((100% - 24px)/2)}.ist-rv-track.ist-rv-gal{grid-auto-columns:calc((100% - 3*20px)/4)}}
+@media (max-width:767px){.ist-rv-track{grid-auto-columns:calc(100% - 36px); gap:16px}.ist-rv-track.ist-rv-gal{grid-auto-columns:calc((100% - 12px)/2.3); gap:12px}.ist-rv-card{padding:22px 18px 18px}}
 /* CHANGE #img-zoom: ảnh bài blog + ảnh bài báo chí phóng nhẹ khi rê chuột (user 06/12; theme chưa có) */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .box-blog-post .image-cover img, article[aria-label^="Bài viết về In Siêu Tốc"] .img-inner img, #section_2001135560 .img-inner img{transition:transform .5s ease-out}
@@ -3413,13 +3414,20 @@ sales.insieutoc@gmail.com
     </div>
   </div>
   <div class="ist-rv-panel" id="ist-rv-p2" role="tabpanel" aria-labelledby="ist-rv-t2" hidden>
-    <div class="ist-rv-gallery">
+    <div class="ist-rv-track ist-rv-gal" id="ist-rv-gal" tabindex="0" role="region" aria-label="Ảnh khách hàng, cuộn ngang để xem thêm">
       <div class="ist-rv-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>Ảnh khách hàng<br>chờ bổ sung</span></div>
       <div class="ist-rv-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>Ảnh khách hàng<br>chờ bổ sung</span></div>
       <div class="ist-rv-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>Ảnh khách hàng<br>chờ bổ sung</span></div>
       <div class="ist-rv-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>Ảnh khách hàng<br>chờ bổ sung</span></div>
       <div class="ist-rv-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>Ảnh khách hàng<br>chờ bổ sung</span></div>
       <div class="ist-rv-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>Ảnh khách hàng<br>chờ bổ sung</span></div>
+      <div class="ist-rv-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>Ảnh khách hàng<br>chờ bổ sung</span></div>
+      <div class="ist-rv-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>Ảnh khách hàng<br>chờ bổ sung</span></div>
+    </div>
+    <div class="ist-svc-nav">
+      <button type="button" class="ist-svc-arrow" data-dir="-1" aria-controls="ist-rv-gal" aria-label="Xem ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ist-svc-dots" aria-hidden="true"></div>
+      <button type="button" class="ist-svc-arrow" data-dir="1" aria-controls="ist-rv-gal" aria-label="Xem thêm ảnh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
 </div>
@@ -4642,39 +4650,43 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
 (function(){
   // CHANGE #reviews: tab Đánh giá | Hình ảnh + slider thẻ review (mũi tên, chấm, trang cuối về đầu, tự trượt 6s)
   var root=document.getElementById('ist-rv'); if(!root) return;
-  var tabs=[].slice.call(root.querySelectorAll('[role=tab]')), t=document.getElementById('ist-rv-track');
-  var dots=root.querySelector('.ist-svc-dots'), arrows=root.querySelectorAll('.ist-svc-arrow');
-  function sel(i, focus){ tabs.forEach(function(b,k){ var on=k===i; b.setAttribute('aria-selected', on); b.tabIndex=on?0:-1; document.getElementById(b.getAttribute('aria-controls')).hidden=!on; }); if(focus) tabs[i].focus(); render(); }
+  var tabs=[].slice.call(root.querySelectorAll('[role=tab]')), renders=[];
+  function sel(i, focus){ tabs.forEach(function(b,k){ var on=k===i; b.setAttribute('aria-selected', on); b.tabIndex=on?0:-1; document.getElementById(b.getAttribute('aria-controls')).hidden=!on; }); if(focus) tabs[i].focus(); renders.forEach(function(r){ r(); }); }
   tabs.forEach(function(b,i){
     b.addEventListener('click',function(){ sel(i); });
     b.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); sel((i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length, true); } });
   });
-  function gap(){ return parseFloat(getComputedStyle(t).columnGap)||0; }
-  function step(){ return t.querySelector('.ist-rv-card').getBoundingClientRect().width + gap(); }
-  function max(){ return t.scrollWidth - t.clientWidth; }
-  function count(){ return Math.max(1, Math.round(max()/step())+1); }
-  function atEnd(){ return Math.round(t.scrollLeft/step())>=count()-1 || t.scrollLeft>=max()-2; }
-  function render(){
-    if(!t.offsetWidth) return;
-    var n=count(), cur=Math.min(n-1, Math.round(t.scrollLeft/step()));
-    if(dots.children.length!==n){ dots.innerHTML=''; for(var k=0;k<n;k++) dots.appendChild(document.createElement('span')); }
-    for(var k=0;k<n;k++) dots.children[k].className = k===cur ? 'is-on' : '';
-    arrows[0].setAttribute('aria-disabled', t.scrollLeft<=2 ? 'true':'false');
-    root.classList.toggle('is-one', n<=1);
-  }
-  arrows.forEach(function(b){ b.addEventListener('click',function(){ var d=+b.getAttribute('data-dir'); if(d>0 && atEnd()) t.scrollTo({left:0}); else t.scrollBy({left: step()*d}); rest(); }); });
-  var raf; t.addEventListener('scroll',function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(render); },{passive:true});
-  window.addEventListener('resize',render); render();
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)'), hover=false, focus=false, seen=false, idleUntil=0;
-  function rest(){ idleUntil=Date.now()+8000; }
-  setInterval(function(){
-    if(!t.offsetWidth || reduce.matches || hover || focus || !seen || document.hidden || Date.now()<idleUntil) return;
-    if(atEnd()) t.scrollTo({left:0}); else t.scrollBy({left:step()});
-  },6000);
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)'), hover=false, focus=false;
   root.addEventListener('mouseenter',function(){ hover=true; }); root.addEventListener('mouseleave',function(){ hover=false; });
   root.addEventListener('focusin',function(){ focus=true; }); root.addEventListener('focusout',function(){ focus=root.contains(document.activeElement); });
-  t.addEventListener('touchstart',rest,{passive:true}); t.addEventListener('wheel',rest,{passive:true});
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen=es[0].isIntersecting; },{threshold:.4}).observe(t); else seen=true;
+  // mỗi tab một slider (Đánh giá: thẻ review; Hình ảnh: ô ảnh dọc)
+  [].forEach.call(root.querySelectorAll('.ist-rv-track'), function(t){
+    var panel=t.closest('.ist-rv-panel'), dots=panel.querySelector('.ist-svc-dots'), arrows=panel.querySelectorAll('.ist-svc-arrow'), seen=false, idleUntil=0;
+    function gap(){ return parseFloat(getComputedStyle(t).columnGap)||0; }
+    function step(){ return t.firstElementChild.getBoundingClientRect().width + gap(); }
+    function max(){ return t.scrollWidth - t.clientWidth; }
+    function count(){ return Math.max(1, Math.round(max()/step())+1); }
+    function atEnd(){ return Math.round(t.scrollLeft/step())>=count()-1 || t.scrollLeft>=max()-2; }
+    function render(){
+      if(!t.offsetWidth) return;
+      var n=count(), cur=Math.min(n-1, Math.round(t.scrollLeft/step()));
+      if(dots.children.length!==n){ dots.innerHTML=''; for(var k=0;k<n;k++) dots.appendChild(document.createElement('span')); }
+      for(var k=0;k<n;k++) dots.children[k].className = k===cur ? 'is-on' : '';
+      arrows[0].setAttribute('aria-disabled', t.scrollLeft<=2 ? 'true':'false');
+      panel.classList.toggle('is-one', n<=1);
+    }
+    function rest(){ idleUntil=Date.now()+8000; }
+    renders.push(render);
+    arrows.forEach(function(b){ b.addEventListener('click',function(){ var d=+b.getAttribute('data-dir'); if(d>0 && atEnd()) t.scrollTo({left:0}); else t.scrollBy({left: step()*d}); rest(); }); });
+    var raf; t.addEventListener('scroll',function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(render); },{passive:true});
+    window.addEventListener('resize',render); render();
+    setInterval(function(){
+      if(!t.offsetWidth || reduce.matches || hover || focus || !seen || document.hidden || Date.now()<idleUntil) return;
+      if(atEnd()) t.scrollTo({left:0}); else t.scrollBy({left:step()});
+    },6000);
+    t.addEventListener('touchstart',rest,{passive:true}); t.addEventListener('wheel',rest,{passive:true});
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen=es[0].isIntersecting; },{threshold:.4}).observe(t); else seen=true;
+  });
 })();
 </script>
 <script id="ist-price-js">
