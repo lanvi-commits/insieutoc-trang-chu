@@ -2399,12 +2399,13 @@ section.ist-calc-sec{display:block; padding:30px 0}  /* theme: .section là flex
 #tinh-gia-nhanh .ist-calc-spec{margin:12px 0 0; font-size:14px; line-height:1.5; color:var(--brand-text)}
 #tinh-gia-nhanh .ist-calc-src{margin:6px 0 0; font-size:13px; line-height:1.5; color:var(--brand-muted)}
 #tinh-gia-nhanh .ist-calc-src a{color:var(--brand-primary); text-decoration:underline}
-#tinh-gia-nhanh .ist-calc-acts{display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin:18px 0 0}
+#tinh-gia-nhanh .ist-calc-acts{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:18px 0 0}
 #tinh-gia-nhanh .ist-calc-acts .ist-btn{display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin:0; padding:0 28px; border:0; border-radius:var(--brand-radius); background:linear-gradient(90deg, var(--brand-primary), var(--brand-primary-dark)); color:var(--brand-surface); font:700 16px/1 Montserrat,sans-serif; text-transform:none; letter-spacing:0; cursor:pointer}
 #tinh-gia-nhanh .ist-calc-acts .ist-btn:hover{background:var(--brand-primary)}
 #tinh-gia-nhanh .ist-calc-acts .ist-btn:focus-visible, #tinh-gia-nhanh .ist-calc-zalo:focus-visible{outline:2px solid var(--brand-primary); outline-offset:2px}
-#tinh-gia-nhanh .ist-calc-zalo{display:inline-flex; align-items:center; min-height:44px; font-size:15px; font-weight:700; color:var(--brand-zalo); text-decoration:none}
-#tinh-gia-nhanh .ist-calc-zalo:hover{text-decoration:underline}
+/* CHANGE #calc-zalo-btn: link Zalo đóng khung thành nút viền, cao bằng nút báo giá (user 07/12) */
+#tinh-gia-nhanh .ist-calc-zalo{display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border:1.5px solid var(--brand-zalo); border-radius:var(--brand-radius); background:var(--brand-surface); font-size:15px; font-weight:700; color:var(--brand-zalo); text-decoration:none; transition:background .2s}
+#tinh-gia-nhanh .ist-calc-zalo:hover{background:#EAF4FF}
 /* CHANGE #calc-text: bảng "giá từ" dạng chữ, thu gọn trong <details> */
 #tinh-gia-nhanh .ist-calc-from{margin:16px 0 0; border:1px solid var(--brand-line); border-radius:var(--brand-radius); background:var(--brand-surface); text-align:left}
 #tinh-gia-nhanh .ist-calc-from summary{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:0 18px; font-size:15px; font-weight:700; color:var(--brand-primary-dark); cursor:pointer; list-style:none}
