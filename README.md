@@ -60,7 +60,7 @@ Thứ tự dựng lại: `mirror.py` → `patch.py` → `semantic_fix.py` → `h
 
 Script `price_fix.py` (tự chạy cuối `featured_fix.py`, ngoài repo):
 
-- **18 thẻ Dịch vụ**: dưới tên thẻ luôn hiện 1 dòng giá · thời gian (vd "Từ 400đ/tem · 1–2 ngày") + nút **"Báo giá"** mở popup báo giá, điền sẵn "Báo giá [dịch vụ]: " vào ô Nội dung. Bấm nút không mở/đóng thẻ trên mobile. Desktop rê chuột không còn dòng "Xem dịch vụ" (tên thẻ + cả thẻ vẫn là link) để đủ chỗ mô tả đầy đủ.
+- **18 thẻ Dịch vụ**: dưới tên thẻ luôn hiện 1 dòng giá · thời gian (vd "Từ 400đ/tem · 1–2 ngày") + hàng **2 nút "Chi tiết" (viền trắng, tới trang dịch vụ) | "Báo giá" (nền xanh, mở popup báo giá, điền sẵn "Báo giá [dịch vụ]: " vào ô Nội dung)** nằm dưới đoạn mô tả (rê chuột thì mô tả mở ra phía trên 2 nút); dòng "Xem dịch vụ" cũ bỏ. Bấm 2 nút không bị bước "chạm lần 1 mở mô tả" trên mobile. Desktop rê chuột không còn dòng "Xem dịch vụ" (tên thẻ + cả thẻ vẫn là link) để đủ chỗ mô tả đầy đủ.
 - **Bảng "Thời gian in và giá tham khảo từng ấn phẩm"** ngay dưới slider Dịch vụ: Ấn phẩm · Số lượng tối thiểu · Thời gian · Giá từ. Hiện 8 dòng (= 8 thẻ đầu), nút "Xem đủ 18 ấn phẩm" mở 10 dòng còn lại (dòng ẩn bằng `hidden`, vẫn nằm trong HTML). Mobile mỗi dòng thành 1 ô có nhãn.
 - **Nguồn số liệu:** chính trang dịch vụ trên insieutoc.vn, đọc 07/12/2026. "Giá từ" = câu "giá từ…" hoặc đơn giá thấp nhất trong bảng giá của trang. Số lượng = câu "nhận in từ… / mọi số lượng"; không có thì lấy số lượng nhỏ nhất trong bảng giá (phiếu bảo hành, giấy tiêu đề, bao thư, lịch). Nguồn từng dòng ghi trong `DATA` của script.
 - **Chưa có số (ghi "Liên hệ"):** In biểu mẫu (cả 3 cột), In Brochure (giá + số lượng; trang hiện link tạm là bài so sánh). Cần khách cấp.
