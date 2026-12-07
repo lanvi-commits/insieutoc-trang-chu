@@ -2651,6 +2651,18 @@ address.ist-ct-list{gap:8px; margin:0 0 16px; padding-top:16px; border-top:1px s
 .ist-ct-fbtn{min-height:36px; padding:0 14px; font-size:14px}
 .ist-ct-fhint{font-size:12px}
 #section_2012878433 .wpcf7-submit{min-height:44px; margin-top:2px; font-size:15px}
+/* CHANGE #contact-blue-wrap: 1 nền xanh chung cho cả 2 cột (nội dung trái + thẻ form trắng) (user 07/12).
+   Hàng #row-712739634 còn chứa cột H2 nên tô nền lên 2 cột: cùng 1 gradient kéo 200%, cột trái lấy nửa trái, cột phải nửa phải -> liền mạch */
+#section_2012878433 #col-1875495416, #section_2012878433 #col-1980111223{background:linear-gradient(150deg,#1673DD 0%,#0B4FA8 100%) 0 0 / 200% 100% no-repeat}
+#section_2012878433 #col-1875495416{padding:14px 10px 14px 14px; border-radius:20px 0 0 20px}
+#section_2012878433 #col-1980111223{padding:14px 14px 14px 10px; border-radius:0 20px 20px 0; background-position:100% 0}
+#section_2012878433 #col-1875495416 > .col-inner{background:transparent!important; box-shadow:none!important}
+#section_2012878433 #col-1980111223 > .col-inner{border:0; box-shadow:0 10px 30px rgba(6,22,46,.18)}
+@media (max-width:549px){
+  #section_2012878433 #col-1875495416, #section_2012878433 #col-1980111223{background-image:linear-gradient(180deg,#1673DD 0%,#0B4FA8 100%); background-size:100% 200%}
+  #section_2012878433 #col-1875495416{margin-bottom:0; padding:6px 6px 0; border-radius:18px 18px 0 0}
+  #section_2012878433 #col-1980111223{padding:6px 12px 12px; border-radius:0 0 18px 18px; background-position:0 100%}
+}
 </style>
 <script>
 document.addEventListener('focusin',function(e){var t=e.target; if(!t.matches || !t.matches('[data-ist-date]') || t.type==='date') return; t.type='date'; try{ t.showPicker(); }catch(_){} });
