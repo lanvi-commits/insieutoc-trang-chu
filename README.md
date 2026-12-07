@@ -72,7 +72,7 @@ Script `price_fix.py` (tự chạy cuối `featured_fix.py`, ngoài repo): mỗi
 
 ## Công cụ "Tính giá nhanh" (07/12/2026)
 
-Script `calc_fix.py` (tự chạy cuối `featured_fix.py`, ngoài repo) đặt khối **Tính giá nhanh** ngay dưới slider Dịch vụ: chọn Ấn phẩm → Quy cách → Tùy chọn (giấy / kích thước / số trang…) → Số lượng, hiện Đơn giá · Thành tiền · Thời gian in + quy cách in; nút "Nhận báo giá chính xác" mở popup báo giá và điền sẵn quy cách + giá tham khảo vào ô Nội dung.
+Script `calc_fix.py` (tự chạy cuối `featured_fix.py`, ngoài repo) đặt **section riêng H2 "Bảng giá in ấn – tính giá nhanh"** (`#bang-gia`) giữa section Dịch vụ và Ấn phẩm nổi bật — centerpiece lớp 2 (chốt đơn) của trang chủ: chọn Ấn phẩm → Quy cách → Tùy chọn (giấy / kích thước / số trang…) → Số lượng, hiện Đơn giá · Thành tiền · Thời gian in + quy cách in; nút "Nhận báo giá chính xác" mở popup báo giá và điền sẵn quy cách + giá tham khảo vào ô Nội dung.
 
 - **Số liệu:** `calc_data.json`, dựng bằng `calc_data.py` từ bảng giá đăng trên 16 trang dịch vụ insieutoc.vn (đọc 07/12/2026) — 18 ấn phẩm, 95 quy cách. Khách đổi giá trên site → chạy lại `python3 -I calc_data.py` rồi dựng lại trang.
 - **Không nội suy:** chỉ chọn được đúng các mức số lượng có trong bảng; ô bảng ghi "Liên hệ" thì công cụ hiện "Liên hệ báo giá". Bảng chỉ có tổng tiền thì đơn giá = tổng ÷ số lượng (có dấu ≈ khi không chia chẵn). Name card chỉ có khoảng giá/hộp; decal khổ lớn chỉ có đơn giá/m².
