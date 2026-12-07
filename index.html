@@ -2406,6 +2406,9 @@ section.ist-calc-sec{display:block; padding:30px 0}  /* theme: .section là flex
 /* CHANGE #calc-zalo-btn: link Zalo đóng khung thành nút viền, cao bằng nút báo giá (user 07/12) */
 #tinh-gia-nhanh .ist-calc-zalo{display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border:1.5px solid var(--brand-zalo); border-radius:var(--brand-radius); background:var(--brand-surface); font-size:15px; font-weight:700; color:var(--brand-zalo); text-decoration:none; transition:background .2s}
 #tinh-gia-nhanh .ist-calc-zalo:hover{background:#EAF4FF}
+/* CHANGE #calc-zalo-icon: logo Zalo trước chữ (user 07/12); zalo-1.png chỉ có nền xanh ở mép -> đặt trên ô --brand-zalo như nút Zalo sitewide */
+#tinh-gia-nhanh .ist-calc-zalo{gap:10px; padding-left:10px}
+#tinh-gia-nhanh .ist-calc-zalo img{flex:none; width:32px; height:32px; margin:0; padding:3px; border-radius:8px; background:var(--brand-zalo); box-sizing:border-box}
 /* CHANGE #calc-text: bảng "giá từ" dạng chữ, thu gọn trong <details> */
 #tinh-gia-nhanh .ist-calc-from{margin:16px 0 0; border:1px solid var(--brand-line); border-radius:var(--brand-radius); background:var(--brand-surface); text-align:left}
 #tinh-gia-nhanh .ist-calc-from summary{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:0 18px; font-size:15px; font-weight:700; color:var(--brand-primary-dark); cursor:pointer; list-style:none}
@@ -3270,7 +3273,7 @@ sales.insieutoc@gmail.com
     </div>
     <div class="ist-calc-acts">
       <button type="button" class="ist-btn" id="ist-c-quote" data-open-quote aria-haspopup="dialog" aria-controls="ist-quote-dlg">Nhận báo giá chính xác</button>
-      <a class="ist-calc-zalo" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Chat Zalo 0903 79 68 29</a>
+      <a class="ist-calc-zalo" href="https://zalo.me/0903796829" target="_blank" rel="noopener"><img src="wp-content/uploads/2024/12/zalo-1.png" alt="" width="32" height="32">Chat Zalo 0903 79 68 29</a>
     </div>
   </div>
   <details class="ist-calc-from">
