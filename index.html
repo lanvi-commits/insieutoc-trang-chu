@@ -2373,8 +2373,7 @@ section#section_1654930162{padding-top:20px}
 #tinh-gia-nhanh{--brand-primary:#1673DD; --brand-primary-dark:#0B4FA8; --brand-ink:#111111; --brand-text:#2B2B2B; --brand-muted:#5B6470;
   --brand-line:#D9E2EC; --brand-line-strong:#7B8794; --brand-surface:#FFFFFF; --brand-panel:#EEF3FB; --brand-zalo:#007FF7; --brand-radius:12px; --brand-radius-lg:20px;
   max-width:1080px; margin:20px auto 0; text-align:left; font-family:Montserrat,sans-serif; color:var(--brand-text)}
-section.ist-calc-sec{display:block; padding:30px 0}  /* theme: .section là flex hàng ngang */
-section.ist-calc-sec .ist-calc-desc{font-size:14px; line-height:1.6}  /* CHANGE #calc-desc-14: mô tả dưới H2 14px desktop + mobile (user 07/12) */
+section.ist-calc-sec{display:block; padding:30px 0}  /* theme: .section là flex hàng ngang */  /* cỡ mô tả dưới H2: desc_fix.py (15/14px như đoạn hero) */
 #tinh-gia-nhanh .ist-calc-box{margin:0; padding:24px; border:1px solid var(--brand-line); border-radius:var(--brand-radius-lg); background:var(--brand-panel)}
 #tinh-gia-nhanh .ist-calc-fields{display:grid; grid-template-columns:1.15fr 1.2fr 1fr .85fr; gap:12px}
 #tinh-gia-nhanh .ist-calc-f[hidden]{display:none}
@@ -2658,6 +2657,11 @@ document.addEventListener('change',function(e){var t=e.target; if(!t.matches || 
   .ist-dlg .ist-actions-q .ist-zalo{grid-column:2}
 }
 @media (max-width:479px){.ist-dlg .ist-row-q{grid-template-columns:1fr}.ist-dlg .ist-row-q > .ist-fld{grid-column:1 / -1}}
+</style>
+<style id="ist-desc-css">
+/* CHANGE #sec-desc: mô tả dưới H2 mọi section theo cỡ đoạn giới thiệu hero (15/14px, giãn 1.7) (user 07/12) */
+p.ist-sec-desc{font-size:15px!important; line-height:1.7!important}
+@media (max-width:767px){p.ist-sec-desc{font-size:14px!important}}
 </style>
 </head>
 
@@ -3086,7 +3090,7 @@ sales.insieutoc@gmail.com
 			
 			
 <h2 id="h-section_358545848" class="ist-h-up"><span style="color: #079fe0;">Dịch vụ in ấn tại In Siêu Tốc</span></h2>
-<p style="text-align: center;">In Siêu Tốc cung cấp dịch vụ in decal, tem nhãn, túi giấy, hộp giấy, catalogue và 12+ ấn phẩm quảng cáo khác cho doanh nghiệp tại TP.HCM:</p>
+<p class="ist-sec-desc" style="text-align: center;">In Siêu Tốc cung cấp dịch vụ in decal, tem nhãn, túi giấy, hộp giấy, catalogue và 12+ ấn phẩm quảng cáo khác cho doanh nghiệp tại TP.HCM:</p>
 <!-- CHANGE #services: thẻ ảnh dọc theo mẫu khách gửi; desktop 8 thẻ (4x2), còn lại trượt (user 06/12) -->
 <div class="ist-svc">
   <div class="ist-svc-track" id="ist-svc-track" style="--c2-pad:11" tabindex="0" role="region" aria-label="18 dịch vụ in ấn, cuộn ngang để xem thêm">
@@ -3146,7 +3150,7 @@ sales.insieutoc@gmail.com
 <section class="section ist-calc-sec" id="bang-gia" aria-labelledby="h-bang-gia">
 <div class="section-content relative"><div class="row row-small"><div class="col small-12 large-12"><div class="col-inner text-center">
 <h2 id="h-bang-gia" class="ist-h-up"><span style="color: #079fe0;">Bảng giá in ấn – tính giá nhanh</span></h2>
-<p class="ist-calc-desc" style="text-align: center;">Chọn ấn phẩm, quy cách và số lượng để xem giá tham khảo theo bảng giá của In Siêu Tốc.</p>
+<p class="ist-sec-desc ist-calc-desc" style="text-align: center;">Chọn ấn phẩm, quy cách và số lượng để xem giá tham khảo theo bảng giá của In Siêu Tốc.</p>
 <div class="ist-calc" id="tinh-gia-nhanh">
   <div class="ist-calc-box" role="group" aria-labelledby="h-bang-gia">  <!-- div, không phải form: script theme nuốt cú bấm trong form -->
     <div class="ist-calc-fields">
@@ -3192,7 +3196,7 @@ sales.insieutoc@gmail.com
 			
 			
 <h2 id="h-section_453748564" class="ist-h-up"><span style="color: #079fe0;">Ấn phẩm nổi bật</span></h2>
-<p style="text-align: center; margin-bottom: 20px;">In Siêu Tốc cung cấp các ấn phẩm nổi bật bao gồm in decal, tem nhãn, túi giấy, hộp giấy và catalogue với chất lượng in ấn vô cùng sắc nét. Những dòng sản phẩm chủ lực này là giải pháp hoàn hảo giúp doanh nghiệp nâng tầm thương hiệu và tạo ấn tượng chuyên nghiệp sâu sắc với khách hàng.</p>
+<p class="ist-sec-desc" style="text-align: center; margin-bottom: 20px;">In Siêu Tốc cung cấp các ấn phẩm nổi bật bao gồm in decal, tem nhãn, túi giấy, hộp giấy và catalogue với chất lượng in ấn vô cùng sắc nét. Những dòng sản phẩm chủ lực này là giải pháp hoàn hảo giúp doanh nghiệp nâng tầm thương hiệu và tạo ấn tượng chuyên nghiệp sâu sắc với khách hàng.</p>
 		</div>
 					</div>
 
@@ -3457,7 +3461,7 @@ sales.insieutoc@gmail.com
 			
 			
 <h2 id="h-section_2001135560" class="ist-h-up"><span style="color: #079fe0;">Cơ sở vật chất hiện đại tại In Siêu Tốc</span></h2>
-<p style="text-align: center; margin-bottom: 30px;">In Siêu Tốc trang bị hệ thống máy in kỹ thuật số Konica, Fuji và máy Offset 4-6 màu công nghệ Nhật Bản hiện đại bậc nhất. Cùng với dây chuyền gia công khép kín từ cắt bế, cán màng đến ép kim, chúng tôi đảm bảo đáp ứng thần tốc mọi đơn hàng với chất lượng chuẩn màu tuyệt đối.</p>
+<p class="ist-sec-desc" style="text-align: center; margin-bottom: 30px;">In Siêu Tốc trang bị hệ thống máy in kỹ thuật số Konica, Fuji và máy Offset 4-6 màu công nghệ Nhật Bản hiện đại bậc nhất. Cùng với dây chuyền gia công khép kín từ cắt bế, cán màng đến ép kim, chúng tôi đảm bảo đáp ứng thần tốc mọi đơn hàng với chất lượng chuẩn màu tuyệt đối.</p>
 		</div>
 					</div>
 
@@ -3652,7 +3656,7 @@ sales.insieutoc@gmail.com
 		<div class="section-content relative">
 <div class="ist-why">
   <h2 id="h-section_2061290954" class="ist-h-up"><span style="color: #079fe0;">Tại sao chọn In Siêu Tốc VN?</span></h2>
-  <p class="ist-why-lead">In Siêu Tốc chinh phục khách hàng bằng chất lượng in ấn vượt trội, quy trình phục vụ chuyên nghiệp và mức giá cạnh tranh nhất thị trường. Chúng tôi cam kết mang lại trải nghiệm hài lòng tuyệt đối với chính sách freeship nội thành cho đơn từ 2 triệu và hỗ trợ tận tâm.</p>  <!-- mô tả hiện đủ, không nút → (user 07/12) -->
+  <p class="ist-sec-desc ist-why-lead">In Siêu Tốc chinh phục khách hàng bằng chất lượng in ấn vượt trội, quy trình phục vụ chuyên nghiệp và mức giá cạnh tranh nhất thị trường. Chúng tôi cam kết mang lại trải nghiệm hài lòng tuyệt đối với chính sách freeship nội thành cho đơn từ 2 triệu và hỗ trợ tận tâm.</p>  <!-- mô tả hiện đủ, không nút → (user 07/12) -->
   <div class="ist-why-grid">
     <div class="ist-why-media"><img class="ist-why-img is-on" src="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg" srcset="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-510x383.jpeg 510w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg 800w" sizes="(max-width:767px) 100vw, 560px" alt="Nhân viên In Siêu Tốc nạp tờ decal tem nhãn vào máy in kỹ thuật số" width="800" height="600" loading="lazy" decoding="async"><img class="ist-why-img" src="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg" srcset="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-510x383.jpeg 510w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg 800w" sizes="(max-width:767px) 100vw, 560px" alt="Kiểm tra chuẩn màu tờ in bên máy in offset Komori Lithrone G37 tại In Siêu Tốc" width="800" height="600" loading="lazy" decoding="async" aria-hidden="true"><img class="ist-why-img" src="wp-content/uploads/2026/04/in-sieu-toc.png" srcset="wp-content/uploads/2026/04/in-sieu-toc-510x383.png 510w, wp-content/uploads/2026/04/in-sieu-toc-768x576.png 768w, wp-content/uploads/2026/04/in-sieu-toc.png 800w" sizes="(max-width:767px) 100vw, 560px" alt="Nhân viên In Siêu Tốc thiết kế trên máy tính và giao hộp hàng — miễn phí thiết kế, giao hàng" width="800" height="600" loading="lazy" decoding="async" aria-hidden="true"><img class="ist-why-img" src="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg" srcset="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-510x383.jpeg 510w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg 800w" sizes="(max-width:767px) 100vw, 560px" alt="Thợ vận hành máy cắt giấy công nghệ Nhật Bản tại xưởng gia công In Siêu Tốc" width="800" height="600" loading="lazy" decoding="async" aria-hidden="true"></div>
     <div class="ist-why-acc">
@@ -3691,7 +3695,7 @@ sales.insieutoc@gmail.com
 			
 			
 <h2 id="h-section_723520415" class="ist-h-up"><span style="color: #079fe0;">Khách hàng nói gì về In Siêu Tốc VN</span></h2>
-<p style="text-align: center; margin-bottom: 30px;">Sự hài lòng của khách hàng chính là thước đo giá trị và uy tín lớn nhất của In Siêu Tốc. Chúng tôi tự hào khi nhận được sự tin tưởng từ các đối tác lớn nhờ chất lượng in ấn sắc nét cùng quy trình phục vụ chuyên nghiệp, tận tâm.</p>
+<p class="ist-sec-desc" style="text-align: center; margin-bottom: 30px;">Sự hài lòng của khách hàng chính là thước đo giá trị và uy tín lớn nhất của In Siêu Tốc. Chúng tôi tự hào khi nhận được sự tin tưởng từ các đối tác lớn nhờ chất lượng in ấn sắc nét cùng quy trình phục vụ chuyên nghiệp, tận tâm.</p>
 		</div>
 					</div>
 
@@ -3794,7 +3798,7 @@ sales.insieutoc@gmail.com
 			
 			
 <h2 id="h-section_1654930162" class="ist-h-up"><span style="color: #079fe0;">Báo chí nói gì về In Siêu Tốc VN</span></h2>
-<p style="text-align: center; margin-bottom: 15px;">Uy tín của In Siêu Tốc đã được khẳng định qua hàng loạt bài viết đánh giá cao trên các trang báo điện tử hàng đầu. Sự công nhận từ truyền thông chính là minh chứng khách quan nhất cho chất lượng dịch vụ và cam kết bền vững của chúng tôi đối với khách hàng.</p>
+<p class="ist-sec-desc" style="text-align: center; margin-bottom: 15px;">Uy tín của In Siêu Tốc đã được khẳng định qua hàng loạt bài viết đánh giá cao trên các trang báo điện tử hàng đầu. Sự công nhận từ truyền thông chính là minh chứng khách quan nhất cho chất lượng dịch vụ và cam kết bền vững của chúng tôi đối với khách hàng.</p>
 		</div>
 					</div>
 
@@ -3857,7 +3861,7 @@ sales.insieutoc@gmail.com
 			
 			
 <h2 id="h-section_2012878433" class="ist-h-up"><span style="color: #079fe0;">Liên hệ và yêu cầu báo giá in</span></h2>
-<p style="font-size: 16px; margin-top: -10px; color: #555;">Đội ngũ chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn</p>
+<p class="ist-sec-desc" style="font-size: 16px; margin-top: -10px; color: #555;">Đội ngũ chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn</p>
 		</div>
 				
 <style>
@@ -3873,7 +3877,7 @@ sales.insieutoc@gmail.com
 				<div class="col-inner"  >
 			
 			
-<p class="ist-ct-title">Gửi yêu cầu in ấn,<br>nhận báo giá nhanh chóng!</p><ul class="ist-ct-promise"><li><span class="ist-ct-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5l4 4 8-9M10.5 15.5l1.2 1L21.5 7.5"/></svg></span>Tư vấn miễn phí 24/7</li><li><span class="ist-ct-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5l4 4 8-9M10.5 15.5l1.2 1L21.5 7.5"/></svg></span>Kiểm tra file &amp; tư vấn chất liệu</li><li><span class="ist-ct-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5l4 4 8-9M10.5 15.5l1.2 1L21.5 7.5"/></svg></span>Báo giá chính xác theo số lượng</li><li><span class="ist-ct-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5l4 4 8-9M10.5 15.5l1.2 1L21.5 7.5"/></svg></span>Cam kết chất lượng &amp; đúng tiến độ</li><li><span class="ist-ct-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5l4 4 8-9M10.5 15.5l1.2 1L21.5 7.5"/></svg></span>Bảo mật tuyệt đối thông tin khách hàng</li></ul><h3 class="sem-title ist-ct-h">Thông tin liên hệ chính thức</h3>
+<p class="ist-ct-title">Gửi yêu cầu in ấn,<br>nhận báo giá nhanh chóng!</p><ul class="ist-ct-promise"><li><span class="ist-ct-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5l4 4 8-9M10.5 15.5l1.2 1L21.5 7.5"/></svg></span>Tư vấn &amp; thiết kế miễn phí</li><li><span class="ist-ct-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5l4 4 8-9M10.5 15.5l1.2 1L21.5 7.5"/></svg></span>Kiểm tra file, tư vấn chất liệu phù hợp</li><li><span class="ist-ct-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5l4 4 8-9M10.5 15.5l1.2 1L21.5 7.5"/></svg></span>Báo giá theo đúng ấn phẩm, chất liệu, số lượng</li><li><span class="ist-ct-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5l4 4 8-9M10.5 15.5l1.2 1L21.5 7.5"/></svg></span>Nhận đơn gấp, số lượng ít</li><li><span class="ist-ct-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5l4 4 8-9M10.5 15.5l1.2 1L21.5 7.5"/></svg></span>In lại hoặc hoàn tiền 100% nếu lỗi do xưởng</li></ul><h3 class="sem-title ist-ct-h">Thông tin liên hệ chính thức</h3>
 <!-- CHANGE #contact-ui -->
 <address class="ist-nap ist-ct-list">
   <p class="ist-ct-row"><span class="ist-ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Địa chỉ</small><a href="https://maps.app.goo.gl/TiiY1ZoHibLPGK7Q7" target="_blank" rel="noopener">381 Nguyễn Sơn, Phú Thạnh, Tân Phú, Hồ Chí Minh</a></span></p>
@@ -3988,7 +3992,7 @@ sales.insieutoc@gmail.com
 	</div>
 	
 <h2 id="h-section_87636544" class="ist-h-up" style="margin-bottom: 5px;"><span style="color: #079fe0;">Kiến thức in ấn</span></h2>
-<p style="text-align: center; max-width: 800px; margin: 0 auto 30px auto;">Kiến thức in ấn là nơi chia sẻ những kiến thức chuyên ngành bổ ích, từ bí quyết thiết kế đến kinh nghiệm lựa chọn chất liệu in ấn phù hợp. Chúng tôi cập nhật liên tục các xu hướng mới nhất để giúp bạn có thêm ý tưởng sáng tạo cho ấn phẩm của mình.</p>
+<p class="ist-sec-desc" style="text-align: center; max-width: 800px; margin: 0 auto 30px auto;">Kiến thức in ấn là nơi chia sẻ những kiến thức chuyên ngành bổ ích, từ bí quyết thiết kế đến kinh nghiệm lựa chọn chất liệu in ấn phù hợp. Chúng tôi cập nhật liên tục các xu hướng mới nhất để giúp bạn có thêm ý tưởng sáng tạo cho ấn phẩm của mình.</p>
 	<div id="gap-1617802802" class="gap-element clearfix" style="display:block; height:auto;">
 		
 <style>
