@@ -1985,7 +1985,9 @@ table th, table td {
 .ist-stats{display:flex; align-items:center}
 .ist-trust p.ist-stat{padding:0 16px; border-left:1px solid var(--brand-line); white-space:nowrap}
 .ist-trust p.ist-stat:first-child{padding-left:0; border-left:0}
-.ist-stat [role=tooltip]{white-space:normal; font-weight:400; bottom:auto; top:calc(100% + 8px)}  /* cột chỉ số nowrap — tooltip phải xuống dòng lại; mở XUỐNG vì phía trên là slider (đè mất đầu tooltip) */
+.ist-stat [role=tooltip]{white-space:normal; font-weight:400}  /* cột chỉ số nowrap — tooltip phải xuống dòng lại */
+.ist-trust{position:relative; z-index:5}  /* CHANGE #stat-tip-up: tooltip mở LÊN, nổi trên slider (user 07/12) */
+.ist-hero.ist-hero-fixed{overflow:visible}  /* overflow:hidden của .ist-hero cắt tooltip cả 2 chiều; khối này không có gì tràn (đo 07/12) */
 .ist-stat b{font-size:20px; font-weight:800; color:var(--brand-ink)}
 .ist-faces{flex:none}
 @media (max-width:1199px){.ist-faces{display:none}}  /* 1024–1199: không đủ chỗ cho ảnh tròn + 3 chỉ số + nút */
@@ -3060,7 +3062,7 @@ sales.insieutoc@gmail.com
       <!-- CHANGE #proof-tips: tooltip cho 3 chỉ số (câu lấy nguyên từ insieutoc.vn) + in đậm 200.000+ (user 06/12) -->
       <!-- CHANGE #proof-stats: 3 con số cùng cỡ — số đậm trên, nhãn dưới (user 07/12) -->
       <div class="ist-stats">
-        <p class="ist-stat"><strong>50.000+</strong><span class="ist-tip"><button type="button" aria-describedby="ist-tip-7" aria-label="Chi tiết: 50.000+ khách hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-7">Trong suốt 1 thập kỷ nỗ lực không ngừng, In Siêu Tốc tự hào đã đồng hành cùng hơn 50.000 khách hàng.</span></span><small>khách hàng</small></p>
+        <p class="ist-stat"><strong>50.000+</strong><span class="ist-tip"><button type="button" aria-describedby="ist-tip-7" aria-label="Chi tiết: 50.000+ khách hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-7">In Siêu Tốc tự hào đã đồng hành cùng hơn 50.000 khách hàng.</span></span><small>khách hàng</small></p>
         <p class="ist-stat"><strong>200.000+</strong><span class="ist-tip"><button type="button" aria-describedby="ist-tip-8" aria-label="Chi tiết: 200.000+ đơn hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-8">In Siêu Tốc tự hào đã hoàn thành xuất sắc hơn 200.000 đơn hàng.</span></span><small>đơn hàng đã hoàn thành</small></p>
         <p class="ist-stat"><strong>12 năm</strong><span class="ist-tip"><button type="button" aria-describedby="ist-tip-9" aria-label="Chi tiết: 12 năm kinh nghiệm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-9">Được thành lập từ năm 2015 dưới sự dẫn dắt tâm huyết của CEO Phạm Đăng Hưng.</span></span><small>kinh nghiệm in ấn</small></p>
       </div>
