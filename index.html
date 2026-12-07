@@ -2282,7 +2282,8 @@ section#section_2001135560{padding-top:20px}
 .ist-why-acc details p a{color:var(--brand-primary-dark); font-weight:600; text-decoration:underline}
 .ist-why-acc summary:focus-visible{outline:2px solid var(--brand-primary); outline-offset:-2px}
 .ist-why-acc .ist-btn{margin-top:22px}
-@media (max-width:767px){.ist-why-grid{grid-template-columns:1fr; gap:20px}.ist-why-media{min-height:0; aspect-ratio:4/3}.ist-why .ist-why-lead{text-align:left}.ist-why-acc .ist-btn{width:100%}}
+/* CHANGE #why-img-safari: Safari không giãn ô grid có aspect-ratio (justify-self normal = start) -> khung ảnh 0x0, thêm width:100% (user 07/12) */
+@media (max-width:767px){.ist-why-grid{grid-template-columns:1fr; gap:20px}.ist-why-media{width:100%; min-height:0; aspect-ratio:4/3}.ist-why .ist-why-lead{text-align:left}.ist-why-acc .ist-btn{width:100%}}
 /* CHANGE #reviews: tab Đánh giá | Hình ảnh + thẻ review */
 .ist-rv{margin:0 0 26px}
 #section_723520415 .col-inner.text-center > h2 + p{margin-bottom:8px!important}
@@ -2685,7 +2686,23 @@ document.addEventListener('change',function(e){var t=e.target; if(!t.matches || 
   .ist-dlg .ist-actions-q .ist-btn{grid-column:1}
   .ist-dlg .ist-actions-q .ist-zalo{grid-column:2}
 }
-@media (max-width:479px){.ist-dlg .ist-row-q{grid-template-columns:1fr}.ist-dlg .ist-row-q > .ist-fld{grid-column:1 / -1}}
+/* CHANGE #popup-compact: mobile popup gọn cho vừa 1 màn hình (user 07/12): Sản phẩm cả hàng, Số lượng | Thời gian, Ghi chú cả hàng */
+@media (max-width:767px){
+  .ist-dlg .ist-quote{padding:16px 14px 14px}
+  .ist-dlg .ist-quote h2{margin-bottom:10px; font-size:20px}
+  .ist-dlg .ist-row-q{gap:8px 10px}
+  .ist-dlg .ist-row-q > .ist-fld:nth-child(3), .ist-dlg .ist-row-q > .ist-fld:nth-child(6){grid-column:1 / -1}
+  .ist-dlg .ist-fld{gap:4px}
+  .ist-dlg .ist-fld > label, .ist-dlg .ist-up-l{font-size:13px}
+  .ist-dlg .ist-quote .ist-row-q input[type=text], .ist-dlg .ist-quote .ist-row-q input[type=tel], .ist-dlg .ist-quote .ist-row-q input[type=date], .ist-dlg .ist-quote .ist-row-q textarea{height:42px; min-height:42px; padding:0 12px; border-radius:10px}
+  .ist-dlg .ist-quote .ist-row-q textarea{padding:9px 12px}
+  .ist-dlg .ist-f-up .ist-up-l{flex:0 1 auto}
+  .ist-dlg .ist-up-btn{min-height:38px; padding:0 14px; font-size:14px}
+  .ist-dlg .ist-up-h{flex:1 1 100%; font-size:12px; line-height:1.4}
+  .ist-dlg .ist-actions-q{grid-template-columns:minmax(0,1fr) 48px; gap:10px; margin-top:2px}  /* 1fr không co dưới độ dài chữ nút -> Zalo lố mép */
+  .ist-dlg .ist-actions-q .ist-btn{height:48px; padding:0 12px; font-size:16px}
+  .ist-dlg .ist-actions-q .ist-zalo{width:48px; height:48px}
+}
 </style>
 <style id="ist-desc-css">
 /* CHANGE #sec-desc: mô tả dưới H2 mọi section theo cỡ đoạn giới thiệu hero (15/14px, giãn 1.7) (user 07/12) */
