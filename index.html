@@ -1981,6 +1981,7 @@ table th, table td {
 .ist-stats{display:flex; align-items:center}
 .ist-trust p.ist-stat{padding:0 16px; border-left:1px solid var(--brand-line); white-space:nowrap}
 .ist-trust p.ist-stat:first-child{padding-left:0; border-left:0}
+.ist-stat [role=tooltip]{white-space:normal; font-weight:400; bottom:auto; top:calc(100% + 8px)}  /* cột chỉ số nowrap — tooltip phải xuống dòng lại; mở XUỐNG vì phía trên là slider (đè mất đầu tooltip) */
 .ist-stat b{font-size:20px; font-weight:800; color:var(--brand-ink)}
 .ist-faces{flex:none}
 @media (max-width:1199px){.ist-faces{display:none}}  /* 1024–1199: không đủ chỗ cho ảnh tròn + 3 chỉ số + nút */
