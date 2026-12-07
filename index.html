@@ -2282,6 +2282,11 @@ section#section_2001135560{padding-top:20px}
 .ist-rv{margin:0 0 26px}
 #section_723520415 .col-inner.text-center > h2 + p{margin-bottom:8px!important}
 #section_723520415 #col-229376089{padding-bottom:0}
+/* CHANGE #trust-gap: rút khoảng trắng Khách hàng nói gì → Đối tác → Báo chí còn ~46px (user 07/12) */
+section#section_723520415{padding-bottom:0}
+section#section_882799946{padding-top:14px; padding-bottom:0}
+#section_882799946 #col-1246441931{padding-bottom:0}
+section#section_1654930162{padding-top:20px}
 .ist-rv-tabs{display:flex; justify-content:center; gap:8px; margin:0 0 22px}
 .ist-rv-tabs [role=tab]{min-height:0; margin:0; padding:10px 24px; border:1px solid var(--brand-line); border-radius:999px; background:var(--brand-surface); color:var(--brand-primary-dark); font:600 15px/1.2 Montserrat,sans-serif; text-transform:none; letter-spacing:0; cursor:pointer}
 .ist-rv-tabs [role=tab][aria-selected=true]{border-color:var(--brand-primary); background:var(--brand-primary); color:var(--brand-surface)}
@@ -2297,11 +2302,12 @@ section#section_2001135560{padding-top:20px}
 .ist-rv-who img{flex:none; width:48px; height:48px; border-radius:50%; object-fit:cover; background:#EEF3FB}
 .ist-rv-who > span{display:flex; flex-direction:column; gap:2px; font-size:13px; line-height:1.4; color:#5B6470}
 .ist-rv-name{font-size:15px; color:#111}
-.ist-rv-track.ist-rv-gal{grid-auto-columns:calc((100% - 4*20px)/5); gap:20px}  /* 1 hàng trượt ngang, 5 ô/khung (user 07/12) */
+.ist-rv-track.ist-rv-gal{grid-auto-columns:calc((100% - 2*20px)/3); gap:20px}  /* 1 hàng trượt ngang, 3 ô/khung (user 07/12) */
+#ist-rv-p2{max-width:900px; margin:0 auto}  /* 3 ô dọc 9:16 rộng cả khung thì cao ~700px — gom vào 900px cho ô cao ~500px */
 .ist-rv-panel.is-one .ist-svc-nav{display:none}
 .ist-rv-ph{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; aspect-ratio:9/16; scroll-snap-align:start; border:2px dashed #B9C7D8; border-radius:var(--brand-radius-lg); background:#F7FAFD; color:#5B6470; font-size:14px; line-height:1.5; text-align:center}
 .ist-rv-ph svg{width:40px; height:40px; fill:none; stroke:#7891B0; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
-@media (max-width:1023px){.ist-rv-track{grid-auto-columns:calc((100% - 24px)/2)}.ist-rv-track.ist-rv-gal{grid-auto-columns:calc((100% - 3*20px)/4)}}
+@media (max-width:1023px){.ist-rv-track{grid-auto-columns:calc((100% - 24px)/2)}.ist-rv-track.ist-rv-gal{grid-auto-columns:calc((100% - 2*20px)/3)}}
 @media (max-width:767px){.ist-rv-track{grid-auto-columns:calc(100% - 36px); gap:16px}.ist-rv-track.ist-rv-gal{grid-auto-columns:calc((100% - 12px)/2.3); gap:12px}.ist-rv-card{padding:22px 18px 18px}}
 /* CHANGE #img-zoom: ảnh bài blog + ảnh bài báo chí phóng nhẹ khi rê chuột (user 06/12; theme chưa có) */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
@@ -4593,8 +4599,9 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
     b.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); sel((i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length, true); } });
   });
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)'), hover=false, focus=false;
-  root.addEventListener('mouseenter',function(){ hover=true; }); root.addEventListener('mouseleave',function(){ hover=false; });
-  root.addEventListener('focusin',function(){ focus=true; }); root.addEventListener('focusout',function(){ focus=root.contains(document.activeElement); });
+  // CHANGE #rv-autoplay: chỉ dừng khi rê chuột lên dãy thẻ hoặc focus bằng bàn phím — bấm mũi tên/chấm xong vẫn tự chạy tiếp (user 07/12)
+  [].forEach.call(root.querySelectorAll('.ist-rv-track'),function(t){ t.addEventListener('mouseenter',function(){ hover=true; }); t.addEventListener('mouseleave',function(){ hover=false; }); });
+  root.addEventListener('focusin',function(e){ focus=e.target.matches(':focus-visible'); }); root.addEventListener('focusout',function(){ focus=false; });
   // mỗi tab một slider (Đánh giá: thẻ review; Hình ảnh: ô ảnh dọc)
   [].forEach.call(root.querySelectorAll('.ist-rv-track'), function(t){
     var panel=t.closest('.ist-rv-panel'), dots=panel.querySelector('.ist-svc-dots'), arrows=panel.querySelectorAll('.ist-svc-arrow'), seen=false, idleUntil=0;
