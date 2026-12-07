@@ -1971,7 +1971,7 @@ table th, table td {
 .ist-tip [role=tooltip]{transform:translateX(calc(-50% + var(--tip-dx, 0px))); max-width:calc(100vw - 16px)}
 
 /* video + trust */
-.ist-proof{display:flex; justify-content:center; align-items:stretch; gap:14px; margin:0 auto 30px}
+.ist-proof{display:flex; justify-content:center; align-items:stretch; gap:14px; margin:0 auto 10px} /* CHANGE #quote-popup: form ra popup, khoảng tới khối Dịch vụ giữ như cũ (30 → 10) */
 .ist-video{position:relative; display:block; width:190px; flex:none; border-radius:var(--brand-radius); overflow:hidden; background:var(--brand-ink)}
 .ist-video img{display:block; width:100%; height:100%; object-fit:cover}
 .ist-video .ist-play{position:absolute; inset:0; margin:auto; width:52px; height:52px; border-radius:50%; background:rgba(22,115,221,.85); display:flex; align-items:center; justify-content:center}
@@ -1993,7 +1993,7 @@ table th, table td {
 .ist-trust .ist-tip{vertical-align:middle; margin-left:2px}
 .ist-trust .ist-tip button{width:22px; height:22px}
 .ist-trust .ist-tip button svg{width:14px; height:14px}
-@media (min-width:768px) and (max-width:1023px){.ist-trust{flex-wrap:wrap; justify-content:center}.ist-trust .ist-btn{flex:1 1 100%}.ist-faces{display:none}}  /* tablet: ẩn ảnh tròn để 2 con số cùng hàng, nút Zalo xuống hàng riêng */
+@media (min-width:768px) and (max-width:1023px){.ist-trust{flex-wrap:wrap; justify-content:center}.ist-trust .ist-cta{flex:1 1 100%; flex-direction:row}.ist-trust .ist-cta .ist-btn{flex:1}.ist-faces{display:none}}  /* tablet: ẩn ảnh tròn để 2 con số cùng hàng, nút Zalo xuống hàng riêng */
 @media (max-width:767px){.ist-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; width:100%}.ist-trust p.ist-stat{position:relative; padding-top:4px}.ist-stat .ist-tip{position:absolute; top:-8px; right:0; margin:0}.ist-stat b{display:block}.ist-trust p.ist-stat{padding:0 6px; white-space:normal; text-align:center}.ist-trust p.ist-stat:first-child{padding-left:6px; border-left:0}.ist-stat b{font-size:18px}}
 .ist-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin:0; padding:0 24px; border:0; border-radius:12px; background:linear-gradient(90deg, var(--brand-primary), var(--brand-primary-dark)); color:var(--brand-surface)!important; font:700 16px/1.2 Montserrat,sans-serif; text-transform:none; letter-spacing:0; text-decoration:none; cursor:pointer; white-space:nowrap}
 
@@ -2016,6 +2016,20 @@ table th, table td {
 .ist-file input{position:absolute; width:1px; height:1px; opacity:0}
 .ist-quote .ist-btn{height:56px; width:100%}
 .ist-status{margin:10px 0 0; font-size:14px; text-align:center; color:var(--brand-ink)}
+/* CHANGE #quote-popup: nút mở popup + nút Zalo phụ; form nằm trong <dialog> */
+.ist-cta{display:flex; flex-direction:column; gap:8px; flex:none}
+.ist-cta .ist-btn{min-height:44px}
+.ist-btn.ist-btn-ghost{border:1px solid var(--brand-primary); background:var(--brand-surface); color:var(--brand-primary-dark)!important}
+.ist-dlg{width:min(760px, calc(100vw - 32px)); max-width:none; max-height:calc(100dvh - 32px); margin:auto; padding:0; border:0; border-radius:var(--brand-radius-lg); background:transparent; overflow:auto; text-align:left}
+.ist-dlg::backdrop{background:rgba(6,22,46,.55)}
+html:has(.ist-dlg[open]){overflow:hidden}
+.ist-dlg .ist-quote{position:relative; max-width:none; margin:0; padding:26px 22px 18px; background:var(--brand-panel); box-shadow:0 20px 50px rgba(6,22,46,.3)}
+.ist-dlg .ist-quote h2{padding-right:44px}
+.ist-dlg .ist-f-msg, .ist-dlg .ist-actions{grid-column:1/-1}  /* popup hẹp hơn hero: Nội dung + hàng nút chiếm cả hàng */
+.ist-dlg .ist-quote textarea{min-height:96px}
+.ist-dlg-x{position:absolute; top:12px; right:12px; display:flex; align-items:center; justify-content:center; width:40px; height:40px; margin:0; padding:0; border:0; border-radius:50%; background:transparent; color:var(--brand-ink); cursor:pointer}
+.ist-dlg-x:hover{background:var(--brand-surface)}
+.ist-dlg-x svg{width:22px; height:22px}
 .ist-status.is-err{color:var(--brand-err)}
 
 /* CHANGE #mobile-topbar: header mobile bỏ dòng email trên cùng (user 06/12); ≤849px = header mobile của Flatsome, thanh này chỉ còn email */
@@ -2088,7 +2102,6 @@ table th, table td {
   .ist-hero{padding-top:20px}
   .ist-hero.ist-hero-fixed{padding-top:20px}
   .ist-hero .ist-wrap{display:flex; flex-direction:column}
-  .ist-quote{order:6; width:100%; margin-bottom:10px; border-bottom:1px solid var(--brand-line); border-radius:var(--brand-radius-lg)}
   .ist-proof{order:5; margin-bottom:20px} /* CHANGE #mobile-order: video lên trước form (user 06/12) */
   /* CHANGE #rating-mobile: giữ bố cục desktop (G + nhãn | điểm/sao canh trái), nhãn "Đánh giá / Google" 2 dòng như "Reviews" của mẫu (user 06/12) */
   .ist-rating{flex-wrap:nowrap; justify-content:center; gap:10px; font-size:13px; text-align:left}
@@ -2104,8 +2117,8 @@ table th, table td {
   .ist-video{width:100%; max-width:none; aspect-ratio:16/9} /* rộng bằng form */
   .ist-trust{flex-wrap:wrap; justify-content:center; width:100%; max-width:none; padding:14px}
   .ist-trust p{text-align:center}
-  .ist-trust .ist-btn{width:100%}
-  .ist-quote{padding:20px 14px 14px}
+  .ist-trust .ist-cta{width:100%}
+  .ist-dlg .ist-quote{padding:20px 14px 14px}
   /* như mẫu: 3 ô nhập đủ rộng, hàng cuối = nút gửi dài + 2 nút vuông (file, Zalo) */
   .ist-row{grid-template-columns:1fr}
   .ist-actions{grid-template-columns:1fr 56px 56px}
@@ -2612,10 +2625,16 @@ sales.insieutoc@gmail.com
         <p class="ist-stat"><b>200.000+</b><span class="ist-tip"><button type="button" aria-describedby="ist-tip-8" aria-label="Chi tiết: 200.000+ đơn hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-8">In Siêu Tốc tự hào đã hoàn thành xuất sắc hơn 200.000 đơn hàng.</span></span><small>đơn hàng đã hoàn thành</small></p>
         <p class="ist-stat"><b>12 năm</b><span class="ist-tip"><button type="button" aria-describedby="ist-tip-9" aria-label="Chi tiết: 12 năm kinh nghiệm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-9">Được thành lập từ năm 2015 dưới sự dẫn dắt tâm huyết của CEO Phạm Đăng Hưng.</span></span><small>kinh nghiệm in ấn</small></p>
       </div>
-      <a class="ist-btn" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Chat Zalo nhận báo giá</a>
+      <!-- CHANGE #quote-popup: form báo giá thành popup, mở bằng nút này; nút Zalo thành nút phụ (user 07/12 "cho gọn trang") -->
+      <div class="ist-cta">
+        <button type="button" class="ist-btn" data-open-quote aria-haspopup="dialog" aria-controls="ist-quote-dlg">Nhận báo giá nhanh</button>
+        <a class="ist-btn ist-btn-ghost" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Chat Zalo nhận báo giá</a>
+      </div>
     </div>
   </div>
+  <dialog class="ist-dlg" id="ist-quote-dlg" aria-labelledby="ist-quote-t">
   <form class="ist-quote" id="ist-quote" novalidate aria-labelledby="ist-quote-t">
+    <button type="button" class="ist-dlg-x" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <h2 id="ist-quote-t">Nhận báo giá nhanh</h2>
     <div class="ist-row">
       <!-- CHANGE #quote-cf7: 4 ô như form "Yêu cầu báo giá" (Tên, Email, SĐT, Nội dung) thay ấn phẩm/số lượng/SĐT (user 07/12) -->
@@ -2631,6 +2650,7 @@ sales.insieutoc@gmail.com
     </div>
     <p class="ist-status" id="ist-status" role="status" aria-live="polite"></p>
   </form>
+  </dialog>
 </div>
 </div>
 	
@@ -4825,6 +4845,15 @@ if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
 images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
 if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script><script>function lazyLoadThumb(e,alt,l){var t='<img data-lazy-src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"><noscript><img src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"></noscript>',a='<button class="play" aria-label="Play Youtube video"></button>';if(l){t=t.replace('data-lazy-','');t=t.replace('loading="lazy"','');t=t.replace(/<noscript>.*?<\/noscript>/g,'');}t=t.replace('alt=""','alt="'+alt+'"');return t.replace("ID",e)+a}function lazyLoadYoutubeIframe(){var e=document.createElement("iframe"),t="ID?autoplay=1";t+=0===this.parentNode.dataset.query.length?"":"&"+this.parentNode.dataset.query;e.setAttribute("src",t.replace("ID",this.parentNode.dataset.src)),e.setAttribute("frameborder","0"),e.setAttribute("allowfullscreen","1"),e.setAttribute("allow","accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"),this.parentNode.parentNode.replaceChild(e,this.parentNode)}document.addEventListener("DOMContentLoaded",function(){var exclusions=[];var e,t,p,u,l,a=document.getElementsByClassName("rll-youtube-player");for(t=0;t<a.length;t++)(e=document.createElement("div")),(u='https://i.ytimg.com/vi/ID/hqdefault.jpg'),(u=u.replace('ID',a[t].dataset.id)),(l=exclusions.some(exclusion=>u.includes(exclusion))),e.setAttribute("data-id",a[t].dataset.id),e.setAttribute("data-query",a[t].dataset.query),e.setAttribute("data-src",a[t].dataset.src),(e.innerHTML=lazyLoadThumb(a[t].dataset.id,a[t].dataset.alt,l)),a[t].appendChild(e),(p=e.querySelector(".play")),(p.onclick=lazyLoadYoutubeIframe)});</script>
 <script id="ist-hero-js">
+(function(){
+  // CHANGE #quote-popup: mở/đóng popup báo giá (Esc đóng sẵn của <dialog>; bấm nền tối hoặc X cũng đóng)
+  var d=document.getElementById('ist-quote-dlg'); if(!d) return;
+  function open(){ if(d.showModal) d.showModal(); else d.setAttribute('open',''); var i=document.getElementById('ist-name'); i && i.focus(); }
+  function close(){ if(d.close) d.close(); else d.removeAttribute('open'); }
+  [].forEach.call(document.querySelectorAll('[data-open-quote]'), function(b){ b.addEventListener('click',open); });
+  d.querySelector('.ist-dlg-x').addEventListener('click',close);
+  d.addEventListener('click',function(e){ if(e.target===d) close(); });
+})();
 (function(){
   var f=document.getElementById('ist-quote'); if(!f) return;
   var st=document.getElementById('ist-status'), file=document.getElementById('ist-file');
