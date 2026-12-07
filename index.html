@@ -2489,6 +2489,42 @@ section.ist-pt{--pt-ink:#4A5A70; --pt-line:#E3EAF3; display:block; padding:24px 
 }
 @media (prefers-reduced-motion:reduce){.ist-bl-card, .ist-bl-img img{transition:none}.ist-bl-card:hover{transform:none}.ist-bl-card:hover .ist-bl-img img{transform:none}}
 </style>
+<style id="ist-press-css">
+/* CHANGE #press-cards */
+.ist-pr{--pr-line:#E3EAF3; --pr-on:#079FE0; padding:4px 0 10px}  /* bong bóng mở lên trên, đè lên đoạn mô tả (overflow-y visible) */
+.ist-pr-view{position:relative; overflow-x:clip; overflow-y:visible}
+.ist-pr-view::before, .ist-pr-view::after{content:""; position:absolute; top:0; bottom:0; z-index:2; width:min(8vw,90px); pointer-events:none}
+.ist-pr-view::before{left:0; background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+.ist-pr-view::after{right:0; background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+.ist-pr-belt{display:flex; width:max-content; animation:ist-pr-run 60s linear infinite}
+.ist-pr-view:hover .ist-pr-belt, .ist-pr-view:focus-within .ist-pr-belt{animation-play-state:paused}
+@keyframes ist-pr-run{to{transform:translateX(-50%)}}
+.ist-pr-list{display:flex; gap:24px; margin:0; padding:10px 12px 18px; list-style:none}
+.ist-pr-list li{display:block; margin:0; list-style:none}
+.ist-pr-card{position:relative; display:flex; align-items:center; justify-content:center; width:260px; height:150px; border:1px solid var(--pr-line); border-radius:18px; background:#fff;
+  box-shadow:0 6px 18px rgba(11,79,168,.08); transition:border-color .2s ease-out, box-shadow .2s ease-out}
+.ist-pr-card img{width:88%; height:auto; max-height:130px; object-fit:contain}
+.ist-pr-card:hover, .ist-pr-card:focus-visible{border-color:var(--pr-on); box-shadow:0 10px 26px rgba(11,79,168,.16); outline:0}
+.ist-pr-tip{position:absolute; bottom:calc(100% + 14px); left:50%; z-index:5; width:300px; padding:14px 16px; border:1px solid var(--pr-line); border-radius:14px; background:#fff;
+  box-shadow:0 12px 30px rgba(11,79,168,.18); color:#2B2B2B; font-size:14px; line-height:1.6; text-align:left;
+  opacity:0; visibility:hidden; transform:translate(-50%,6px); transition:opacity .2s ease-out, transform .2s ease-out, visibility 0s .2s; pointer-events:none}
+.ist-pr-tip::after{content:""; position:absolute; top:100%; left:50%; margin-left:-9px; border:9px solid transparent; border-top-color:#fff; filter:drop-shadow(0 1px 0 var(--pr-line))}
+.ist-pr-tip q{quotes:"\201C" "\201D"}
+.ist-pr-tip b{color:#111}
+.ist-pr-src{display:block; margin-top:8px; text-align:right; font-weight:700; color:#111}
+.ist-pr-card:hover .ist-pr-tip, .ist-pr-card:focus-visible .ist-pr-tip{opacity:1; visibility:visible; transform:translate(-50%,0); transition:opacity .2s ease-out, transform .2s ease-out, visibility 0s}
+@media (max-width:767px){
+  .ist-pr-list{gap:14px}
+  .ist-pr-card{width:190px; height:110px}
+  .ist-pr-tip{width:240px; font-size:13px}
+  .ist-pr-belt{animation-duration:45s}
+}
+@media (prefers-reduced-motion:reduce){
+  .ist-pr-belt{animation:none}
+  .ist-pr-view{overflow-x:auto; scrollbar-width:none}
+  .ist-pr-list[aria-hidden]{display:none}
+}
+</style>
 </head>
 
 <body class="home wp-singular page-template page-template-page-blank page-template-page-blank-php page page-id-21687 wp-theme-flatsome wp-child-theme-flatsome-child theme-flatsome woocommerce-no-js lightbox nav-dropdown-has-arrow nav-dropdown-has-shadow nav-dropdown-has-border">
@@ -3620,146 +3656,18 @@ sales.insieutoc@gmail.com
 
 	
 </div>
-<div class="row row-small align-equal align-center"  id="row-1254251005">
-<div class="slider-wrapper relative" id="slider-1606324879" >
-    <div class="slider slider-nav-dots slider-nav-large slider-nav-light slider-nav-outside slider-style-normal slider-show-nav"
-        data-flickity-options='{
-            "cellAlign": "center",
-            "imagesLoaded": true,
-            "lazyLoad": 1,
-            "freeScroll": false,
-            "wrapAround": true,
-            "autoPlay": false,
-            "pauseAutoPlayOnHover" : true,
-            "prevNextButtons": true,
-            "contain" : true,
-            "adaptiveHeight" : true,
-            "dragThreshold" : 10,
-            "percentPosition": true,
-            "pageDots": true,
-            "rightToLeft": false,
-            "draggable": true,
-            "selectedAttraction": 0.1,
-            "parallax" : 0,
-            "friction": 0.6        }'
-        >
-        
-
-	<div id="col-509263888" class="col medium-4 large-4"  >
-				<article class="col-inner box-shadow-1 box-shadow-2-hover" style="background-color:rgb(255, 255, 255);" aria-label="Bài viết về In Siêu Tốc trên Dân Việt">
-			
-			
-	<div class="img has-hover img-small x md-x lg-x y md-y lg-y" id="image_1212610979">
-		<a class="" href="https://danviet.vn/in-sieu-toc-don-vi-in-tem-nhan-decal-chat-luong-cao-tai-tphcm-50202022121732499-d1225074.html" target="_blank" rel="nofollow noopener" >						<div class="img-inner dark" >
-			<img decoding="async" width="450" height="261" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20450%20261'%3E%3C/svg%3E" class="attachment-large size-large" alt="" data-lazy-src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc.jpg" /><noscript><img decoding="async" width="450" height="261" src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc.jpg" class="attachment-large size-large" alt="" /></noscript>						
-					</div>
-						</a>		
-<style>
-#image_1212610979 {
-  width: 100%;
-}
-</style>
-	</div>
-	
-		</article>
-				
-<style>
-#col-509263888 > .col-inner {
-  padding: 10px;
-}
-</style>
-	</div>
-
-	
-
-	<div id="col-1685830976" class="col medium-4 large-4"  >
-				<article class="col-inner box-shadow-1 box-shadow-2-hover" style="background-color:rgb(255, 255, 255);" aria-label="Bài viết về In Siêu Tốc trên Thương hiệu và Pháp luật">
-			
-			
-	<div class="img has-hover img-small x md-x lg-x y md-y lg-y" id="image_918823522">
-		<a class="" href="https://thuonghieuvaphapluat.vn/dich-vu-in-to-roi-tai-in-sieu-toc-uy-tin-chat-luong-vz98271.html" target="_blank" rel="nofollow noopener" >						<div class="img-inner dark" >
-			<img decoding="async" width="450" height="261" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20450%20261'%3E%3C/svg%3E" class="attachment-large size-large" alt="" data-lazy-src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-3.jpg" /><noscript><img decoding="async" width="450" height="261" src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-3.jpg" class="attachment-large size-large" alt="" /></noscript>						
-					</div>
-						</a>		
-<style>
-#image_918823522 {
-  width: 100%;
-}
-</style>
-	</div>
-	
-		</article>
-				
-<style>
-#col-1685830976 > .col-inner {
-  padding: 10px;
-}
-</style>
-	</div>
-
-	
-
-	<div id="col-518967600" class="col medium-4 large-4"  >
-				<article class="col-inner box-shadow-1 box-shadow-2-hover" style="background-color:rgb(255, 255, 255);" aria-label="Bài viết về In Siêu Tốc trên 24h">
-			
-			
-	<div class="img has-hover img-small x md-x lg-x y md-y lg-y" id="image_1637761045">
-		<a class="" href="https://www.24h.com.vn/thi-truong-24h/in-sieu-toc-don-vi-in-tem-nhan-decal-chat-luong-cao-tai-tphcm-c341a1210175.html" target="_blank" rel="nofollow noopener" >						<div class="img-inner dark" >
-			<img decoding="async" width="450" height="261" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20450%20261'%3E%3C/svg%3E" class="attachment-large size-large" alt="" data-lazy-src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-1.jpg" /><noscript><img decoding="async" width="450" height="261" src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-1.jpg" class="attachment-large size-large" alt="" /></noscript>						
-					</div>
-						</a>		
-<style>
-#image_1637761045 {
-  width: 100%;
-}
-</style>
-	</div>
-	
-		</article>
-				
-<style>
-#col-518967600 > .col-inner {
-  padding: 10px;
-}
-</style>
-	</div>
-
-	
-
-	<div id="col-1644124922" class="col medium-4 large-4"  >
-				<article class="col-inner box-shadow-1 box-shadow-2-hover" style="background-color:rgb(255, 255, 255);" aria-label="Bài viết về In Siêu Tốc trên Báo Đà Nẵng">
-			
-			
-	<div class="img has-hover img-small x md-x lg-x y md-y lg-y" id="image_1019940329">
-		<a class="" href="https://baodanang.vn/tim-hieu-ve-cong-nghe-in-to-roi-hien-nay-3143013.html" target="_blank" rel="nofollow noopener" >						<div class="img-inner dark" >
-			<img decoding="async" width="450" height="261" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20450%20261'%3E%3C/svg%3E" class="attachment-large size-large" alt="" data-lazy-src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-2.jpg" /><noscript><img decoding="async" width="450" height="261" src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-2.jpg" class="attachment-large size-large" alt="" /></noscript>						
-					</div>
-						</a>		
-<style>
-#image_1019940329 {
-  width: 100%;
-}
-</style>
-	</div>
-	
-		</article>
-				
-<style>
-#col-1644124922 > .col-inner {
-  padding: 10px;
-}
-</style>
-	</div>
-
-	
-     </div>
-
-     <div class="loading-spin dark large centered"></div>
-
-	</div>
-
-
+<!-- CHANGE #press-cards: thẻ logo báo chạy liên tục + bong bóng trích dẫn khi rê chuột (user 07/12) -->
+<div class="ist-pr">
+  <div class="ist-pr-view">
+    <div class="ist-pr-belt">
+      <ul class="ist-pr-list" role="list"><li><a class="ist-pr-card" href="https://danviet.vn/in-sieu-toc-don-vi-in-tem-nhan-decal-chat-luong-cao-tai-tphcm-50202022121732499-d1225074.html" target="_blank" rel="nofollow noopener"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc.jpg" alt="Dân Việt: In Siêu Tốc - đơn vị in tem nhãn decal chất lượng cao tại TP.HCM" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc nhận in ấn tất cả các loại tem nhãn, decal với mọi chất liệu, đáp ứng nhu cầu của khách hàng.</q><span class="ist-pr-src">– Dân Việt, 22/12/2020</span></span></a></li><li><a class="ist-pr-card" href="https://thuonghieuvaphapluat.vn/dich-vu-in-to-roi-tai-in-sieu-toc-uy-tin-chat-luong-vz98271.html" target="_blank" rel="nofollow noopener"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-3.jpg" alt="Thương hiệu &amp; Pháp luật: Dịch vụ in tờ rơi tại In Siêu Tốc uy tín, chất lượng" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><b>Dịch vụ in tờ rơi tại In Siêu Tốc uy tín, chất lượng</b><span class="ist-pr-src">– Thương hiệu &amp; Pháp luật</span></span></a></li><li><a class="ist-pr-card" href="https://www.24h.com.vn/thi-truong-24h/in-sieu-toc-don-vi-in-tem-nhan-decal-chat-luong-cao-tai-tphcm-c341a1210175.html" target="_blank" rel="nofollow noopener"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-1.jpg" alt="24h: In Siêu Tốc - đơn vị in tem nhãn decal chất lượng cao tại TP.HCM" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc là một trong những đơn vị chuyên in ấn tem nhãn, decal, logo sản phẩm, các ấn phẩm tờ rơi, túi giấy, hộp giấy… uy tín, chất lượng tại Thành phố Hồ Chí Minh.</q><span class="ist-pr-src">– 24h, 22/12/2020</span></span></a></li><li><a class="ist-pr-card" href="https://baodanang.vn/tim-hieu-ve-cong-nghe-in-to-roi-hien-nay-3143013.html" target="_blank" rel="nofollow noopener"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-2.jpg" alt="Báo Đà Nẵng: Tìm hiểu về công nghệ in tờ rơi hiện nay" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc là một trong những đơn vị hàng đầu trong lĩnh vực in ấn tại Việt Nam, nổi bật với dịch vụ in tờ rơi chất lượng cao và tốc độ hoàn thành nhanh chóng.</q><span class="ist-pr-src">– Báo Đà Nẵng, 20/10/2024</span></span></a></li></ul>
+      <ul class="ist-pr-list" role="list" aria-hidden="true"><li><a class="ist-pr-card" href="https://danviet.vn/in-sieu-toc-don-vi-in-tem-nhan-decal-chat-luong-cao-tai-tphcm-50202022121732499-d1225074.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc nhận in ấn tất cả các loại tem nhãn, decal với mọi chất liệu, đáp ứng nhu cầu của khách hàng.</q><span class="ist-pr-src">– Dân Việt, 22/12/2020</span></span></a></li><li><a class="ist-pr-card" href="https://thuonghieuvaphapluat.vn/dich-vu-in-to-roi-tai-in-sieu-toc-uy-tin-chat-luong-vz98271.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-3.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><b>Dịch vụ in tờ rơi tại In Siêu Tốc uy tín, chất lượng</b><span class="ist-pr-src">– Thương hiệu &amp; Pháp luật</span></span></a></li><li><a class="ist-pr-card" href="https://www.24h.com.vn/thi-truong-24h/in-sieu-toc-don-vi-in-tem-nhan-decal-chat-luong-cao-tai-tphcm-c341a1210175.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-1.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc là một trong những đơn vị chuyên in ấn tem nhãn, decal, logo sản phẩm, các ấn phẩm tờ rơi, túi giấy, hộp giấy… uy tín, chất lượng tại Thành phố Hồ Chí Minh.</q><span class="ist-pr-src">– 24h, 22/12/2020</span></span></a></li><li><a class="ist-pr-card" href="https://baodanang.vn/tim-hieu-ve-cong-nghe-in-to-roi-hien-nay-3143013.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-2.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc là một trong những đơn vị hàng đầu trong lĩnh vực in ấn tại Việt Nam, nổi bật với dịch vụ in tờ rơi chất lượng cao và tốc độ hoàn thành nhanh chóng.</q><span class="ist-pr-src">– Báo Đà Nẵng, 20/10/2024</span></span></a></li></ul>
+      <ul class="ist-pr-list" role="list" aria-hidden="true"><li><a class="ist-pr-card" href="https://danviet.vn/in-sieu-toc-don-vi-in-tem-nhan-decal-chat-luong-cao-tai-tphcm-50202022121732499-d1225074.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc nhận in ấn tất cả các loại tem nhãn, decal với mọi chất liệu, đáp ứng nhu cầu của khách hàng.</q><span class="ist-pr-src">– Dân Việt, 22/12/2020</span></span></a></li><li><a class="ist-pr-card" href="https://thuonghieuvaphapluat.vn/dich-vu-in-to-roi-tai-in-sieu-toc-uy-tin-chat-luong-vz98271.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-3.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><b>Dịch vụ in tờ rơi tại In Siêu Tốc uy tín, chất lượng</b><span class="ist-pr-src">– Thương hiệu &amp; Pháp luật</span></span></a></li><li><a class="ist-pr-card" href="https://www.24h.com.vn/thi-truong-24h/in-sieu-toc-don-vi-in-tem-nhan-decal-chat-luong-cao-tai-tphcm-c341a1210175.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-1.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc là một trong những đơn vị chuyên in ấn tem nhãn, decal, logo sản phẩm, các ấn phẩm tờ rơi, túi giấy, hộp giấy… uy tín, chất lượng tại Thành phố Hồ Chí Minh.</q><span class="ist-pr-src">– 24h, 22/12/2020</span></span></a></li><li><a class="ist-pr-card" href="https://baodanang.vn/tim-hieu-ve-cong-nghe-in-to-roi-hien-nay-3143013.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-2.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc là một trong những đơn vị hàng đầu trong lĩnh vực in ấn tại Việt Nam, nổi bật với dịch vụ in tờ rơi chất lượng cao và tốc độ hoàn thành nhanh chóng.</q><span class="ist-pr-src">– Báo Đà Nẵng, 20/10/2024</span></span></a></li></ul>
+      <ul class="ist-pr-list" role="list" aria-hidden="true"><li><a class="ist-pr-card" href="https://danviet.vn/in-sieu-toc-don-vi-in-tem-nhan-decal-chat-luong-cao-tai-tphcm-50202022121732499-d1225074.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc nhận in ấn tất cả các loại tem nhãn, decal với mọi chất liệu, đáp ứng nhu cầu của khách hàng.</q><span class="ist-pr-src">– Dân Việt, 22/12/2020</span></span></a></li><li><a class="ist-pr-card" href="https://thuonghieuvaphapluat.vn/dich-vu-in-to-roi-tai-in-sieu-toc-uy-tin-chat-luong-vz98271.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-3.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><b>Dịch vụ in tờ rơi tại In Siêu Tốc uy tín, chất lượng</b><span class="ist-pr-src">– Thương hiệu &amp; Pháp luật</span></span></a></li><li><a class="ist-pr-card" href="https://www.24h.com.vn/thi-truong-24h/in-sieu-toc-don-vi-in-tem-nhan-decal-chat-luong-cao-tai-tphcm-c341a1210175.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-1.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc là một trong những đơn vị chuyên in ấn tem nhãn, decal, logo sản phẩm, các ấn phẩm tờ rơi, túi giấy, hộp giấy… uy tín, chất lượng tại Thành phố Hồ Chí Minh.</q><span class="ist-pr-src">– 24h, 22/12/2020</span></span></a></li><li><a class="ist-pr-card" href="https://baodanang.vn/tim-hieu-ve-cong-nghe-in-to-roi-hien-nay-3143013.html" target="_blank" rel="nofollow noopener" tabindex="-1"><img src="wp-content/uploads/2026/03/bao-chi-noi-gi-ve-in-sieu-toc-2.jpg" alt="" width="450" height="261" loading="lazy" decoding="async"><span class="ist-pr-tip"><q>In Siêu Tốc là một trong những đơn vị hàng đầu trong lĩnh vực in ấn tại Việt Nam, nổi bật với dịch vụ in tờ rơi chất lượng cao và tốc độ hoàn thành nhanh chóng.</q><span class="ist-pr-src">– Báo Đà Nẵng, 20/10/2024</span></span></a></li></ul>
+    </div>
+  </div>
 </div>
+
 		</div>
 
 		
