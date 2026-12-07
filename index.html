@@ -2280,8 +2280,9 @@ section#section_2001135560{padding-top:20px}
 .ist-why-media .ist-why-img:not(.is-on){opacity:0!important; pointer-events:none}
 /* CHANGE #why-zoom: ảnh phóng nhẹ khi rê chuột như ảnh "CƠ SỞ VẬT CHẤT" (user 07/12) */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .ist-why-img{transition:opacity .35s ease-out, transform .5s ease-out}
-  .ist-why-media:hover .ist-why-img{transform:scale(1.04)}
+  /* gắn id section như ảnh Cơ sở vật chất: theme "#content img{transition:opacity .3s}" (có id) đè .ist-why-img -> ảnh bật to tức thì, không mượt */
+  #section_2061290954 .ist-why-img{transition:opacity .35s ease-out, transform .5s ease-out}
+  #section_2061290954 .ist-why-media:hover .ist-why-img{transform:scale(1.04)}
 }
 .ist-why-acc details{border-bottom:1px solid var(--brand-line); border-left:4px solid transparent}
 .ist-why-acc details[open]{border-left-color:var(--brand-primary); background:var(--brand-surface)}
