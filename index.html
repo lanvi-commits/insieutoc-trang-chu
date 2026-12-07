@@ -2276,6 +2276,8 @@ section#section_2001135560{padding-top:20px}
 .ist-why-img{opacity:0; transition:opacity .35s ease-out}
 .ist-why-img[src*="2026/03/may-"]{object-position:0 0}  /* ảnh xưởng: logo watermark góc trên-trái */
 .ist-why-img.is-on{opacity:1}
+/* CHANGE #why-one-img: theme có "#content img:hover{opacity:.9}" -> rê chuột vào khung làm ảnh mục 4 (nằm trên cùng, đang ẩn) hiện đè lên ảnh mục đang mở. Mỗi lúc chỉ 1 ảnh (user 07/12) */
+.ist-why-media .ist-why-img:not(.is-on){opacity:0!important; pointer-events:none}
 .ist-why-acc details{border-bottom:1px solid var(--brand-line); border-left:4px solid transparent}
 .ist-why-acc details[open]{border-left-color:var(--brand-primary); background:var(--brand-surface)}
 .ist-why-acc summary{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 20px; list-style:none; cursor:pointer}
