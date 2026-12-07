@@ -1954,6 +1954,10 @@ table th, table td {
 .ist-h1 .ist-hl{background:linear-gradient(transparent 60%, var(--brand-band) 60%); padding:0 4px}
 .ist-h1 .ist-hl span{background:linear-gradient(90deg, var(--brand-primary), var(--brand-primary-dark)); -webkit-background-clip:text; background-clip:text; color:transparent}
 .ist-hero .ist-lead{max-width:820px; margin:0 auto 26px; font-size:15px; line-height:1.7; color:var(--brand-text)} /* CHANGE #lead-size: 17→15 / mobile 15→14 (user 06/12) */
+.ist-lead:not(.is-open) .ist-lead-rest{display:none}
+.ist-lead .ist-lead-tg{display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:24px; margin:0 0 0 2px; padding:0 8px; border:1px solid var(--brand-primary); border-radius:999px; background:var(--brand-surface); color:var(--brand-primary-dark); font:inherit; font-weight:700; line-height:1; vertical-align:middle; cursor:pointer; text-transform:none; letter-spacing:0; box-shadow:none}
+.ist-lead .ist-lead-tg:hover{background:var(--brand-primary); color:var(--brand-surface)}
+.ist-lead .ist-lead-tg:focus-visible{outline:2px solid var(--brand-primary); outline-offset:2px}
 
 /* 6 ưu điểm */
 .ist-usp{list-style:none; margin:0 auto 30px; padding:0; max-width:1000px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px 24px}
@@ -2228,13 +2232,19 @@ table th, table td {
 /* CHANGE #svc-gap-bottom: rút khoảng trắng tới "ẤN PHẨM NỔI BẬT" 100 -> ~50px (user 06/12) */
 section#section_358545848{padding-bottom:0}
 section#section_453748564{padding-top:20px}
+/* CHANGE #facility-gap: rút khoảng "Ấn phẩm nổi bật" → "CƠ SỞ VẬT CHẤT" 106 → ~56px và mô tả → lưới ảnh 49 → ~28px (user 07/12) */
+section#section_453748564{padding-bottom:0}
+section#section_2001135560{padding-top:20px}
+#section_2001135560 .col-inner.text-center > h2 + p{margin-bottom:8px!important}
 /* CHANGE #intro-width: đoạn mô tả dưới heading section gọn lại, rộng tối đa 800px như mô tả mục Blog của site (user 06/12) */
 .col-inner.text-center > h2 + p{max-width:800px; margin-left:auto; margin-right:auto}
+/* CHANGE #blog-grid: lưới blog 2 hàng, khoảng cách giữa hàng */
+.ist-blog-grid > .post-item{padding-bottom:24px}
 /* CHANGE #img-zoom: ảnh bài blog + ảnh bài báo chí phóng nhẹ khi rê chuột (user 06/12; theme chưa có) */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .box-blog-post .image-cover img, article[aria-label^="Bài viết về In Siêu Tốc"] .img-inner img{transition:transform .5s ease-out}
-  article[aria-label^="Bài viết về In Siêu Tốc"] .img-inner{overflow:hidden}
-  .box-blog-post:hover .image-cover img, article[aria-label^="Bài viết về In Siêu Tốc"]:hover .img-inner img{transform:scale(1.04)}
+  .box-blog-post .image-cover img, article[aria-label^="Bài viết về In Siêu Tốc"] .img-inner img, #section_2001135560 .img-inner img{transition:transform .5s ease-out}
+  article[aria-label^="Bài viết về In Siêu Tốc"] .img-inner, #section_2001135560 .img-inner{overflow:hidden}
+  .box-blog-post:hover .image-cover img, article[aria-label^="Bài viết về In Siêu Tốc"]:hover .img-inner img, #section_2001135560 .col-inner:hover .img-inner img{transform:scale(1.04)}  /* + ảnh "CƠ SỞ VẬT CHẤT" (user 07/12) */
 }
 </style>
 <style id="ist-feat-css">
@@ -2518,7 +2528,7 @@ sales.insieutoc@gmail.com
 <div class="ist-wrap">
   <p class="ist-rating"><span class="ist-g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="ist-g-label">Đánh giá Google</span></span><span class="ist-score"><span>Điểm <strong>5,0/5</strong> (364 lượt đánh giá)</span><span class="ist-stars" aria-hidden="true">★★★★★</span></span></p>
   <h1 class="ist-h1" id="ist-h1"><span class="ist-hl"><span>In Siêu Tốc VN:</span></span> In ấn nhanh, giá rẻ,<br class="ist-br"> giao tận nơi TP.HCM</h1>
-  <p class="ist-lead">In Siêu Tốc VN là xưởng in ấn nhanh tại TP.HCM, nhận in decal, tem nhãn, túi giấy, hộp giấy, catalogue và hơn 12 loại ấn phẩm quảng cáo khác cho doanh nghiệp vừa và nhỏ. Thành lập từ năm 2015 dưới sự dẫn dắt của CEO Phạm Đăng Hưng, xưởng trang bị máy in kỹ thuật số Konica, Fuji và máy Offset 4–6 màu công nghệ Nhật Bản, cùng dây chuyền gia công khép kín từ cắt bế, cán màng đến ép kim, và liên tục cập nhật công nghệ để mỗi bản in sắc nét, xử lý nhanh với chi phí tối ưu. Bạn gửi file thiết kế hoặc nhờ thiết kế miễn phí, chọn ấn phẩm và số lượng, In Siêu Tốc báo giá, in và giao tận nơi. Giá phụ thuộc vào loại ấn phẩm, chất liệu và số lượng; đơn gấp, số lượng ít vẫn nhận in.<!-- CHANGE #merge-about: gộp khối giới thiệu "In Siêu Tốc VN chuyên in ấn nhanh…" vào đây; bỏ link "Xem thêm về chúng tôi" (user 07/12) --></p>
+  <p class="ist-lead">In Siêu Tốc VN là xưởng in ấn nhanh tại TP.HCM, nhận in decal, tem nhãn, túi giấy, hộp giấy, catalogue và hơn 12 loại ấn phẩm quảng cáo khác cho doanh nghiệp vừa và nhỏ. Thành lập từ năm 2015 dưới sự dẫn dắt của CEO Phạm Đăng Hưng, xưởng trang bị máy in kỹ thuật số Konica, Fuji và máy Offset 4–6 màu công nghệ Nhật Bản, cùng dây chuyền gia công khép kín từ cắt bế, cán màng đến ép kim, và liên tục cập nhật công nghệ để mỗi bản in sắc nét, xử lý nhanh với chi phí tối ưu. <!-- CHANGE #lead-fold: phần sau thu vào nút → (user 07/12) --><span class="ist-lead-rest" id="ist-lead-rest">Bạn gửi file thiết kế hoặc nhờ thiết kế miễn phí, chọn ấn phẩm và số lượng, In Siêu Tốc báo giá, in và giao tận nơi. Giá phụ thuộc vào loại ấn phẩm, chất liệu và số lượng; đơn gấp, số lượng ít vẫn nhận in. </span><button type="button" class="ist-lead-tg" aria-expanded="false" aria-controls="ist-lead-rest" aria-label="Đọc tiếp">→</button><!-- CHANGE #merge-about: gộp khối giới thiệu "In Siêu Tốc VN chuyên in ấn nhanh…" vào đây; bỏ link "Xem thêm về chúng tôi" (user 07/12) --></p>
   <ul class="ist-usp" aria-label="Điểm mạnh của In Siêu Tốc">
 <li><svg class="ist-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Thiết kế miễn phí</span><span class="ist-tip"><button type="button" aria-describedby="ist-tip-1" aria-label="Chi tiết: Thiết kế miễn phí"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-1">Giao hàng miễn phí – thiết kế miễn phí. Đội ngũ chuyên nghiệp từ khâu tư vấn thiết kế đến in ấn sản phẩm.</span></span></li>
 <li><svg class="ist-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hoàn tiền 100% nếu lỗi</span><span class="ist-tip"><button type="button" aria-describedby="ist-tip-2" aria-label="Chi tiết: Hoàn tiền 100% nếu lỗi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><span role="tooltip" id="ist-tip-2">Cam kết hoàn tiền 100% khi không hài lòng về chất lượng sản phẩm.</span></span></li>
@@ -2985,7 +2995,7 @@ sales.insieutoc@gmail.com
 			
 	<div class="img has-hover x md-x lg-x y md-y lg-y" id="image_706151038">
 								<div class="img-inner image-cover dark" style="padding-top:auto;">
-			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="" data-lazy-srcset="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg" class="attachment-large size-large" alt="" srcset="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
+			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="Nhân viên In Siêu Tốc kiểm tra chuẩn màu tờ in bên máy in offset Komori Lithrone G37" data-lazy-srcset="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg" class="attachment-large size-large" alt="Nhân viên In Siêu Tốc kiểm tra chuẩn màu tờ in bên máy in offset Komori Lithrone G37" srcset="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
 					</div>
 								
 <style>
@@ -3012,7 +3022,7 @@ sales.insieutoc@gmail.com
 			
 	<div class="img has-hover x md-x lg-x y md-y lg-y" id="image_799204125">
 								<div class="img-inner image-cover dark" style="padding-top:auto;">
-			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="" data-lazy-srcset="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg" class="attachment-large size-large" alt="" srcset="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
+			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="Nạp tờ decal tem nhãn vào máy in kỹ thuật số tại xưởng In Siêu Tốc" data-lazy-srcset="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg" class="attachment-large size-large" alt="Nạp tờ decal tem nhãn vào máy in kỹ thuật số tại xưởng In Siêu Tốc" srcset="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
 					</div>
 								
 <style>
@@ -3039,7 +3049,7 @@ sales.insieutoc@gmail.com
 			
 	<div class="img has-hover x md-x lg-x y md-y lg-y" id="image_1808328973">
 								<div class="img-inner image-cover dark" style="padding-top:auto;">
-			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="" data-lazy-srcset="wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc.jpeg" class="attachment-large size-large" alt="" srcset="wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
+			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="Tờ in nhãn bao bì sản phẩm có mã vạch trên máy in kỹ thuật số In Siêu Tốc" data-lazy-srcset="wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc.jpeg" class="attachment-large size-large" alt="Tờ in nhãn bao bì sản phẩm có mã vạch trên máy in kỹ thuật số In Siêu Tốc" srcset="wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-kts-in-nhan-bao-bi-san-pham-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
 					</div>
 								
 <style>
@@ -3066,7 +3076,7 @@ sales.insieutoc@gmail.com
 			
 	<div class="img has-hover x md-x lg-x y md-y lg-y" id="image_1564526970">
 								<div class="img-inner image-cover dark" style="padding-top:auto;">
-			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="" data-lazy-srcset="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg" class="attachment-large size-large" alt="" srcset="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
+			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="Thợ vận hành máy cắt giấy công nghệ Nhật Bản tại xưởng gia công In Siêu Tốc" data-lazy-srcset="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg" class="attachment-large size-large" alt="Thợ vận hành máy cắt giấy công nghệ Nhật Bản tại xưởng gia công In Siêu Tốc" srcset="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
 					</div>
 								
 <style>
@@ -3093,7 +3103,7 @@ sales.insieutoc@gmail.com
 			
 	<div class="img has-hover x md-x lg-x y md-y lg-y" id="image_845230260">
 								<div class="img-inner image-cover dark" style="padding-top:auto;">
-			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="" data-lazy-srcset="wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc.jpeg" class="attachment-large size-large" alt="" srcset="wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
+			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="Máy cắt bế nhãn dán trên dây chuyền gia công của In Siêu Tốc" data-lazy-srcset="wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc.jpeg" class="attachment-large size-large" alt="Máy cắt bế nhãn dán trên dây chuyền gia công của In Siêu Tốc" srcset="wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-cat-be-nhan-dan-day-chuyen-gia-cong-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
 					</div>
 								
 <style>
@@ -3120,7 +3130,7 @@ sales.insieutoc@gmail.com
 			
 	<div class="img has-hover x md-x lg-x y md-y lg-y" id="image_1534517185">
 								<div class="img-inner image-cover dark" style="padding-top:auto;">
-			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="" data-lazy-srcset="wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc.jpeg" class="attachment-large size-large" alt="" srcset="wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
+			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="Máy cán màng bọc film Avitech Smarter Solutions tại xưởng In Siêu Tốc" data-lazy-srcset="wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc-510x383.jpeg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc.jpeg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc.jpeg" class="attachment-large size-large" alt="Máy cán màng bọc film Avitech Smarter Solutions tại xưởng In Siêu Tốc" srcset="wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc.jpeg 800w, wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-can-mang-boc-film-avitech-smarter-solutions-insieutoc-510x383.jpeg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
 					</div>
 								
 <style>
@@ -3596,89 +3606,7 @@ sales.insieutoc@gmail.com
 	</section>
 	
 
-	<section class="section" id="section_781982666">
-		<div class="section-bg fill" >
-									
-			
-
-		</div>
-
-		
-
-		<div class="section-content relative">
-			
-<div class="row row-small align-middle align-center"  id="row-1771616350">
-
-	<div id="col-1603485660" class="col pd-mobile-fix mobile-center-content medium-6 small-12 large-6"  >
-				<div class="col-inner"  >
-			
-			
-<h2 class="mobile-text-center"><span style="color: #079fe0;">CHÍNH SÁCH VÀ ƯU ĐÃI<br />
-TẠI IN SIÊU TỐC VN</span></h2>
-	<div id="gap-1272453702" class="gap-element clearfix" style="display:block; height:auto;">
-		
-<style>
-#gap-1272453702 {
-  padding-top: 2px;
-}
-</style>
-	</div>
 	
-<div class="list-content">
-<p style="margin: 0 0 10px 0; padding-left: 0;"><span style="color: #079fe0; font-size: 1.2em; margin-right: 10px;">✔</span> Giao hàng miễn phí &#8211; thiết kế miễn phí</p>
-<p style="margin: 0 0 10px 0; padding-left: 0;"><span style="color: #079fe0; font-size: 1.2em; margin-right: 10px;">✔</span> Hoàn tiền nếu khách không hài lòng về sản phẩm dịch vụ</p>
-<p style="margin: 0 0 10px 0; padding-left: 0;"><span style="color: #079fe0; font-size: 1.2em; margin-right: 10px;">✔</span> Hỗ trợ đơn hàng gấp, số lượng ít</p>
-</div>
-	<div id="gap-911619515" class="gap-element clearfix" style="display:block; height:auto;">
-		
-<style>
-#gap-911619515 {
-  padding-top: 20px;
-}
-</style>
-	</div>
-	
-<div class="button-wrapper" style="text-align: left;"><a href="https://insieutoc.vn/lien-he/" class="button custom is-background-color: #079fe0; is-smaller"  style="border-radius:99px;padding:15px 30px;">
-		<span>Liên hệ ngay</span>
-	</a>
-</div>
-		</div>
-					</div>
-
-	
-
-	<div id="col-1411617587" class="col medium-6 small-12 large-6"  >
-				<div class="col-inner"  >
-			
-			
-	<div class="img has-hover x md-x lg-x y md-y lg-y" id="image_447643063">
-								<div class="img-inner image-cover dark" style="padding-top:80%;">
-			<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-large size-large" alt="" data-lazy-srcset="wp-content/uploads/2026/04/in-sieu-toc.png 800w, wp-content/uploads/2026/04/in-sieu-toc-768x576.png 768w, wp-content/uploads/2026/04/in-sieu-toc-510x383.png 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/04/in-sieu-toc.png" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/04/in-sieu-toc.png" class="attachment-large size-large" alt="" srcset="wp-content/uploads/2026/04/in-sieu-toc.png 800w, wp-content/uploads/2026/04/in-sieu-toc-768x576.png 768w, wp-content/uploads/2026/04/in-sieu-toc-510x383.png 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>						
-					</div>
-								
-<style>
-#image_447643063 {
-  width: 100%;
-}
-</style>
-	</div>
-	
-		</div>
-					</div>
-
-	
-</div>
-		</div>
-
-		
-<style>
-#section_781982666 {
-  padding-top: 40px;
-  padding-bottom: 40px;
-  background-color: rgb(242, 242, 242);
-}
-</style>
-	</section>
 	
 
 	<section class="section" id="section_723520415">
@@ -4262,7 +4190,7 @@ TẠI IN SIÊU TỐC VN</span></h2>
 </style>
 	</div>
 	
-<h2 style="margin-bottom: 5px;"><span style="color: #079fe0;">BLOG IN ẤN</span></h2>
+<h2 style="margin-bottom: 5px;"><span style="color: #079fe0;">KIẾN THỨC IN ẤN</span></h2>
 <p style="text-align: center; max-width: 800px; margin: 0 auto 30px auto;">Blog In Ấn là nơi chia sẻ những kiến thức chuyên ngành bổ ích, từ bí quyết thiết kế đến kinh nghiệm lựa chọn chất liệu in ấn phù hợp. Chúng tôi cập nhật liên tục các xu hướng mới nhất để giúp bạn có thêm ý tưởng sáng tạo cho ấn phẩm của mình.</p>
 	<div id="gap-1617802802" class="gap-element clearfix" style="display:block; height:auto;">
 		
@@ -4275,9 +4203,7 @@ TẠI IN SIÊU TỐC VN</span></h2>
 	
 
   
-    <div class="row large-columns-3 medium-columns-1 small-columns-1 slider row-slider slider-nav-circle slider-nav-push"  data-flickity-options='{&quot;imagesLoaded&quot;: true, &quot;groupCells&quot;: &quot;100%&quot;, &quot;dragThreshold&quot; : 5, &quot;cellAlign&quot;: &quot;left&quot;,&quot;wrapAround&quot;: true,&quot;prevNextButtons&quot;: true,&quot;percentPosition&quot;: true,&quot;pageDots&quot;: false, &quot;rightToLeft&quot;: false, &quot;autoPlay&quot; : false}' >
-
-  <div class="col post-item" >
+    <div class="row large-columns-3 medium-columns-2 small-columns-1 ist-blog-grid"><div class="col post-item" >
 			<div class="col-inner">
 				<article class="box box-normal box-text-bottom box-blog-post has-hover">
             					<div class="box-image" >
@@ -4465,102 +4391,6 @@ TẠI IN SIÊU TỐC VN</span></h2>
 							<div class="badge-inner">
 								<time datetime="2023-06-14T07:55:44+00:00"><span class="post-date-day">14</span><br>
 								<span class="post-date-month is-xsmall">Th6</span></time>
-							</div>
-						</div>
-									</article>
-			</div>
-		</div><div class="col post-item" >
-			<div class="col-inner">
-				<article class="box box-normal box-text-bottom box-blog-post has-hover">
-            					<div class="box-image" >
-  						<div class="image-cover" style="padding-top:56.25%;">
-							<a href="https://insieutoc.vn/dac-diem-hop-giay/" class="plain" aria-label="Hộp giấy là gì? Các đặc điểm và cách phân loại">
-								<img decoding="async" width="600" height="426" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20600%20426'%3E%3C/svg%3E" class="attachment-medium size-medium wp-post-image" alt="đặc điểm hộp giấy - In Siêu Tốc" data-lazy-srcset="wp-content/uploads/2020/12/dac-diem-hop-giay.jpg 600w, wp-content/uploads/2020/12/dac-diem-hop-giay-510x362.jpg 510w" data-lazy-sizes="(max-width: 600px) 100vw, 600px" data-lazy-src="wp-content/uploads/2020/12/dac-diem-hop-giay.jpg" /><noscript><img decoding="async" width="600" height="426" src="wp-content/uploads/2020/12/dac-diem-hop-giay.jpg" class="attachment-medium size-medium wp-post-image" alt="đặc điểm hộp giấy - In Siêu Tốc" srcset="wp-content/uploads/2020/12/dac-diem-hop-giay.jpg 600w, wp-content/uploads/2020/12/dac-diem-hop-giay-510x362.jpg 510w" sizes="(max-width: 600px) 100vw, 600px" /></noscript>							</a>
-  							  							  						</div>
-  						  					</div>
-          					<div class="box-text text-center" >
-					<div class="box-text-inner blog-post-inner">
-
-					
-										<h3 class="post-title is-large ">
-						<a href="https://insieutoc.vn/dac-diem-hop-giay/" class="plain">Hộp giấy là gì? Các đặc điểm và cách phân loại</a>
-					</h3>
-										<div class="is-divider"></div>
-										<p class="from_the_blog_excerpt ">
-						Với sự phát triển của ngành sản xuất và sự mở rộng kinh doanh của [...]					</p>
-					                    
-					
-					
-					</div>
-					</div>
-																<div class="badge absolute top post-date badge-outline">
-							<div class="badge-inner">
-								<time datetime="2020-12-31T07:48:37+00:00"><span class="post-date-day">31</span><br>
-								<span class="post-date-month is-xsmall">Th12</span></time>
-							</div>
-						</div>
-									</article>
-			</div>
-		</div><div class="col post-item" >
-			<div class="col-inner">
-				<article class="box box-normal box-text-bottom box-blog-post has-hover">
-            					<div class="box-image" >
-  						<div class="image-cover" style="padding-top:56.25%;">
-							<a href="https://insieutoc.vn/cac-loai-giay-in/" class="plain" aria-label="11 loại giấy in được dùng phổ biến trong in ấn">
-								<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-medium size-medium wp-post-image" alt="các loại giấy in" data-lazy-srcset="wp-content/uploads/2024/11/cac-loai-giay-in.jpg 800w, wp-content/uploads/2024/11/cac-loai-giay-in-768x576.jpg 768w, wp-content/uploads/2024/11/cac-loai-giay-in-510x383.jpg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2024/11/cac-loai-giay-in.jpg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2024/11/cac-loai-giay-in.jpg" class="attachment-medium size-medium wp-post-image" alt="các loại giấy in" srcset="wp-content/uploads/2024/11/cac-loai-giay-in.jpg 800w, wp-content/uploads/2024/11/cac-loai-giay-in-768x576.jpg 768w, wp-content/uploads/2024/11/cac-loai-giay-in-510x383.jpg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>							</a>
-  							  							  						</div>
-  						  					</div>
-          					<div class="box-text text-center" >
-					<div class="box-text-inner blog-post-inner">
-
-					
-										<h3 class="post-title is-large ">
-						<a href="https://insieutoc.vn/cac-loai-giay-in/" class="plain">11 loại giấy in được dùng phổ biến trong in ấn</a>
-					</h3>
-										<div class="is-divider"></div>
-										<p class="from_the_blog_excerpt ">
-						Ngày nay, ngành công nghiệp in ấn và bao bì phát triển nhanh chóng, việc [...]					</p>
-					                    
-					
-					
-					</div>
-					</div>
-																<div class="badge absolute top post-date badge-outline">
-							<div class="badge-inner">
-								<time datetime="2024-11-11T07:29:44+00:00"><span class="post-date-day">11</span><br>
-								<span class="post-date-month is-xsmall">Th11</span></time>
-							</div>
-						</div>
-									</article>
-			</div>
-		</div><div class="col post-item" >
-			<div class="col-inner">
-				<article class="box box-normal box-text-bottom box-blog-post has-hover">
-            					<div class="box-image" >
-  						<div class="image-cover" style="padding-top:56.25%;">
-							<a href="https://insieutoc.vn/kich-thuoc-kho-giay/" class="plain" aria-label="Kích thước khổ giấy A0, A1, A2, A3, A4, A5, A6, A7, A8 chuẩn in ấn">
-								<img decoding="async" width="800" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20600'%3E%3C/svg%3E" class="attachment-medium size-medium wp-post-image" alt="Bảng kích thước khổ giấy A0 đến A6 theo tiêu chuẩn ISO 216 dùng trong in ấn" data-lazy-srcset="wp-content/uploads/2026/01/kich-thuoc-kho-giay.jpg 800w, wp-content/uploads/2026/01/kich-thuoc-kho-giay-768x576.jpg 768w, wp-content/uploads/2026/01/kich-thuoc-kho-giay-510x383.jpg 510w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="wp-content/uploads/2026/01/kich-thuoc-kho-giay.jpg" /><noscript><img decoding="async" width="800" height="600" src="wp-content/uploads/2026/01/kich-thuoc-kho-giay.jpg" class="attachment-medium size-medium wp-post-image" alt="Bảng kích thước khổ giấy A0 đến A6 theo tiêu chuẩn ISO 216 dùng trong in ấn" srcset="wp-content/uploads/2026/01/kich-thuoc-kho-giay.jpg 800w, wp-content/uploads/2026/01/kich-thuoc-kho-giay-768x576.jpg 768w, wp-content/uploads/2026/01/kich-thuoc-kho-giay-510x383.jpg 510w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>							</a>
-  							  							  						</div>
-  						  					</div>
-          					<div class="box-text text-center" >
-					<div class="box-text-inner blog-post-inner">
-
-					
-										<h3 class="post-title is-large ">
-						<a href="https://insieutoc.vn/kich-thuoc-kho-giay/" class="plain">Kích thước khổ giấy A0, A1, A2, A3, A4, A5, A6, A7, A8 chuẩn in ấn</a>
-					</h3>
-										<div class="is-divider"></div>
-										<p class="from_the_blog_excerpt ">
-						Kích thước khổ giấy A0–A8 thuộc hệ khổ giấy chuẩn A theo ISO 216. Hệ [...]					</p>
-					                    
-					
-					
-					</div>
-					</div>
-																<div class="badge absolute top post-date badge-outline">
-							<div class="badge-inner">
-								<time datetime="2026-01-19T04:35:06+00:00"><span class="post-date-day">19</span><br>
-								<span class="post-date-month is-xsmall">Th1</span></time>
 							</div>
 						</div>
 									</article>
@@ -5032,6 +4862,11 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
   });
   document.addEventListener('click',function(){ closeTips(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeTips(); });
+  // CHANGE #lead-fold: nút → mở phần còn lại của đoạn mở đầu, bấm ← thu lại
+  [].forEach.call(document.querySelectorAll('.ist-lead-tg'), function(b){
+    b.addEventListener('click',function(){ var p=b.closest('.ist-lead'), on=p.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? 'Thu gọn' : 'Đọc tiếp'); b.textContent = on ? '←' : '→'; });
+  });
 })();
 </script>
 <script id="ist-svc-js">
