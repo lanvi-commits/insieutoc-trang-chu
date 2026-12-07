@@ -2711,6 +2711,18 @@ address.ist-ct-list{gap:8px; margin:0 0 16px; padding-top:16px; border-top:1px s
   #section_2012878433 #col-1875495416{margin-bottom:0; padding:6px 6px 0; border-radius:18px 18px 0 0}
   #section_2012878433 #col-1980111223{padding:6px 12px 12px; border-radius:0 0 18px 18px; background-position:0 100%}
 }
+/* CHANGE #ct-cyan: nền bảng = cyan logo In Siêu Tốc #00A1E4 (user 07/12). Chữ trắng trên cyan chỉ 2,91:1 -> chữ, viền nút,
+   vòng focus đổi navy #002E5A (4,69:1) theo luật cặp màu BRAND.md (brand-tokens.css: --brand-cyan / --brand-on-cyan) */
+#section_2012878433{--c-cyan:#00A1E4; --c-navy:#002E5A}
+#section_2012878433 #col-1875495416, #section_2012878433 #col-1980111223{background:var(--c-cyan)}
+#section_2012878433 #col-1875495416 > .col-inner{color:var(--c-navy)}
+#section_2012878433 .ist-ct-title, #section_2012878433 .ist-ct-promise li{color:var(--c-navy)}
+#section_2012878433 .ist-ct-chk{box-shadow:0 3px 8px rgba(0,46,90,.22)}
+#section_2012878433 #col-1875495416 .ist-ct-acts .ist-ct-ghost{border-color:var(--c-navy); color:var(--c-navy)!important}
+#section_2012878433 #col-1875495416 .ist-ct-acts .ist-ct-ghost svg{stroke:var(--c-navy)}
+#section_2012878433 #col-1875495416 .ist-ct-acts .ist-ct-ghost:hover{background:rgba(0,46,90,.08)}
+#section_2012878433 #col-1875495416 a:focus-visible{outline-color:var(--c-navy)}
+#section_2012878433 #col-1980111223 > .col-inner{box-shadow:0 10px 30px rgba(0,46,90,.2)}
 </style>
 <script>
 document.addEventListener('focusin',function(e){var t=e.target; if(!t.matches || !t.matches('[data-ist-date]') || t.type==='date') return; t.type='date'; try{ t.showPicker(); }catch(_){} });
