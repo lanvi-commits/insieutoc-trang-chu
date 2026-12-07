@@ -2268,6 +2268,7 @@ section#section_2001135560{padding-top:20px}
 .ist-why-media{position:relative; min-height:300px; overflow:hidden; border-radius:16px}
 .ist-why-img{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%}  /* neo mép trên: giữ chữ "MIỄN PHÍ" + logo */
 .ist-why-img{opacity:0; transition:opacity .35s ease-out}
+.ist-why-img[src*="2026/03/may-"]{object-position:0 0}  /* ảnh xưởng: logo watermark góc trên-trái */
 .ist-why-img.is-on{opacity:1}
 .ist-why-acc details{border-bottom:1px solid var(--brand-line); border-left:4px solid transparent}
 .ist-why-acc details[open]{border-left-color:var(--brand-primary); background:var(--brand-surface)}
@@ -2277,6 +2278,8 @@ section#section_2001135560{padding-top:20px}
 .ist-why-acc details[open] summary::after{transform:rotate(-135deg)}
 .ist-why-acc summary h3{margin:0; font-size:18px; line-height:1.35; color:var(--brand-primary-dark); text-transform:none; letter-spacing:0}
 .ist-why-acc details p{margin:0; padding:0 20px 18px; font-size:15px; line-height:1.7; color:var(--brand-text)}
+.ist-why-acc details p + p{margin-top:-8px}  /* đoạn viết thêm sát đoạn gốc */
+.ist-why-acc details p a{color:var(--brand-primary-dark); font-weight:600; text-decoration:underline}
 .ist-why-acc summary:focus-visible{outline:2px solid var(--brand-primary); outline-offset:-2px}
 .ist-why-acc .ist-btn{margin-top:22px}
 @media (max-width:767px){.ist-why-grid{grid-template-columns:1fr; gap:20px}.ist-why-media{min-height:0; aspect-ratio:4/3}.ist-why .ist-why-lead{text-align:left}.ist-why-acc .ist-btn{width:100%}}
@@ -3620,10 +3623,10 @@ sales.insieutoc@gmail.com
   <div class="ist-why-grid">
     <div class="ist-why-media"><img class="ist-why-img is-on" src="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg" srcset="wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-510x383.jpeg 510w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-ky-thuat-so-in-tem-nhan-dan-insieutoc.jpeg 800w" sizes="(max-width:767px) 100vw, 560px" alt="Nhân viên In Siêu Tốc nạp tờ decal tem nhãn vào máy in kỹ thuật số" width="800" height="600" loading="lazy" decoding="async"><img class="ist-why-img" src="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg" srcset="wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-510x383.jpeg 510w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-in-offset-komori-lithrone-g37-kiem-tra-chuan-mau-insieutoc.jpeg 800w" sizes="(max-width:767px) 100vw, 560px" alt="Kiểm tra chuẩn màu tờ in bên máy in offset Komori Lithrone G37 tại In Siêu Tốc" width="800" height="600" loading="lazy" decoding="async" aria-hidden="true"><img class="ist-why-img" src="wp-content/uploads/2026/04/in-sieu-toc.png" srcset="wp-content/uploads/2026/04/in-sieu-toc-510x383.png 510w, wp-content/uploads/2026/04/in-sieu-toc-768x576.png 768w, wp-content/uploads/2026/04/in-sieu-toc.png 800w" sizes="(max-width:767px) 100vw, 560px" alt="Nhân viên In Siêu Tốc thiết kế trên máy tính và giao hộp hàng — miễn phí thiết kế, giao hàng" width="800" height="600" loading="lazy" decoding="async" aria-hidden="true"><img class="ist-why-img" src="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg" srcset="wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-510x383.jpeg 510w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc-768x576.jpeg 768w, wp-content/uploads/2026/03/may-cat-giay-cong-nghe-nhat-ban-gia-cong-in-an-insieutoc.jpeg 800w" sizes="(max-width:767px) 100vw, 560px" alt="Thợ vận hành máy cắt giấy công nghệ Nhật Bản tại xưởng gia công In Siêu Tốc" width="800" height="600" loading="lazy" decoding="async" aria-hidden="true"></div>
     <div class="ist-why-acc">
-      <details name="ist-why" open><summary><h3>1. Dịch vụ chuyên nghiệp</h3></summary><p>Đội ngũ chuyên nghiệp từ khâu tư vấn thiết kế đến in ấn sản phẩm</p></details>
-      <details name="ist-why"><summary><h3>2. Chất lượng vượt trội</h3></summary><p>Công nghệ in ấn hiện đại mang đến sản phẩm in ấn tốt nhất cho khách hàng.</p></details>
-      <details name="ist-why"><summary><h3>3. Giao hàng miễn phí</h3></summary><p>Giao hàng miễn phí đối với các đơn hàng có giá trị từ 2.000.000đ (nội thành TP.HCM).</p></details>
-      <details name="ist-why"><summary><h3>4. Chi phí cạnh tranh</h3></summary><p>Ấn phẩm chất lượng cao với mức giá rẻ cạnh tranh nhất thị trường.</p></details>
+      <details name="ist-why" open><summary><h3>1. Dịch vụ chuyên nghiệp</h3></summary><p>Đội ngũ chuyên nghiệp từ khâu tư vấn thiết kế đến in ấn sản phẩm</p><p>Bạn gửi file có sẵn hoặc nhờ thiết kế miễn phí; In Siêu Tốc kiểm tra file, tư vấn chất liệu và quy cách phù hợp, báo giá theo loại ấn phẩm, chất liệu và số lượng, rồi in và giao tận nơi. Đơn gấp, số lượng ít vẫn nhận in.</p></details>
+      <details name="ist-why"><summary><h3>2. Chất lượng vượt trội</h3></summary><p>Công nghệ in ấn hiện đại mang đến sản phẩm in ấn tốt nhất cho khách hàng.</p><p>Xưởng trang bị máy in kỹ thuật số Konica, Fuji và máy Offset 4–6 màu công nghệ Nhật Bản, cùng dây chuyền gia công khép kín từ cắt bế, cán màng đến ép kim. Sản phẩm lỗi do xưởng (sai màu, sai kích thước, sai số lượng, hư khi giao) được in lại ưu tiên, hoặc hoàn 100% nếu không in lại được.</p></details>
+      <details name="ist-why"><summary><h3>3. Giao hàng miễn phí</h3></summary><p>Giao hàng miễn phí đối với các đơn hàng có giá trị từ 2.000.000đ (nội thành TP.HCM).</p><p>Khách ở Tân Phú được miễn phí giao từ đơn 300.000đ; đơn nhỏ hơn mức miễn phí tính phí theo khu vực. Bạn cũng có thể đến nhận hàng trực tiếp tại xưởng 381 Nguyễn Sơn, Phú Thạnh, Tân Phú.</p></details>
+      <details name="ist-why"><summary><h3>4. Chi phí cạnh tranh</h3></summary><p>Ấn phẩm chất lượng cao với mức giá rẻ cạnh tranh nhất thị trường.</p><p>Máy in và dây chuyền gia công đặt ngay tại xưởng giúp xử lý nhanh với chi phí tối ưu; giá tính đúng theo loại ấn phẩm, chất liệu và số lượng bạn cần, kèm thiết kế miễn phí. <a href="#bang-gia">Xem giá tham khảo từng ấn phẩm</a> ở mục Bảng giá in ấn – tính giá nhanh.</p></details>
       <button type="button" class="ist-btn" data-open-quote aria-haspopup="dialog" aria-controls="ist-quote-dlg">Nhận báo giá nhanh</button>
     </div>
   </div>
@@ -3952,7 +3955,7 @@ sales.insieutoc@gmail.com
 	</div>
 	
 <h2 id="h-section_87636544" class="ist-h-up" style="margin-bottom: 5px;"><span style="color: #079fe0;">Kiến thức in ấn</span></h2>
-<p style="text-align: center; max-width: 800px; margin: 0 auto 30px auto;">Blog In Ấn là nơi chia sẻ những kiến thức chuyên ngành bổ ích, từ bí quyết thiết kế đến kinh nghiệm lựa chọn chất liệu in ấn phù hợp. Chúng tôi cập nhật liên tục các xu hướng mới nhất để giúp bạn có thêm ý tưởng sáng tạo cho ấn phẩm của mình.</p>
+<p style="text-align: center; max-width: 800px; margin: 0 auto 30px auto;">Kiến thức in ấn là nơi chia sẻ những kiến thức chuyên ngành bổ ích, từ bí quyết thiết kế đến kinh nghiệm lựa chọn chất liệu in ấn phù hợp. Chúng tôi cập nhật liên tục các xu hướng mới nhất để giúp bạn có thêm ý tưởng sáng tạo cho ấn phẩm của mình.</p>
 	<div id="gap-1617802802" class="gap-element clearfix" style="display:block; height:auto;">
 		
 <style>
