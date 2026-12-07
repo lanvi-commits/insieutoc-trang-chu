@@ -56,13 +56,6 @@ Script `featured_fix.py` (chạy sau `services_fix.py`) giữ nguyên 6 tab củ
 
 Thứ tự dựng lại: `mirror.py` → `patch.py` → `semantic_fix.py` → `hero_fix.py` → `services_fix.py` → `featured_fix.py` (cuối `featured_fix.py` tự gọi `price_fix.py`).
 
-## Giá + thời gian in hiện ra ngoài (07/12/2026)
+## Thẻ Dịch vụ: nút Chi tiết | Báo giá (07/12/2026)
 
-Script `price_fix.py` (tự chạy cuối `featured_fix.py`, ngoài repo):
-
-- **18 thẻ Dịch vụ**: dưới tên thẻ luôn hiện 1 dòng giá · thời gian (vd "Từ 400đ/tem · 1–2 ngày") + hàng **2 nút "Chi tiết" (viền trắng, tới trang dịch vụ) | "Báo giá" (nền xanh, mở popup báo giá, điền sẵn "Báo giá [dịch vụ]: " vào ô Nội dung)** nằm dưới đoạn mô tả (rê chuột thì mô tả mở ra phía trên 2 nút); dòng "Xem dịch vụ" cũ bỏ. Bấm 2 nút không bị bước "chạm lần 1 mở mô tả" trên mobile. Desktop rê chuột không còn dòng "Xem dịch vụ" (tên thẻ + cả thẻ vẫn là link) để đủ chỗ mô tả đầy đủ.
-- **Bảng "Thời gian in và giá tham khảo từng ấn phẩm"** ngay dưới slider Dịch vụ: Ấn phẩm · Số lượng tối thiểu · Thời gian · Giá từ. Hiện 8 dòng (= 8 thẻ đầu), nút "Xem đủ 18 ấn phẩm" mở 10 dòng còn lại (dòng ẩn bằng `hidden`, vẫn nằm trong HTML). Mobile mỗi dòng thành 1 ô có nhãn.
-- **Nguồn số liệu:** chính trang dịch vụ trên insieutoc.vn, đọc 07/12/2026. "Giá từ" = câu "giá từ…" hoặc đơn giá thấp nhất trong bảng giá của trang. Số lượng = câu "nhận in từ… / mọi số lượng"; không có thì lấy số lượng nhỏ nhất trong bảng giá (phiếu bảo hành, giấy tiêu đề, bao thư, lịch). Nguồn từng dòng ghi trong `DATA` của script.
-- **Chưa có số (ghi "Liên hệ"):** In biểu mẫu (cả 3 cột), In Brochure (giá + số lượng; trang hiện link tạm là bài so sánh). Cần khách cấp.
-- **Cần khách xác nhận:** số liệu lấy từ site, chưa ai đối chiếu với bảng giá nội bộ; một số trang tự lệch (tem nhãn ghi cả "lấy liền 24h" lẫn "2–3 ngày"; lịch: bảng 8–9 ngày, đoạn văn 5–8 ngày).
-
+Script `price_fix.py` (tự chạy cuối `featured_fix.py`, ngoài repo): mỗi thẻ Dịch vụ có 2 nút dưới mô tả, "Chi tiết" (mở trang dịch vụ) và "Báo giá" (mở popup báo giá, điền sẵn "Báo giá [dịch vụ]: " vào ô Nội dung). Dòng giá · thời gian trên thẻ và bảng "Thời gian in và giá tham khảo" đã làm rồi **bỏ** cùng ngày (user chuyển sang công cụ tính giá nhanh). Số liệu giá/thời gian lấy từ 18 trang dịch vụ vẫn để trong `DATA` của script.
