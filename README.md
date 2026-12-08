@@ -90,3 +90,4 @@ Script `calc_fix.py` (tự chạy cuối `featured_fix.py`, ngoài repo) đặt 
 - **Lỗi trên site cần báo khách** (danh sách `issues` trong `calc_data.json`): bảng túi giấy cỡ trung ghi sai cột Thành tiền ở 3 dòng (300 / 500 / 1.000 túi); bảng catalogue A5 ghi "đ/cuốn" nhưng số là tổng tiền cả lô.
 - Giá chưa đối chiếu bảng giá nội bộ của xưởng — cần khách xác nhận trước khi đưa lên site thật.
 
+- 08/12/2026: ảnh nền chìm hero bỏ `loading="lazy"`: bọc `<picture>` — màn <1200px nhận GIF 1×1 data URI (không tải ảnh), desktop tải ngay với `fetchpriority="low"` (ảnh chính hero vẫn ưu tiên). Lý do: đo 08/12 bản In Catalogue, ảnh nền chìm là phần tử LCP desktop, lazy làm LCP chậm ~0,5 s. Script `lcp_bgart_fix.py` (chạy cuối chuỗi, thẳng trên HEAD được). Trang chủ: ảnh nền không phải phần tử LCP nên LCP không đổi; mobile vẫn không tải.
