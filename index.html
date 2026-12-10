@@ -2825,6 +2825,11 @@ section#mau-thiet-ke{display:block; padding:6px 0 30px}  /* #mtk-gap (user 10/12
    khối cao hơn 1 màn hình laptop là chấp nhận; nút Báo giá chung hàng mũi tên */
 @media (min-width:1024px){
   #mau-thiet-ke .ist-mtk-grid .ist-mtk-cd{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden}  /* tiền tố .ist-mtk-grid: khối này đứng trước rule gốc */
+  /* CHANGE #mtk-lower (user 10/12 "cho nhỏ lại tí đi, chiều cao ấy"): khung ảnh 4:3 → 3:2 (mất ~11% đáy ảnh, góc logo trên-trái giữ), chữ gọn hơn → thẻ 426 → ~380px */
+  #mau-thiet-ke .ist-mtk-grid .ist-mtk-open{aspect-ratio:3/2}
+  #mau-thiet-ke .ist-mtk-grid .ist-mtk-item figcaption{gap:2px; padding:10px 14px 12px}
+  #mau-thiet-ke .ist-mtk-grid .ist-mtk-ct{font-size:15px}
+  #mau-thiet-ke .ist-mtk-grid .ist-mtk-cd{font-size:13.5px; line-height:1.5}
   #mau-thiet-ke .ist-mtk-foot{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:16px}
   #mau-thiet-ke .ist-mtk-foot .ist-svc-nav, #mau-thiet-ke .ist-mtk-foot .ist-mtk-acts{margin:0}
   #mau-thiet-ke .ist-mtk-slider.is-one .ist-mtk-foot{justify-content:flex-end}
