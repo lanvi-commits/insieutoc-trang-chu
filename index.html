@@ -2872,14 +2872,17 @@ section#mau-thiet-ke{display:block; padding:6px 0 30px}  /* #mtk-gap (user 10/12
   #mau-thiet-ke .ist-mtk-tab{font-size:14px}
   #mau-thiet-ke h3.ist-mtk-h{font-size:18px}
   #mau-thiet-ke .ist-mtk-pd{font-size:14px}
-  /* CHANGE #mtk-m-fit (user 10/12 "trên mobile nằm trên 1 màn hình" → "1 hàng là 1 thẻ" → "1 dòng 1 thẻ, nhưng 2 dòng"):
+  /* CHANGE #mtk-m-fit (user 10/12 "trên mobile nằm trên 1 màn hình" → "1 hàng là 1 thẻ" → "1 dòng 1 thẻ, nhưng 2 dòng" → "trong cùng 1 màn hình như in catalogue"):
      1 cột x 2 hàng (2 thẻ/trang, ảnh 4:3 nguyên vẹn, chữ dưới ảnh); dãy chấm (tới 15 trang) → bộ đếm trang "1 / 7" */
   #mau-thiet-ke .ist-mtk-grid{grid-auto-columns:100%; gap:12px}
   #mau-thiet-ke ul.ist-mtk-grid > li.ist-mtk-item{grid-column:var(--c1); grid-row:var(--r1)}
-  #mau-thiet-ke .ist-mtk-grid .ist-mtk-item figcaption{gap:3px; padding:12px 14px 14px}
-  #mau-thiet-ke .ist-mtk-grid .ist-mtk-cd{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden}
-  #mau-thiet-ke .ist-mtk-grid .ist-mtk-ct{font-size:16px; line-height:1.35}
-  #mau-thiet-ke .ist-mtk-grid .ist-mtk-cd{font-size:13.5px; line-height:1.5}
+  /* "ở mobile hiển thị trong cùng 1 màn hình như in catalogue": ảnh khung ngang neo góc trên-trái (giữ logo), cao theo màn hình:
+     (100svh − header 70 − thanh liên hệ đáy 45 − hàng loại/tiêu đề/mô tả/nút ~270 − 2 chú thích ~120 − khe) / 2; tên + mô tả mỗi thứ 1 dòng */
+  #mau-thiet-ke .ist-mtk-grid .ist-mtk-open{aspect-ratio:auto; height:clamp(120px, calc((100vh - 530px) / 2), 230px); height:clamp(120px, calc((100svh - 530px) / 2), 230px)}
+  #mau-thiet-ke .ist-mtk-grid .ist-mtk-item figcaption{gap:2px; padding:9px 12px 10px}
+  #mau-thiet-ke .ist-mtk-grid .ist-mtk-ct, #mau-thiet-ke .ist-mtk-grid .ist-mtk-cd{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; overflow:hidden}
+  #mau-thiet-ke .ist-mtk-grid .ist-mtk-ct{font-size:15px; line-height:1.35}
+  #mau-thiet-ke .ist-mtk-grid .ist-mtk-cd{font-size:13px; line-height:1.45}
   #mau-thiet-ke .ist-svc-dots{display:none}
   #mau-thiet-ke .ist-mtk-cnt{display:block; min-width:64px; font-size:14px; font-weight:600; text-align:center; color:var(--brand-muted)}
   #mau-thiet-ke .ist-mtk-item figure{border-radius:12px}
