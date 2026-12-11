@@ -2743,7 +2743,8 @@ address.ist-ct-list{gap:8px; margin:0 0 16px; padding-top:16px; border-top:1px s
 #section_2012878433 #col-1875495416 .ist-ct-acts .ist-ct-ghost{border-color:var(--c-on); color:var(--c-on)!important}
 #section_2012878433 #col-1875495416 .ist-ct-acts .ist-ct-ghost svg{stroke:var(--c-on)}
 #section_2012878433 #col-1875495416 .ist-ct-acts .ist-ct-ghost:hover{background:rgba(255,255,255,.14)}
-#section_2012878433 #col-1875495416 a:focus-visible{outline-color:var(--c-on)}
+#section_2012878433 #col-1875495416 a:focus-visible, #section_2012878433 #col-1875495416 .ist-ct-ghost:focus-visible{outline-color:var(--c-on)}
+#section_2012878433 #col-1875495416 button.ist-ct-ghost{cursor:pointer}  /* #ct-maps-onclick */
 #section_2012878433 #col-1980111223 > .col-inner{box-shadow:0 10px 30px rgba(0,46,90,.2)}
 /* CHANGE #ct-zalo: 2 nút xếp dọc, Zalo trên; nền trắng chữ #0068FF (4,75:1); logo như nút Zalo bảng giá (ô 32px, lùi 3px, viền trắng) */
 #section_2012878433 #col-1875495416 .ist-ct-acts{flex-direction:column}
@@ -4515,7 +4516,8 @@ sales.insieutoc@gmail.com
   <!-- CHANGE #contact-no-call: bỏ nút gọi (user 07/12) -->
   <!-- CHANGE #ct-zalo (user 11/12): nút Zalo trên nút Chỉ đường — nền trắng chữ xanh Zalo (nút xanh đặc sẽ chìm trên nền bảng xanh); onclick như mọi nút Zalo trang chủ -->
   <button type="button" class="ist-btn ist-ct-zalo" onclick="window.istZalo?istZalo(this):window.open('https://zalo.me/0903796829','_blank','noopener')"><span class="ist-ct-zic"><img src="wp-content/uploads/2024/12/zalo-1.png" alt="" width="32" height="32" loading="lazy"></span>Chat Zalo nhận báo giá<span class="ist-sr"> (mở tab mới)</span></button>
-  <a class="ist-btn ist-btn-ghost ist-ct-ghost" href="https://maps.app.goo.gl/TiiY1ZoHibLPGK7Q7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Chỉ đường đến cửa hàng</a>
+  <!-- CHANGE #ct-maps-onclick (user 11/12): nút Chỉ đường dùng <button onclick> thay <a href> như các nút Zalo -->
+  <button type="button" class="ist-btn ist-btn-ghost ist-ct-ghost" onclick="window.open('https://maps.app.goo.gl/TiiY1ZoHibLPGK7Q7','_blank','noopener')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Chỉ đường đến cửa hàng<span class="ist-sr"> (mở tab mới)</span></button>
 </div>
 		</div>
 				
