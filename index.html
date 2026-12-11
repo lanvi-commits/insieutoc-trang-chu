@@ -2381,6 +2381,7 @@ function istZalo(btn){
   function zalo(){ window.open('https://zalo.me/0903796829','_blank','noopener'); }
   if(!rows.length){ if(note) note.remove(); zalo(); return; }
   var ty=f&&f.querySelector('select.ist-ct-type');  // khối Liên hệ: "Bạn cần" khác báo giá
+  rows.push('- Trang: '+location.origin+location.pathname);  // CHANGE #zalo-url (user 11/12): URL trang đang xem (bỏ ?query/#hash), tự đúng trên mọi trang
   var msg='Chào In Siêu Tốc, '+(ty&&ty.selectedIndex>0?'tôi cần hỗ trợ':'tôi cần báo giá')+':\n'+rows.join('\n');
   function show(ok){
     if(!note){ note=document.createElement('p'); note.className='ist-zalo-note'; note.setAttribute('role','status'); box.appendChild(note); }
