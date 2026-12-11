@@ -2638,6 +2638,11 @@ address.ist-ct-list{display:grid; gap:12px; margin:0 0 22px; font-style:normal} 
 #section_2012878433 .wpcf7-form-control-wrap{display:block; margin-top:6px}
 #section_2012878433 .wpcf7-form input.wpcf7-text, #section_2012878433 .wpcf7-form textarea{width:100%; height:46px; margin:0; padding:10px 14px; border:1px solid var(--c-line); border-radius:12px; background:#F8FAFD; box-shadow:none; font-size:15px; color:var(--c-ink); transition:border-color .2s, box-shadow .2s, background .2s}
 #section_2012878433 .wpcf7-form textarea{height:96px; min-height:96px; resize:vertical; line-height:1.5}
+/* #ct-form-lienhe: ô chọn "Bạn cần" dùng đúng kiểu ô nhập (không thêm màu mới) */
+#section_2012878433 .wpcf7-form select.ist-ct-type{width:100%; height:46px; margin:0; padding:10px 40px 10px 14px; border:1px solid var(--c-line); border-radius:12px; background:#F8FAFD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6470' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px; box-shadow:none; font-size:15px; color:var(--c-ink); appearance:none; -webkit-appearance:none; cursor:pointer; transition:border-color .2s, box-shadow .2s, background-color .2s}
+#section_2012878433 .wpcf7-form select.ist-ct-type:focus{border-color:var(--c-primary); background-color:#fff; box-shadow:0 0 0 3px rgba(22,115,221,.15); outline:0}
+#section_2012878433 .wpcf7-form > p[data-ist-q][hidden]{display:none}
+#section_2012878433 .wpcf7-form.ist-ct-other > p.ist-ct-email{grid-column:1 / -1}
 #section_2012878433 .wpcf7-form input.wpcf7-text:focus, #section_2012878433 .wpcf7-form textarea:focus{border-color:var(--c-primary); background:#fff; box-shadow:0 0 0 3px rgba(22,115,221,.15); outline:0}
 #section_2012878433 .wpcf7-submit{width:100%; min-height:50px; margin:4px 0 0; border:0; border-radius:12px; background:linear-gradient(90deg,#E53935,#C4161C)!important; color:#fff; font:700 16px/1.2 Montserrat,sans-serif; text-transform:none; letter-spacing:0; box-shadow:0 8px 20px rgba(196,22,28,.25); cursor:pointer}  /* nút gửi màu đỏ (user 07/12) */
 #section_2012878433 .wpcf7-submit:hover{filter:brightness(1.06)}
@@ -2697,6 +2702,7 @@ address.ist-ct-list{gap:8px; margin:0 0 16px; padding-top:16px; border-top:1px s
 #section_2012878433 .wpcf7-form label, .ist-ct-flabel{font-size:13px}
 #section_2012878433 .wpcf7-form-control-wrap{margin-top:4px}
 #section_2012878433 .wpcf7-form input.wpcf7-text{height:40px; padding:8px 12px; font-size:14px; border-radius:10px}
+#section_2012878433 .wpcf7-form select.ist-ct-type{height:40px; padding:8px 36px 8px 12px; font-size:14px; border-radius:10px; background-position:right 12px center}
 #section_2012878433 .wpcf7-form textarea{height:64px; min-height:64px; padding:8px 12px; font-size:14px; border-radius:10px}
 .ist-ct-file{gap:6px 10px}
 .ist-ct-fbtn{min-height:36px; padding:0 14px; font-size:14px}
@@ -2745,6 +2751,17 @@ address.ist-ct-list{gap:8px; margin:0 0 16px; padding-top:16px; border-top:1px s
 <script>
 document.addEventListener('focusin',function(e){var t=e.target; if(!t.matches || !t.matches('[data-ist-date]') || t.type==='date') return; t.type='date'; try{ t.showPicker(); }catch(_){} });
 document.addEventListener('focusout',function(e){var t=e.target; if(t.matches && t.matches('[data-ist-date]') && !t.value) t.type='text'; });
+// CHANGE #ct-form-lienhe: "Bạn cần" khác báo giá → ẩn ô báo giá, đổi nhãn ghi chú + chữ nút gửi
+function istCtType(t){
+  var f=t.form, q=t.selectedIndex<=0, n=f.querySelector('.ist-ct-notel'), ta=f.querySelector('textarea[name=your-note]'), b=f.querySelector('.wpcf7-submit');
+  [].forEach.call(f.querySelectorAll('p[data-ist-q]'), function(p){ p.hidden=!q; });
+  f.classList.toggle('ist-ct-other', !q);
+  n.textContent = q ? 'Ghi chú thêm' : 'Nội dung cần hỗ trợ';
+  ta.placeholder = q ? 'Nhập yêu cầu khác nếu có (kích thước, chất liệu, gia công…)' : 'Mô tả ngắn yêu cầu của bạn';
+  b.value = q ? 'Gửi yêu cầu báo giá ngay' : 'Gửi yêu cầu ngay'; }
+document.addEventListener('change',function(e){var t=e.target; if(t.matches && t.matches('#section_2012878433 select.ist-ct-type')) istCtType(t); });
+// CF7 nạp trễ (WP Rocket delay_js) reset form ở lần tương tác đầu → giao diện phải theo lại giá trị sau reset
+document.addEventListener('reset',function(e){var t=e.target.querySelector && e.target.querySelector('select.ist-ct-type'); if(t) setTimeout(function(){ istCtType(t); },0); },true);
 document.addEventListener('change',function(e){var t=e.target; if(!t.matches || !t.matches('#section_2012878433 .ist-ct-file input[type=file]')) return;
   var h=document.getElementById('ist-ct-fh'); if(!h.dataset.hint) h.dataset.hint=h.textContent;
   var f=t.files&&t.files[0]; if(!f){ h.textContent=h.dataset.hint; return; }
@@ -2994,7 +3011,8 @@ function istZalo(btn){
   var box=btn.parentNode, note=box.querySelector('.ist-zalo-note');
   function zalo(){ window.open('https://zalo.me/0903796829','_blank','noopener'); }
   if(!rows.length){ if(note) note.remove(); zalo(); return; }
-  var msg='Chào In Siêu Tốc, tôi cần báo giá:\n'+rows.join('\n');
+  var ty=f&&f.querySelector('select.ist-ct-type');  // khối Liên hệ: "Bạn cần" khác báo giá
+  var msg='Chào In Siêu Tốc, '+(ty&&ty.selectedIndex>0?'tôi cần hỗ trợ':'tôi cần báo giá')+':\n'+rows.join('\n');
   function show(ok){
     if(!note){ note=document.createElement('p'); note.className='ist-zalo-note'; note.setAttribute('role','status'); box.appendChild(note); }
     if(ok){ note.innerHTML='<b>Đã sao chép thông tin bạn nhập.</b> Trong khung chat Zalo, bấm <b>Dán</b> (Ctrl+V, hoặc nhấn giữ → Dán) rồi gửi.'; return; }
@@ -4527,12 +4545,14 @@ sales.insieutoc@gmail.com
 <input type="hidden" name="_wpcf7_container_post" value="21687" />
 <input type="hidden" name="_wpcf7_posted_data_hash" value="" />
 </div>
+<p class="ist-f1"><label>Bạn cần<br /><span class="wpcf7-form-control-wrap" data-name="your-type"><select class="wpcf7-form-control wpcf7-select ist-ct-type" name="your-type" aria-invalid="false"><option value="Báo giá in ấn">Báo giá in ấn</option><option value="Hỗ trợ đơn hàng đã đặt">Hỗ trợ đơn hàng đã đặt</option><option value="Hợp tác">Hợp tác</option><option value="Khác">Khác</option></select></span></label></p>
 <p class="ist-f2"><label>Họ và tên <span class="ist-req" aria-hidden="true">*</span><br /><span class="wpcf7-form-control-wrap" data-name="your-name"><input class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" type="text" name="your-name" placeholder="Nhập họ và tên" aria-required="true" required autocomplete="name" aria-invalid="false" value="" /></span></label></p>
 <p class="ist-f2"><label>Số điện thoại <span class="ist-req" aria-hidden="true">*</span><br /><span class="wpcf7-form-control-wrap" data-name="your-phone"><input class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" type="tel" name="your-phone" placeholder="Nhập số điện thoại" aria-required="true" required autocomplete="tel" inputmode="tel" aria-invalid="false" value="" /></span></label></p>
-<p class="ist-f1"><label>Sản phẩm cần in<br /><span class="wpcf7-form-control-wrap" data-name="your-product"><input class="wpcf7-form-control wpcf7-text" type="text" name="your-product" placeholder="Nhập sản phẩm" aria-invalid="false" value="" /></span></label></p>
-<p class="ist-f2"><label>Số lượng dự kiến<br /><span class="wpcf7-form-control-wrap" data-name="your-qty"><input class="wpcf7-form-control wpcf7-text" type="text" name="your-qty" placeholder="Nhập số lượng" inputmode="numeric" aria-invalid="false" value="" /></span></label></p>
-<p class="ist-f2"><label>Thời gian cần hàng<br /><span class="wpcf7-form-control-wrap" data-name="your-date"><input class="wpcf7-form-control wpcf7-text" type="text" name="your-date" placeholder="Chọn thời gian" data-ist-date aria-invalid="false" value="" /></span></label></p>
-<p class="ist-f1"><label>Ghi chú thêm<br /><span class="wpcf7-form-control-wrap" data-name="your-note"><textarea class="wpcf7-form-control wpcf7-textarea" name="your-note" rows="3" placeholder="Nhập yêu cầu khác nếu có (kích thước, chất liệu, gia công…)" aria-invalid="false"></textarea></span></label></p>
+<p class="ist-f2 ist-ct-email"><label>Email<br /><span class="wpcf7-form-control-wrap" data-name="your-email"><input class="wpcf7-form-control wpcf7-text" type="email" name="your-email" placeholder="Nhập email (không bắt buộc)" autocomplete="email" aria-invalid="false" value="" /></span></label></p>
+<p data-ist-q class="ist-f2"><label>Sản phẩm cần in<br /><span class="wpcf7-form-control-wrap" data-name="your-product"><input class="wpcf7-form-control wpcf7-text" type="text" name="your-product" placeholder="Nhập sản phẩm" aria-invalid="false" value="" /></span></label></p>
+<p data-ist-q class="ist-f2"><label>Số lượng dự kiến<br /><span class="wpcf7-form-control-wrap" data-name="your-qty"><input class="wpcf7-form-control wpcf7-text" type="text" name="your-qty" placeholder="Nhập số lượng" inputmode="numeric" aria-invalid="false" value="" /></span></label></p>
+<p data-ist-q class="ist-f2"><label>Thời gian cần hàng<br /><span class="wpcf7-form-control-wrap" data-name="your-date"><input class="wpcf7-form-control wpcf7-text" type="text" name="your-date" placeholder="Chọn thời gian" data-ist-date aria-invalid="false" value="" /></span></label></p>
+<p class="ist-f1"><label><span class="ist-ct-notel">Ghi chú thêm</span><br /><span class="wpcf7-form-control-wrap" data-name="your-note"><textarea class="wpcf7-form-control wpcf7-textarea" name="your-note" rows="3" placeholder="Nhập yêu cầu khác nếu có (kích thước, chất liệu, gia công…)" aria-invalid="false"></textarea></span></label></p>
 <p class="ist-ct-file"><span class="ist-ct-flabel" id="ist-ct-fl">Tải lên file thiết kế</span><span class="wpcf7-form-control-wrap" data-name="your-file"><label class="ist-ct-fbtn"><input class="wpcf7-form-control wpcf7-file" type="file" name="your-file" accept=".ai,.pdf,.psd,.cdr,.eps,.svg,.png,.jpg,.jpeg" aria-labelledby="ist-ct-fl" aria-describedby="ist-ct-fh" aria-invalid="false" />Chọn file</label></span><span class="ist-ct-fhint" id="ist-ct-fh">Định dạng hỗ trợ: .ai, .pdf, .psd, .cdr,… (dưới 25MB)</span></p>
 <datalist id="ist-ct-svc"><option value="In decal"></option><option value="In tem nhãn"></option><option value="In catalogue"></option><option value="In túi giấy"></option><option value="In tờ rơi"></option><option value="In hộp giấy"></option><option value="In name card"></option><option value="In brochure"></option><option value="In phiếu bảo hành"></option><option value="In bìa hồ sơ"></option><option value="In gift/voucher"></option><option value="In giấy tiêu đề"></option><option value="In biểu mẫu"></option><option value="In menu"></option><option value="In bao thư"></option><option value="In vé giữ xe"></option><option value="In poster"></option><option value="In lịch"></option></datalist>
 <p class="ist-ct-submit"><input class="wpcf7-form-control wpcf7-submit has-spinner" type="submit" value="Gửi yêu cầu báo giá ngay" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="_wpcf7_ak_"><label>&#916;<textarea name="_wpcf7_ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="_wpcf7_ak_js" value="232"/><script type="text/rocketlazyloadscript">document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );</script></p><div class="wpcf7-response-output" aria-hidden="true"></div>
