@@ -2934,6 +2934,12 @@ section#mau-thiet-ke{display:block; padding:6px 0 30px}  /* #mtk-gap (user 10/12
 .ist-dlg .ist-actions-q .ist-btn{grid-column:2; grid-row:1}
 /* #zalo-onclick: nút Zalo hero giờ là <button> → dính rule nút đỏ ".ist-trust .ist-cta button.ist-btn" (review2_fix #quote-red, !important); giữ nền trắng viền xanh như <a> cũ */
 .ist-trust .ist-cta button.ist-btn.ist-btn-ghost, .ist-trust .ist-cta button.ist-btn.ist-btn-ghost:hover{background:var(--brand-surface)!important; box-shadow:none; filter:none}
+/* #hero-zalo-solid: #0068FF (xanh Zalo chính hãng) chữ trắng 4,75:1 đạt AA — #007FF7 của --brand-zalo chỉ 3,9:1 với chữ 16px */
+.ist-trust .ist-cta button.ist-btn.ist-zalo-solid{--zalo-solid:#0068FF; background:var(--zalo-solid)!important; border:0; color:var(--brand-surface)!important; gap:10px; box-shadow:0 8px 20px rgba(0,104,255,.22)}
+.ist-trust .ist-cta button.ist-btn.ist-zalo-solid:hover{background:#0057D6!important; box-shadow:0 8px 20px rgba(0,104,255,.3)}
+.ist-trust .ist-cta button.ist-btn.ist-zalo-solid:focus-visible{outline:2px solid #0057D6; outline-offset:2px}
+.ist-zalo-solid .ist-zalo-ic{flex:none; display:inline-flex; width:30px; height:30px; border-radius:8px; overflow:hidden; background:var(--brand-zalo); box-shadow:0 0 0 2px var(--brand-surface)}
+.ist-zalo-solid .ist-zalo-ic img{width:30px; height:30px; display:block}
 @media (max-width:767px){
   .ist-dlg .ist-actions-q{grid-template-columns:minmax(0,1fr)}
   .ist-dlg .ist-actions-q .ist-btn{grid-column:1; grid-row:1}
@@ -3287,7 +3293,7 @@ sales.insieutoc@gmail.com
       <!-- CHANGE #quote-popup: form báo giá thành popup, mở bằng nút này; nút Zalo thành nút phụ (user 07/12 "cho gọn trang") -->
       <div class="ist-cta">
         <button type="button" class="ist-btn" data-open-quote aria-haspopup="dialog" aria-controls="ist-quote-dlg">Nhận báo giá nhanh</button>
-        <button type="button" class="ist-btn ist-btn-ghost" onclick="window.open('https://zalo.me/0903796829','_blank','noopener')">Chat Zalo nhận báo giá<span class="ist-sr"> (mở tab mới)</span></button>
+        <button type="button" class="ist-btn ist-btn-ghost ist-zalo-solid" onclick="window.open('https://zalo.me/0903796829','_blank','noopener')"><span class="ist-zalo-ic"><img src="wp-content/uploads/2024/12/zalo-1.png" alt="" width="30" height="30"></span>Chat Zalo nhận báo giá<span class="ist-sr"> (mở tab mới)</span></button>
       </div>
     </div>
   </div>
