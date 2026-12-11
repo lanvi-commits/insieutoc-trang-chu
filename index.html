@@ -1937,6 +1937,11 @@ section#mau-thiet-ke{display:block; padding:6px 0 30px}
   #mau-thiet-ke .ist-mtk-foot{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:16px}
   #mau-thiet-ke .ist-mtk-foot .ist-svc-nav, #mau-thiet-ke .ist-mtk-foot .ist-mtk-acts{margin:0}
   #mau-thiet-ke .ist-mtk-slider.is-one .ist-mtk-foot{justify-content:flex-end}
+  #mau-thiet-ke .ist-mtk-tabs{grid-template-columns:minmax(0,1fr); gap:22px}
+  #mau-thiet-ke .ist-mtk-nav-l{position:static; flex-direction:row; justify-self:center; gap:6px; max-width:100%; padding:6px; border-radius:999px; overflow-x:auto; scrollbar-width:none}
+  #mau-thiet-ke .ist-mtk-nav-l::-webkit-scrollbar{display:none}
+  #mau-thiet-ke .ist-mtk-g{display:none}
+  #mau-thiet-ke .ist-mtk-tab{flex:none; width:auto; min-height:44px; padding:8px 20px; border-radius:999px; font-size:15.5px; white-space:nowrap}
 }
 #mau-thiet-ke .ist-mtk-open img{display:block; width:100%; height:100%; object-fit:cover; object-position:left top; opacity:1!important; transition:transform .35s ease-out}  
 #mau-thiet-ke .ist-mtk-zoom{position:absolute; top:10px; right:10px; z-index:2; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.92); color:var(--brand-primary-dark); box-shadow:0 4px 14px rgba(6,22,46,.22); transition:background-color .2s ease-out, color .2s ease-out}  
@@ -1963,7 +1968,7 @@ section#mau-thiet-ke{display:block; padding:6px 0 30px}
   #mau-thiet-ke .ist-mtk-nav-l{position:static; flex-direction:row; gap:6px; padding:6px; border-radius:999px; overflow-x:auto; scrollbar-width:none}
   #mau-thiet-ke .ist-mtk-nav-l::-webkit-scrollbar{display:none}
   #mau-thiet-ke .ist-mtk-g{display:none}
-  #mau-thiet-ke .ist-mtk-tab{flex:none; width:auto; min-height:44px; padding:8px 16px 8px 10px; border-radius:999px; font-size:15px; white-space:nowrap}
+  #mau-thiet-ke .ist-mtk-tab{flex:none; width:auto; min-height:44px; padding:8px 16px; border-radius:999px; font-size:15px; white-space:nowrap}
   #mau-thiet-ke .ist-mtk-num{width:24px; height:24px; font-size:12px}
 }
 @media (max-width:767px){
@@ -2959,18 +2964,18 @@ sales.insieutoc@gmail.com
 </div></div>
 <div class="col small-12 large-12"><div class="col-inner">
 <div class="ist-mtk-tabs">
-<div class="ist-mtk-nav-l" role="tablist" aria-orientation="vertical" aria-label="Mẫu thiết kế theo loại ấn phẩm"><span class="ist-mtk-g" aria-hidden="true">Theo loại ấn phẩm</span>
-<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-decal" aria-controls="tab_mau-in-decal" aria-selected="true" tabindex="0"><span class="ist-mtk-num" aria-hidden="true">1</span>In decal</button>
-<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-tem-nhan" aria-controls="tab_mau-in-tem-nhan" aria-selected="false" tabindex="-1"><span class="ist-mtk-num" aria-hidden="true">2</span>In tem nhãn</button>
-<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-catalogue" aria-controls="tab_mau-in-catalogue" aria-selected="false" tabindex="-1"><span class="ist-mtk-num" aria-hidden="true">3</span>In catalogue</button>
-<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-tui-giay" aria-controls="tab_mau-in-tui-giay" aria-selected="false" tabindex="-1"><span class="ist-mtk-num" aria-hidden="true">4</span>In túi giấy</button>
-<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-to-roi" aria-controls="tab_mau-in-to-roi" aria-selected="false" tabindex="-1"><span class="ist-mtk-num" aria-hidden="true">5</span>In tờ rơi</button>
-<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-hop-giay" aria-controls="tab_mau-in-hop-giay" aria-selected="false" tabindex="-1"><span class="ist-mtk-num" aria-hidden="true">6</span>In hộp giấy</button>
-<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-name-card" aria-controls="tab_mau-in-name-card" aria-selected="false" tabindex="-1"><span class="ist-mtk-num" aria-hidden="true">7</span>In name card</button>
+<div class="ist-mtk-nav-l" role="tablist" aria-orientation="horizontal" aria-label="Mẫu thiết kế theo loại ấn phẩm"><span class="ist-mtk-g" aria-hidden="true">Theo loại ấn phẩm</span>
+<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-decal" aria-controls="tab_mau-in-decal" aria-selected="true" tabindex="0">In decal</button>
+<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-tem-nhan" aria-controls="tab_mau-in-tem-nhan" aria-selected="false" tabindex="-1">In tem nhãn</button>
+<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-catalogue" aria-controls="tab_mau-in-catalogue" aria-selected="false" tabindex="-1">In catalogue</button>
+<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-tui-giay" aria-controls="tab_mau-in-tui-giay" aria-selected="false" tabindex="-1">In túi giấy</button>
+<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-to-roi" aria-controls="tab_mau-in-to-roi" aria-selected="false" tabindex="-1">In tờ rơi</button>
+<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-hop-giay" aria-controls="tab_mau-in-hop-giay" aria-selected="false" tabindex="-1">In hộp giấy</button>
+<button type="button" class="ist-mtk-tab" role="tab" id="tab-mau-in-name-card" aria-controls="tab_mau-in-name-card" aria-selected="false" tabindex="-1">In name card</button>
 </div>
 <div class="ist-mtk-panels">
 <div id="tab_mau-in-decal" class="ist-mtk-panel" role="tabpanel" aria-labelledby="h-mau-in-decal">
-<div class="ist-mtk-ph"><span class="ist-mtk-num" aria-hidden="true">1</span><h3 id="h-mau-in-decal" class="ist-mtk-h">Mẫu in decal</h3></div>
+<div class="ist-mtk-ph"><h3 id="h-mau-in-decal" class="ist-mtk-h">Mẫu in decal</h3></div>
 <p class="ist-mtk-pd">Tem decal dán ly, chai, hộp và bao bì: decal giấy, decal trong, xi bạc, 7 màu, bế theo hình logo.</p>
 <div class="ist-mtk-slider">
 <ul class="ist-mtk-grid" id="grid_mau-in-decal" tabindex="0" aria-label="14 mẫu decal, cuộn ngang để xem thêm">
@@ -2994,7 +2999,7 @@ sales.insieutoc@gmail.com
 </div>
 </div>
 <div id="tab_mau-in-tem-nhan" class="ist-mtk-panel" role="tabpanel" aria-labelledby="h-mau-in-tem-nhan" hidden>
-<div class="ist-mtk-ph"><span class="ist-mtk-num" aria-hidden="true">2</span><h3 id="h-mau-in-tem-nhan" class="ist-mtk-h">Mẫu in tem nhãn</h3></div>
+<div class="ist-mtk-ph"><h3 id="h-mau-in-tem-nhan" class="ist-mtk-h">Mẫu in tem nhãn</h3></div>
 <p class="ist-mtk-pd">Tem nhãn cho thực phẩm, mỹ phẩm, đồ uống và thời trang: nhãn chai, nhãn hũ, tem mã vạch, tem bảo hành.</p>
 <div class="ist-mtk-slider">
 <ul class="ist-mtk-grid" id="grid_mau-in-tem-nhan" tabindex="0" aria-label="22 mẫu tem nhãn, cuộn ngang để xem thêm">
@@ -3026,7 +3031,7 @@ sales.insieutoc@gmail.com
 </div>
 </div>
 <div id="tab_mau-in-catalogue" class="ist-mtk-panel" role="tabpanel" aria-labelledby="h-mau-in-catalogue" hidden>
-<div class="ist-mtk-ph"><span class="ist-mtk-num" aria-hidden="true">3</span><h3 id="h-mau-in-catalogue" class="ist-mtk-h">Mẫu in catalogue</h3></div>
+<div class="ist-mtk-ph"><h3 id="h-mau-in-catalogue" class="ist-mtk-h">Mẫu in catalogue</h3></div>
 <p class="ist-mtk-pd">Catalogue giới thiệu sản phẩm với bìa và trang ruột dàn sẵn, ảnh lớn đi cùng thông tin sản phẩm.</p>
 <div class="ist-mtk-slider">
 <ul class="ist-mtk-grid" id="grid_mau-in-catalogue" tabindex="0" aria-label="8 mẫu catalogue, cuộn ngang để xem thêm">
@@ -3044,7 +3049,7 @@ sales.insieutoc@gmail.com
 </div>
 </div>
 <div id="tab_mau-in-tui-giay" class="ist-mtk-panel" role="tabpanel" aria-labelledby="h-mau-in-tui-giay" hidden>
-<div class="ist-mtk-ph"><span class="ist-mtk-num" aria-hidden="true">4</span><h3 id="h-mau-in-tui-giay" class="ist-mtk-h">Mẫu in túi giấy</h3></div>
+<div class="ist-mtk-ph"><h3 id="h-mau-in-tui-giay" class="ist-mtk-h">Mẫu in túi giấy</h3></div>
 <p class="ist-mtk-pd">Túi giấy kraft, trắng, đen cho shop, quà tặng, đồ ăn: quai dây dù, quai ruy băng, quai giấy xoắn.</p>
 <div class="ist-mtk-slider">
 <ul class="ist-mtk-grid" id="grid_mau-in-tui-giay" tabindex="0" aria-label="30 mẫu túi giấy, cuộn ngang để xem thêm">
@@ -3084,7 +3089,7 @@ sales.insieutoc@gmail.com
 </div>
 </div>
 <div id="tab_mau-in-to-roi" class="ist-mtk-panel" role="tabpanel" aria-labelledby="h-mau-in-to-roi" hidden>
-<div class="ist-mtk-ph"><span class="ist-mtk-num" aria-hidden="true">5</span><h3 id="h-mau-in-to-roi" class="ist-mtk-h">Mẫu in tờ rơi</h3></div>
+<div class="ist-mtk-ph"><h3 id="h-mau-in-to-roi" class="ist-mtk-h">Mẫu in tờ rơi</h3></div>
 <p class="ist-mtk-pd">Tờ rơi quảng cáo theo ngành: nội thất, nha khoa, spa, bất động sản, siêu thị, tiệm bánh, tuyển dụng, du lịch.</p>
 <div class="ist-mtk-slider">
 <ul class="ist-mtk-grid" id="grid_mau-in-to-roi" tabindex="0" aria-label="10 mẫu tờ rơi, cuộn ngang để xem thêm">
@@ -3104,7 +3109,7 @@ sales.insieutoc@gmail.com
 </div>
 </div>
 <div id="tab_mau-in-hop-giay" class="ist-mtk-panel" role="tabpanel" aria-labelledby="h-mau-in-hop-giay" hidden>
-<div class="ist-mtk-ph"><span class="ist-mtk-num" aria-hidden="true">6</span><h3 id="h-mau-in-hop-giay" class="ist-mtk-h">Mẫu in hộp giấy</h3></div>
+<div class="ist-mtk-ph"><h3 id="h-mau-in-hop-giay" class="ist-mtk-h">Mẫu in hộp giấy</h3></div>
 <p class="ist-mtk-pd">Hộp giấy đựng bánh, trà, cà phê, mỹ phẩm, giày, rượu, trang sức: nắp rời, nắp gài, ngăn kéo, có quai xách.</p>
 <div class="ist-mtk-slider">
 <ul class="ist-mtk-grid" id="grid_mau-in-hop-giay" tabindex="0" aria-label="22 mẫu hộp giấy, cuộn ngang để xem thêm">
@@ -3136,7 +3141,7 @@ sales.insieutoc@gmail.com
 </div>
 </div>
 <div id="tab_mau-in-name-card" class="ist-mtk-panel" role="tabpanel" aria-labelledby="h-mau-in-name-card" hidden>
-<div class="ist-mtk-ph"><span class="ist-mtk-num" aria-hidden="true">7</span><h3 id="h-mau-in-name-card" class="ist-mtk-h">Mẫu in name card</h3></div>
+<div class="ist-mtk-ph"><h3 id="h-mau-in-name-card" class="ist-mtk-h">Mẫu in name card</h3></div>
 <p class="ist-mtk-pd">Name card cho công ty và cá nhân: in màu, giấy kraft, giấy mỹ thuật dập nổi, nhựa trong, bo góc.</p>
 <div class="ist-mtk-slider">
 <ul class="ist-mtk-grid" id="grid_mau-in-name-card" tabindex="0" aria-label="12 mẫu name card, cuộn ngang để xem thêm">
