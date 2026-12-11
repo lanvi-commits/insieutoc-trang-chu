@@ -1972,9 +1972,9 @@ section#mau-thiet-ke{display:block; padding:6px 0 30px}
   #mau-thiet-ke .ist-mtk-tab{font-size:14px}
   #mau-thiet-ke h3.ist-mtk-h{font-size:18px}
   #mau-thiet-ke .ist-mtk-pd{font-size:14px}
-  #mau-thiet-ke .ist-mtk-grid{grid-auto-columns:100%; gap:12px}
-  #mau-thiet-ke ul.ist-mtk-grid > li.ist-mtk-item{grid-column:var(--c1); grid-row:var(--r1)}
-  #mau-thiet-ke .ist-mtk-grid .ist-mtk-open{aspect-ratio:auto; height:clamp(120px, calc((100vh - 530px) / 2), 230px); height:clamp(120px, calc((100svh - 530px) / 2), 230px)}
+  #mau-thiet-ke .ist-mtk-grid{grid-auto-columns:100%; grid-template-rows:auto; grid-auto-flow:column; gap:12px}
+  #mau-thiet-ke ul.ist-mtk-grid > li.ist-mtk-item{grid-column:auto; grid-row:auto}
+  #mau-thiet-ke .ist-mtk-grid .ist-mtk-open{aspect-ratio:4/3; height:auto}
   #mau-thiet-ke .ist-mtk-grid .ist-mtk-item figcaption{gap:2px; padding:9px 12px 10px}
   #mau-thiet-ke .ist-mtk-grid .ist-mtk-ct, #mau-thiet-ke .ist-mtk-grid .ist-mtk-cd{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; overflow:hidden}
   #mau-thiet-ke .ist-mtk-grid .ist-mtk-ct{font-size:15px; line-height:1.35}
@@ -2164,6 +2164,20 @@ section#bang-gia.ist-calc-sec{padding-bottom:10px}
   #ist-qv-dlg .ist-qv-price{padding:12px 14px}
   #ist-qv-dlg .ist-qv-fig img{max-height:30dvh}
   #ist-qv-dlg .ist-qv-price dl > div{grid-template-columns:84px minmax(0,1fr)}
+}
+</style>
+<style id="ist-fac-slide-css">
+.ist-fac-nav{--brand-primary:#1673DD; --brand-surface:#FFFFFF; --brand-line:#D9E2EC; --brand-dot-off:#7891B0; display:none}
+@media (max-width:767px){
+  #section_2001135560 #row-10313576{display:grid!important; grid-template-rows:repeat(2,auto); grid-auto-flow:column; grid-auto-columns:100%; justify-content:start!important; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  #section_2001135560 #row-10313576::-webkit-scrollbar, #section_2001135560 #row-10313576::before, #section_2001135560 #row-10313576::after{display:none}
+  #section_2001135560 #row-10313576 > .col{flex:none; width:auto; max-width:none; scroll-snap-align:start}
+  #section_2001135560 #row-10313576 > .col:nth-child(even){scroll-snap-align:none}
+  .ist-fac-nav{display:flex; gap:8px; margin-top:4px}
+  .ist-fac-nav.is-one{display:none}
+  .ist-fac-nav .ist-svc-dots{gap:5px; padding:8px 9px}
+  .ist-fac-nav .ist-svc-dots span{width:6px; height:6px}
+  .ist-fac-nav .ist-svc-dots span.is-on{width:16px}
 }
 </style>
 </head>
@@ -3352,6 +3366,7 @@ sales.insieutoc@gmail.com
 
 	
 </div>
+<div class="ist-svc-nav ist-fac-nav" id="ist-fac-nav"><button type="button" class="ist-svc-arrow" data-dir="-1" aria-controls="row-10313576" aria-label="Máy móc trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ist-svc-dots" aria-hidden="true"></div><button type="button" class="ist-svc-arrow" data-dir="1" aria-controls="row-10313576" aria-label="Máy móc sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 		</div>
 
 		
@@ -4387,6 +4402,15 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
     window.addEventListener('resize', render);
     if('ResizeObserver' in window) new ResizeObserver(function(){ render(); }).observe(t);  
     render();
+    var mobA=window.matchMedia('(max-width:767px)'), redA=window.matchMedia('(prefers-reduced-motion: reduce)'), visA=false, idleA=0;
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ visA=es[0].isIntersecting; }, {threshold:.4}).observe(t); else visA=true;
+    function restA(){ idleA=Date.now()+8000; }
+    t.addEventListener('touchstart', restA, {passive:true}); t.addEventListener('wheel', restA, {passive:true});
+    arrows.forEach(function(b){ b.addEventListener('click', restA); });
+    setInterval(function(){
+      if(!mobA.matches || !t.offsetWidth || root.classList.contains('is-one') || !visA || redA.matches || document.hidden || Date.now()<idleA || root.contains(document.activeElement) || document.getElementById('ist-mtk-dlg').open) return;
+      if(atEnd()) t.scrollTo({left:0, behavior:'smooth'}); else t.scrollBy({left:page(), behavior:'smooth'});
+    }, 5000);
   });
   var tl=document.querySelector('#mau-thiet-ke .ist-mtk-nav-l'), tb=[].slice.call(tl.querySelectorAll('.ist-mtk-tab'));
   function pick(b, focus){
@@ -4456,6 +4480,36 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
       document.getElementById('ist-qv-pt').textContent=r[3];
     });
   });
+})();
+</script>
+<script id="ist-fac-slide-js">
+(function(){
+  var nav=document.getElementById('ist-fac-nav'), t=document.getElementById('row-10313576'); if(!nav || !t) return;
+  var dots=nav.querySelector('.ist-svc-dots'), arrows=nav.querySelectorAll('.ist-svc-arrow');
+  function page(){ return t.clientWidth; }
+  function max(){ return t.scrollWidth-t.clientWidth; }
+  function atEnd(){ return t.scrollLeft>=max()-2; }
+  function render(){
+    if(!nav.offsetWidth && !nav.classList.contains('is-one')) return;
+    var n=1+Math.ceil(Math.max(0,max()-2)/page()); nav.classList.toggle('is-one', n<=1);
+    if(dots.children.length!==n){ dots.innerHTML=''; for(var k=0;k<n;k++) dots.appendChild(document.createElement('span')); }
+    var cur=atEnd()?n-1:Math.min(n-1, Math.round(t.scrollLeft/page()));
+    for(var k=0;k<n;k++) dots.children[k].className = k===cur ? 'is-on' : '';
+    arrows[0].setAttribute('aria-disabled', t.scrollLeft<=2 ? 'true':'false');
+  }
+  function go(d){ if(d>0 && atEnd()) t.scrollTo({left:0, behavior:'smooth'}); else t.scrollBy({left:page()*d, behavior:'smooth'}); }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)'), vis=false, idleUntil=0;
+  function rest(){ idleUntil=Date.now()+8000; }
+  arrows.forEach(function(b){ b.addEventListener('click', function(){ rest(); go(+b.getAttribute('data-dir')); }); });
+  var raf; t.addEventListener('scroll', function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(render); }, {passive:true});
+  t.addEventListener('touchstart', rest, {passive:true}); t.addEventListener('wheel', rest, {passive:true});
+  window.addEventListener('resize', render);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis=es[0].isIntersecting; }, {threshold:.4}).observe(t); else vis=true;
+  setInterval(function(){
+    if(!nav.offsetWidth || nav.classList.contains('is-one') || !vis || reduce.matches || document.hidden || Date.now()<idleUntil || t.contains(document.activeElement)) return;
+    go(1);
+  }, 5000);
+  render();
 })();
 </script>
 </body>
