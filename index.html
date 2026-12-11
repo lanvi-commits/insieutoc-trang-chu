@@ -2169,15 +2169,13 @@ section#bang-gia.ist-calc-sec{padding-bottom:10px}
 <style id="ist-fac-slide-css">
 .ist-fac-nav{--brand-primary:#1673DD; --brand-surface:#FFFFFF; --brand-line:#D9E2EC; --brand-dot-off:#7891B0; display:none}
 @media (max-width:767px){
-  #section_2001135560 #row-10313576{display:grid!important; grid-template-rows:repeat(2,auto); grid-auto-flow:column; grid-auto-columns:100%; justify-content:start!important; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  #section_2001135560 #row-10313576{display:grid!important; grid-template-rows:auto; grid-auto-flow:column; grid-auto-columns:100%; justify-content:start!important; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none}
   #section_2001135560 #row-10313576::-webkit-scrollbar, #section_2001135560 #row-10313576::before, #section_2001135560 #row-10313576::after{display:none}
   #section_2001135560 #row-10313576 > .col{flex:none; width:auto; max-width:none; scroll-snap-align:start}
-  #section_2001135560 #row-10313576 > .col:nth-child(even){scroll-snap-align:none}
   .ist-fac-nav{display:flex; gap:8px; margin-top:4px}
   .ist-fac-nav.is-one{display:none}
-  .ist-fac-nav .ist-svc-dots{gap:5px; padding:8px 9px}
-  .ist-fac-nav .ist-svc-dots span{width:6px; height:6px}
-  .ist-fac-nav .ist-svc-dots span.is-on{width:16px}
+  .ist-fac-nav .ist-svc-dots{display:none}
+  .ist-fac-cnt{display:block; min-width:64px; font-size:14px; font-weight:600; text-align:center; color:#5B6B7F}
 }
 </style>
 </head>
@@ -3366,7 +3364,7 @@ sales.insieutoc@gmail.com
 
 	
 </div>
-<div class="ist-svc-nav ist-fac-nav" id="ist-fac-nav"><button type="button" class="ist-svc-arrow" data-dir="-1" aria-controls="row-10313576" aria-label="Máy móc trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ist-svc-dots" aria-hidden="true"></div><button type="button" class="ist-svc-arrow" data-dir="1" aria-controls="row-10313576" aria-label="Máy móc sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="ist-svc-nav ist-fac-nav" id="ist-fac-nav"><button type="button" class="ist-svc-arrow" data-dir="-1" aria-controls="row-10313576" aria-label="Máy móc trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ist-svc-dots" aria-hidden="true"></div><span class="ist-fac-cnt" aria-live="polite"></span><button type="button" class="ist-svc-arrow" data-dir="1" aria-controls="row-10313576" aria-label="Máy móc sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 		</div>
 
 		
@@ -4485,7 +4483,7 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
 <script id="ist-fac-slide-js">
 (function(){
   var nav=document.getElementById('ist-fac-nav'), t=document.getElementById('row-10313576'); if(!nav || !t) return;
-  var dots=nav.querySelector('.ist-svc-dots'), arrows=nav.querySelectorAll('.ist-svc-arrow');
+  var dots=nav.querySelector('.ist-svc-dots'), arrows=nav.querySelectorAll('.ist-svc-arrow'), cnt=nav.querySelector('.ist-fac-cnt');
   function page(){ return t.clientWidth; }
   function max(){ return t.scrollWidth-t.clientWidth; }
   function atEnd(){ return t.scrollLeft>=max()-2; }
@@ -4495,6 +4493,7 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
     if(dots.children.length!==n){ dots.innerHTML=''; for(var k=0;k<n;k++) dots.appendChild(document.createElement('span')); }
     var cur=atEnd()?n-1:Math.min(n-1, Math.round(t.scrollLeft/page()));
     for(var k=0;k<n;k++) dots.children[k].className = k===cur ? 'is-on' : '';
+    cnt.textContent=(cur+1)+' / '+n;
     arrows[0].setAttribute('aria-disabled', t.scrollLeft<=2 ? 'true':'false');
   }
   function go(d){ if(d>0 && atEnd()) t.scrollTo({left:0, behavior:'smooth'}); else t.scrollBy({left:page()*d, behavior:'smooth'}); }
