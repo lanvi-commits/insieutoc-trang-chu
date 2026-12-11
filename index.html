@@ -2105,7 +2105,7 @@ function istZalo(btn){
 @media (max-width:767px){
   .ist-feat-svc .ist-feat-acts{flex-direction:column; gap:6px; margin-top:8px}
   .ist-feat-svc .ist-feat-acts > a, .ist-feat-svc .ist-feat-acts > button{flex:none; min-height:32px; padding:0 8px; font-size:12px}
-  .ist-feat-svc .ist-svc-card::before{background:linear-gradient(to top, var(--brand-shade) 0%, var(--brand-shade) 25%, var(--brand-shade-mid) 68%, var(--brand-shade-faint) 80%, rgba(6,22,46,0) 88%)}
+  .ist-feat-svc .ist-svc-card:not(.is-open):not(:focus-within) .ist-feat-acts{display:none}
   .ist-feat-svc .ist-svc-card.is-open::before{background:linear-gradient(to top, var(--brand-shade) 0%, var(--brand-shade) 45%, var(--brand-shade-mid) 100%)}
 }
 #ist-qv-dlg{--brand-primary:#1673DD; --brand-primary-dark:#0B4FA8; --brand-surface:#FFFFFF; --brand-line:#D9E2EC; --brand-ink:#111111; --brand-text:#2B2B2B; --brand-soft:#F4F8FD; --brand-shade:rgba(6,22,46,.72); --brand-radius:16px;
