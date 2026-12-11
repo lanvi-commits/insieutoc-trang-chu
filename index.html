@@ -2962,6 +2962,7 @@ section#mau-thiet-ke{display:block; padding:6px 0 30px}  /* #mtk-gap (user 10/12
 /* #zalo-prefill: dòng báo đã chép thông tin, ngay dưới hàng nút */
 .ist-zalo-note{grid-column:1/-1; margin:0; padding:10px 14px; border-radius:10px; background:#EAF4FF; color:#0B4FA8; font:500 14px/1.45 Montserrat,sans-serif}
 .ist-zalo-note b{font-weight:700}
+.ist-zalo-note textarea{display:block; width:100%; margin:8px 0 0; padding:8px 10px; border:1px solid #B9D3F5; border-radius:8px; background:#fff; color:#111; font:500 13px/1.45 Montserrat,sans-serif; resize:vertical; box-sizing:border-box}
 @media (max-width:767px){
   .ist-dlg .ist-actions-q{grid-template-columns:minmax(0,1fr)}
   .ist-dlg .ist-actions-q .ist-btn{grid-column:1; grid-row:1}
@@ -2970,7 +2971,7 @@ section#mau-thiet-ke{display:block; padding:6px 0 30px}  /* #mtk-gap (user 10/12
 }
 </style>
 <script id="ist-zalo-prefill-js">
-// CHANGE #zalo-prefill: gom các ô đã nhập của form cạnh nút → chép clipboard → mở Zalo (window.open phải gọi ngay trong cú bấm, không chờ clipboard)
+// CHANGE #zalo-prefill: gom các ô đã nhập của form cạnh nút → chép clipboard TRƯỚC → mở Zalo (cả hai trong cú bấm)
 function istZalo(btn){
   // data-zalo-from: khối không phải <form> (bảng tính giá) → chép lựa chọn + kết quả tạm tính
   var f=(btn.dataset.zaloFrom&&document.querySelector(btn.dataset.zaloFrom))||btn.closest('form')||(btn.closest('section')||document).querySelector('form'), rows=[], file='';
@@ -2990,18 +2991,25 @@ function istZalo(btn){
     if(v&&/\d/.test(v)) rows.push('- '+dt.textContent.trim()+' (tạm tính trên web): '+v);
   });
   if(file) rows.push('- File thiết kế: '+file+' (gửi kèm trong Zalo)');
-  window.open('https://zalo.me/0903796829','_blank','noopener');
   var box=btn.parentNode, note=box.querySelector('.ist-zalo-note');
-  if(!rows.length){ if(note) note.remove(); return; }
+  function zalo(){ window.open('https://zalo.me/0903796829','_blank','noopener'); }
+  if(!rows.length){ if(note) note.remove(); zalo(); return; }
   var msg='Chào In Siêu Tốc, tôi cần báo giá:\n'+rows.join('\n');
-  function done(ok){
+  function show(ok){
     if(!note){ note=document.createElement('p'); note.className='ist-zalo-note'; note.setAttribute('role','status'); box.appendChild(note); }
-    note.innerHTML = ok ? '<b>Đã sao chép thông tin bạn nhập.</b> Trong khung chat Zalo, bấm <b>Dán</b> (Ctrl+V, hoặc nhấn giữ → Dán) rồi gửi.'
-                        : 'Không sao chép tự động được — vui lòng gõ lại thông tin trong Zalo.';
+    if(ok){ note.innerHTML='<b>Đã sao chép thông tin bạn nhập.</b> Trong khung chat Zalo, bấm <b>Dán</b> (Ctrl+V, hoặc nhấn giữ → Dán) rồi gửi.'; return; }
+    note.innerHTML='<b>Trình duyệt chặn sao chép tự động.</b> Bạn sao chép đoạn dưới rồi dán vào khung chat Zalo:';
+    var ta=document.createElement('textarea'); ta.readOnly=true; ta.value=msg; ta.rows=msg.split('\n').length; note.appendChild(ta);
+    ta.addEventListener('focus',function(){ ta.select(); });
   }
-  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(msg).then(function(){done(true);}, legacy); else legacy();
-  function legacy(){ var t=document.createElement('textarea'); t.value=msg; t.setAttribute('readonly',''); t.style.cssText='position:fixed;opacity:0;top:0';
-    (btn.closest('dialog')||document.body).appendChild(t); t.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(_){} t.remove(); done(ok); }
+  // CHANGE #zalo-copy-first (user 11/12 thấy "Không sao chép tự động được"): mở tab Zalo TRƯỚC làm trang mất focus → trình duyệt
+  // chặn clipboard. Nay chép NGAY trong cú bấm (execCommand đồng bộ), xong mới mở Zalo.
+  var t=document.createElement('textarea'); t.value=msg; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  (btn.closest('dialog')||document.body).appendChild(t); t.focus({preventScroll:true}); t.select(); t.setSelectionRange(0,msg.length);
+  var ok=false; try{ ok=document.execCommand('copy'); }catch(_){} t.remove(); btn.focus({preventScroll:true});
+  if(ok){ show(true); zalo(); return; }
+  if(navigator.clipboard&&window.isSecureContext){ var pr=navigator.clipboard.writeText(msg); zalo(); pr.then(function(){show(true);},function(){show(false);}); }
+  else { zalo(); show(false); }
 }
 </script>
 <style id="ist-lcp-ist-bgart-css">
