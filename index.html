@@ -2481,9 +2481,9 @@ section.ist-pt{--pt-ink:#4A5A70; --pt-line:#E3EAF3; display:block; padding:24px 
 .ist-pt-item img{width:auto; max-width:140px; height:auto; max-height:52px; filter:grayscale(1); opacity:.5; transition:filter .25s ease-out, opacity .25s ease-out}
 .ist-pt-item:hover img, .ist-pt-item:focus img{filter:none; opacity:1}
 .ist-pt-item:focus-visible{box-shadow:inset 0 0 0 2px #1E73BE; border-radius:10px}
-.ist-pt-tip{position:absolute; top:calc(100% + 4px); left:50%; z-index:5; width:max-content; max-width:220px; padding:9px 12px; border:1px solid var(--pt-line); border-radius:10px;
+.ist-pt-tip{position:absolute; bottom:calc(100% + 4px); left:50%; z-index:5; width:max-content; max-width:220px; padding:9px 12px; border:1px solid var(--pt-line); border-radius:10px;
   background:#fff; box-shadow:0 8px 22px rgba(11,79,168,.14); color:#5B6470; font-size:13px; line-height:1.45; text-align:center;
-  opacity:0; visibility:hidden; transform:translate(-50%,4px); transition:opacity .2s ease-out, transform .2s ease-out, visibility 0s .2s; pointer-events:none}
+  opacity:0; visibility:hidden; transform:translate(-50%,-4px); transition:opacity .2s ease-out, transform .2s ease-out, visibility 0s .2s; pointer-events:none}  /* CHANGE #pt-tip-up (user 11/12): mô tả hiện TRÊN logo */
 .ist-pt-tip b{display:block; color:#111; font-size:14px}
 .ist-pt-item:hover .ist-pt-tip, .ist-pt-item:focus .ist-pt-tip{opacity:1; visibility:visible; transform:translate(-50%,0); transition:opacity .2s ease-out, transform .2s ease-out, visibility 0s}
 @media (max-width:767px){
