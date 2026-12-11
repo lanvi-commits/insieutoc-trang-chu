@@ -2228,8 +2228,9 @@ section#mau-thiet-ke{display:block; padding:6px 0 30px}  /* #mtk-gap (user 10/12
   #mau-thiet-ke .ist-mtk-grid .ist-mtk-cd{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden}  /* tiền tố .ist-mtk-grid: khối này đứng trước rule gốc */
   /* CHANGE #mtk-lower (user 10/12 "cho nhỏ lại tí đi, chiều cao ấy" → "3 hình 1 hàng đi"): desktop 3 cột x 2 hàng (6 mẫu/trang);
      thẻ hẹp (~288px) nên khung ảnh về lại 4:3 nguyên vẹn mà thẻ vẫn thấp (~300px) */
-  #mau-thiet-ke .ist-mtk-grid{grid-auto-columns:calc((100% - 32px)/3)}
-  #mau-thiet-ke ul.ist-mtk-grid > li.ist-mtk-item{grid-column:var(--c3); grid-row:var(--r3)}
+  /* CHANGE #mtk-1row (user 11/12 "show 1 hàng thôi"): desktop 3 cột x 1 hàng (3 mẫu/trang), thẻ xếp theo thứ tự nguồn */
+  #mau-thiet-ke .ist-mtk-grid{grid-auto-columns:calc((100% - 32px)/3); grid-template-rows:auto; grid-auto-flow:column}
+  #mau-thiet-ke ul.ist-mtk-grid > li.ist-mtk-item{grid-column:auto; grid-row:auto}
   #mau-thiet-ke .ist-mtk-grid .ist-mtk-item figcaption{gap:2px; padding:10px 14px 12px}
   #mau-thiet-ke .ist-mtk-grid .ist-mtk-ct{font-size:15px}
   #mau-thiet-ke .ist-mtk-grid .ist-mtk-cd{font-size:13px; line-height:1.5}
