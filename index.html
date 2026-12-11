@@ -2422,6 +2422,8 @@ section.ist-calc-sec{display:block; padding:30px 0}  /* theme: .section là flex
 #tinh-gia-nhanh .ist-calc-zalo:hover{background:#0057D6; color:var(--brand-surface); box-shadow:0 8px 20px rgba(0,104,255,.3)}
 #tinh-gia-nhanh .ist-calc-zalo:focus-visible{outline-color:#0057D6}
 #tinh-gia-nhanh .ist-calc-zalo img{box-shadow:0 0 0 2px var(--brand-surface)}
+#tinh-gia-nhanh button.ist-calc-zalo{margin:0; font-family:Montserrat,sans-serif; line-height:1.2; text-transform:none; letter-spacing:0; cursor:pointer}  /* #calc-zalo-prefill: <button> không ăn kiểu nút theme */
+#tinh-gia-nhanh .ist-calc-acts .ist-zalo-note{flex:1 1 100%}
 /* CHANGE #calc-text: bảng "giá từ" dạng chữ, thu gọn trong <details> */
 #tinh-gia-nhanh .ist-calc-from{margin:16px 0 0; border:1px solid var(--brand-line); border-radius:var(--brand-radius); background:var(--brand-surface); text-align:left}
 #tinh-gia-nhanh .ist-calc-from summary{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:0 18px; font-size:15px; font-weight:700; color:var(--brand-primary-dark); cursor:pointer; list-style:none}
@@ -2970,14 +2972,22 @@ section#mau-thiet-ke{display:block; padding:6px 0 30px}  /* #mtk-gap (user 10/12
 <script id="ist-zalo-prefill-js">
 // CHANGE #zalo-prefill: gom các ô đã nhập của form cạnh nút → chép clipboard → mở Zalo (window.open phải gọi ngay trong cú bấm, không chờ clipboard)
 function istZalo(btn){
-  var f=btn.closest('form')||(btn.closest('section')||document).querySelector('form'), rows=[], file='';
+  // data-zalo-from: khối không phải <form> (bảng tính giá) → chép lựa chọn + kết quả tạm tính
+  var f=(btn.dataset.zaloFrom&&document.querySelector(btn.dataset.zaloFrom))||btn.closest('form')||(btn.closest('section')||document).querySelector('form'), rows=[], file='';
   if(f) [].forEach.call(f.querySelectorAll('input,textarea,select'), function(el){
     if(el.type==='file'){ if(el.files&&el.files[0]) file=el.files[0].name; return; }
     if(/^(hidden|submit|button|checkbox|radio)$/.test(el.type)||!el.value.trim()) return;
     var l=(el.id&&f.querySelector('label[for="'+el.id+'"]'))||el.closest('label'), t='';
     if(!l||!el.getClientRects().length) return;  // bỏ ô ẩn/không nhãn (vd ô chống spam WP Armour "WPA" chèn lúc chạy)
     if(l){ l=l.cloneNode(true); [].forEach.call(l.querySelectorAll('input,textarea,select,.ist-req,abbr'), function(x){x.remove();}); t=l.textContent.replace(/\*/g,'').trim(); }
-    rows.push('- '+t+': '+el.value.trim());
+    rows.push('- '+t+': '+(el.tagName==='SELECT'?el.options[el.selectedIndex].text:el.value.trim()));
+  });
+  if(f&&btn.dataset.zaloFrom) [].forEach.call(f.querySelectorAll('dt'), function(dt){
+    var dd=dt.nextElementSibling; if(!dd) return;  // dd = "180.000đ<small>300 tem</small>" → "180.000đ (300 tem)"
+    var c=dd.cloneNode(true), sub=[].map.call(dd.children,function(x){return x.textContent.trim();}).filter(Boolean).join(' ');
+    [].forEach.call(c.querySelectorAll('*'),function(x){x.remove();});
+    var v=c.textContent.trim()+(sub?' ('+sub+')':'');
+    if(v&&/\d/.test(v)) rows.push('- '+dt.textContent.trim()+' (tạm tính trên web): '+v);
   });
   if(file) rows.push('- File thiết kế: '+file+' (gửi kèm trong Zalo)');
   window.open('https://zalo.me/0903796829','_blank','noopener');
@@ -3505,7 +3515,8 @@ sales.insieutoc@gmail.com
     </div>
     <div class="ist-calc-acts">
       <button type="button" class="ist-btn" id="ist-c-quote" data-open-quote aria-haspopup="dialog" aria-controls="ist-quote-dlg">Nhận báo giá chính xác</button>
-      <a class="ist-calc-zalo" href="https://zalo.me/0903796829" target="_blank" rel="noopener"><img src="wp-content/uploads/2024/12/zalo-1.png" alt="" width="32" height="32">Chat Zalo 0903 79 68 29</a>
+      <!-- CHANGE #calc-zalo-prefill (user 11/12): <button onclick> như mọi nút Zalo; istZalo() (zalo_q_fix.py) chép ấn phẩm/quy cách/số lượng + giá tạm tính rồi mở Zalo -->
+      <button type="button" class="ist-calc-zalo" data-zalo-from="#tinh-gia-nhanh .ist-calc-box" onclick="window.istZalo?istZalo(this):window.open('https://zalo.me/0903796829','_blank','noopener')"><img src="wp-content/uploads/2024/12/zalo-1.png" alt="" width="32" height="32">Chat Zalo 0903 79 68 29<span class="ist-sr"> (mở tab mới)</span></button>
     </div>
   </div>
   <details class="ist-calc-from">
