@@ -2641,6 +2641,12 @@ address.ist-ct-list{display:grid; gap:12px; margin:0 0 22px; font-style:normal} 
 /* #ct-form-lienhe: ô chọn "Bạn cần" dùng đúng kiểu ô nhập (không thêm màu mới) */
 #section_2012878433 .wpcf7-form select.ist-ct-type{width:100%; height:46px; margin:0; padding:10px 40px 10px 14px; border:1px solid var(--c-line); border-radius:12px; background:#F8FAFD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6470' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px; box-shadow:none; font-size:15px; color:var(--c-ink); appearance:none; -webkit-appearance:none; cursor:pointer; transition:border-color .2s, box-shadow .2s, background-color .2s}
 #section_2012878433 .wpcf7-form select.ist-ct-type:focus{border-color:var(--c-primary); background-color:#fff; box-shadow:0 0 0 3px rgba(22,115,221,.15); outline:0}
+/* CHANGE #ct-type-hl (user 11/12 "chỗ bạn cần nổi bật lên"): nền --c-tint + viền --c-primary 1.5px + chữ --c-dark đậm, mũi tên xanh — chỉ màu sẵn có của khối */
+#section_2012878433 .wpcf7-form select.ist-ct-type{border:1.5px solid var(--c-primary); background-color:var(--c-tint); color:var(--c-dark); font-weight:700;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231673DD' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+#section_2012878433 .wpcf7-form select.ist-ct-type:hover{background-color:#fff}
+#section_2012878433 .wpcf7-form select.ist-ct-type:focus{background-color:#fff}
+#section_2012878433 .wpcf7-form label:has(> .wpcf7-form-control-wrap > select.ist-ct-type){font-size:15px; font-weight:700; color:var(--c-dark)}
 #section_2012878433 .wpcf7-form > p[data-ist-q][hidden]{display:none}
 #section_2012878433 .wpcf7-form.ist-ct-other > p.ist-ct-email{grid-column:1 / -1}
 #section_2012878433 .wpcf7-form input.wpcf7-text:focus, #section_2012878433 .wpcf7-form textarea:focus{border-color:var(--c-primary); background:#fff; box-shadow:0 0 0 3px rgba(22,115,221,.15); outline:0}
