@@ -2183,6 +2183,13 @@ section#bang-gia.ist-calc-sec{padding-bottom:10px}
   .ist-fac-cnt{display:block; min-width:64px; font-size:14px; font-weight:600; text-align:center; color:#5B6B7F}
 }
 </style>
+<style id="ist-svc-m2-css">
+@media (max-width:767px){
+  #ist-svc-track{grid-auto-columns:100%; grid-template-rows:repeat(2,auto); grid-auto-flow:column}
+  #ist-svc-track::after{display:none}
+  #ist-svc-track .ist-svc-card, #ist-svc-track .ist-svc-card.ist-c2-even{grid-column:auto; grid-row:auto; aspect-ratio:auto; height:clamp(200px, calc((100vh - 230px) / 2), 340px); height:clamp(200px, calc((100svh - 230px) / 2), 340px); max-height:none; scroll-snap-align:start}
+}
+</style>
 </head>
 
 <body class="home wp-singular page-template page-template-page-blank page-template-page-blank-php page page-id-21687 wp-theme-flatsome wp-child-theme-flatsome-child theme-flatsome woocommerce-no-js lightbox nav-dropdown-has-arrow nav-dropdown-has-shadow nav-dropdown-has-border">
@@ -4182,7 +4189,7 @@ if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_c
   [].forEach.call(document.querySelectorAll('.ist-svc-track'), function(t){
   var root=t.parentNode, dots=root.querySelector('.ist-svc-dots'), arrows=root.querySelectorAll('.ist-svc-arrow');
   var mob=window.matchMedia('(max-width:767px)');  
-  function step(){ var c=t.querySelector('.ist-svc-card'); return (c.getBoundingClientRect().width + parseFloat(getComputedStyle(t).columnGap||0)) * (mob.matches ? 2 : 1); }
+  function step(){ var c=t.querySelector('.ist-svc-card'); return (c.getBoundingClientRect().width + parseFloat(getComputedStyle(t).columnGap||0)) * (mob.matches && t.id!=='ist-svc-track' ? 2 : 1); }
   function max(){ return t.scrollWidth - t.clientWidth; }
   function render(){
     if(!t.offsetWidth) return;  
