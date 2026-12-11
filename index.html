@@ -2103,11 +2103,14 @@ function istZalo(btn){
 .ist-feat-svc .ist-svc-title{text-shadow:0 1px 3px rgba(6,22,46,.65)}
 .ist-feat-svc .ist-svc-card:hover::before{background:linear-gradient(to top, var(--brand-shade) 0%, var(--brand-shade-mid) 60%, rgba(6,22,46,.15) 100%)}
 @media (max-width:767px){
-  .ist-feat-svc .ist-feat-acts{flex-direction:column; gap:6px; margin-top:8px}
-  .ist-feat-svc .ist-feat-acts > a, .ist-feat-svc .ist-feat-acts > button{flex:none; min-height:32px; padding:0 8px; font-size:12px}
-  .ist-feat-svc .ist-svc-card:not(.is-open):not(:focus-within) .ist-feat-acts{display:none}
+  .ist-feat-svc .ist-feat-acts{gap:4px; margin-top:8px}
+  .ist-feat-svc .ist-svc-card:not(.is-open) .ist-svc-body{padding-left:8px; padding-right:8px}
+  .ist-feat-svc .ist-feat-acts > a, .ist-feat-svc .ist-feat-acts > button{flex:1 1 auto; min-height:30px; padding:0 3px; font-size:11px; letter-spacing:-.01em}
+  .ist-feat-svc .ist-svc-card::before{background:linear-gradient(to top, var(--brand-shade) 0%, var(--brand-shade) 14%, var(--brand-shade-mid) 52%, var(--brand-shade-faint) 66%, rgba(6,22,46,0) 76%)}
   .ist-feat-svc .ist-svc-card.is-open::before{background:linear-gradient(to top, var(--brand-shade) 0%, var(--brand-shade) 45%, var(--brand-shade-mid) 100%)}
 }
+@media (max-width:374px){.ist-feat-svc .ist-feat-acts > a, .ist-feat-svc .ist-feat-acts > button{font-size:10px}}
+@media (max-width:340px){.ist-feat-svc .ist-feat-acts{flex-direction:column}}
 #ist-qv-dlg{--brand-primary:#1673DD; --brand-primary-dark:#0B4FA8; --brand-surface:#FFFFFF; --brand-line:#D9E2EC; --brand-ink:#111111; --brand-text:#2B2B2B; --brand-soft:#F4F8FD; --brand-shade:rgba(6,22,46,.72); --brand-radius:16px;
   width:min(880px, calc(100vw - 32px)); max-width:none; max-height:calc(100dvh - 32px); margin:auto; padding:0; border:0; border-radius:var(--brand-radius); background:var(--brand-surface); overflow:auto; text-align:left; font-family:Montserrat,sans-serif}
 #ist-qv-dlg[open]{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
