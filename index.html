@@ -2932,6 +2932,8 @@ section#mau-thiet-ke{display:block; padding:6px 0 30px}  /* #mtk-gap (user 10/12
 .ist-dlg .ist-actions-q .ist-zalo-t{text-wrap:balance}  /* 2 dòng đều "Chat Zalo / nhận báo giá", không lẻ chữ "giá" */
 .ist-dlg .ist-actions-q .ist-zalo.ist-zalo-q:hover{background:#EAF4FF}  /* nền xanh đậm sẽ nuốt icon Zalo (icon có nền xanh) */
 .ist-dlg .ist-actions-q .ist-btn{grid-column:2; grid-row:1}
+/* #zalo-onclick: nút Zalo hero giờ là <button> → dính rule nút đỏ ".ist-trust .ist-cta button.ist-btn" (review2_fix #quote-red, !important); giữ nền trắng viền xanh như <a> cũ */
+.ist-trust .ist-cta button.ist-btn.ist-btn-ghost, .ist-trust .ist-cta button.ist-btn.ist-btn-ghost:hover{background:var(--brand-surface)!important; box-shadow:none; filter:none}
 @media (max-width:767px){
   .ist-dlg .ist-actions-q{grid-template-columns:minmax(0,1fr)}
   .ist-dlg .ist-actions-q .ist-btn{grid-column:1; grid-row:1}
@@ -3285,7 +3287,7 @@ sales.insieutoc@gmail.com
       <!-- CHANGE #quote-popup: form báo giá thành popup, mở bằng nút này; nút Zalo thành nút phụ (user 07/12 "cho gọn trang") -->
       <div class="ist-cta">
         <button type="button" class="ist-btn" data-open-quote aria-haspopup="dialog" aria-controls="ist-quote-dlg">Nhận báo giá nhanh</button>
-        <a class="ist-btn ist-btn-ghost" href="https://zalo.me/0903796829" target="_blank" rel="noopener">Chat Zalo nhận báo giá</a>
+        <button type="button" class="ist-btn ist-btn-ghost" onclick="window.open('https://zalo.me/0903796829','_blank','noopener')">Chat Zalo nhận báo giá<span class="ist-sr"> (mở tab mới)</span></button>
       </div>
     </div>
   </div>
@@ -3305,7 +3307,7 @@ sales.insieutoc@gmail.com
         <label class="ist-up-btn"><input id="ist-file" name="file" type="file" accept=".ai,.pdf,.psd,.cdr,.eps,.svg,.png,.jpg,.jpeg,.zip" aria-labelledby="ist-up-l" aria-describedby="ist-up-h">Chọn file</label>
         <span class="ist-up-h" id="ist-up-h">Định dạng hỗ trợ: .ai, .pdf, .psd, .cdr,… (dưới 25MB)</span></div>
       <div class="ist-actions ist-actions-q">
-      <a class="ist-icon-btn ist-zalo ist-zalo-q" href="https://zalo.me/0903796829" target="_blank" rel="noopener"><img src="wp-content/uploads/2024/12/zalo-1.png" alt="" width="30" height="30"><span class="ist-zalo-t">Chat Zalo nhận báo giá</span><span class="ist-sr"> 0903 79 68 29 (mở tab mới)</span></a>
+      <button type="button" class="ist-icon-btn ist-zalo ist-zalo-q" onclick="window.open('https://zalo.me/0903796829','_blank','noopener')"><img src="wp-content/uploads/2024/12/zalo-1.png" alt="" width="30" height="30"><span class="ist-zalo-t">Chat Zalo nhận báo giá</span><span class="ist-sr"> 0903 79 68 29 (mở tab mới)</span></button>
       <button class="ist-btn" type="submit">Gửi yêu cầu báo giá ngay</button>
       </div>
     </div>
